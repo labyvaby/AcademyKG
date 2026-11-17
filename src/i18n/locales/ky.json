@@ -62,7 +62,10 @@
     "empty": "Азырынча төлөмдөр жок",
     "loadError": "Чектерди жүктөө мүмкүн болбоду",
     "print": "Басып чыгаруу",
-    "fromBalance": "Эсептен"
+    "fromBalance": "Эсептен",
+    "paperWidth": "Принтер лентасынын туурасы",
+    "paperWidthHint": "Ушул компьютерде сакталат",
+    "paperWidthOption": "{{width}} мм"
   },
   "payment": {
     "periodPayment": "Мезгил үчүн төлөм",

@@ -62,7 +62,10 @@
     "empty": "Hozircha to‘lovlar yo‘q",
     "loadError": "Cheklarni yuklab bo‘lmadi",
     "print": "Chop etish",
-    "fromBalance": "Hisobdan"
+    "fromBalance": "Hisobdan",
+    "paperWidth": "Printer lentasi kengligi",
+    "paperWidthHint": "Ushbu kompyuterda saqlanadi",
+    "paperWidthOption": "{{width}} mm"
   },
   "payment": {
     "periodPayment": "Davr uchun to‘lov",

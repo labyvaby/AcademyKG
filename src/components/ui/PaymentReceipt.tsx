@@ -1,11 +1,33 @@
 /**
- * PaymentReceipt — термочек 58mm для печати после оплаты.
- * Данные передаются в popup-окно, вызывается window.print().
+ * PaymentReceipt — термочек 58mm / 80mm для печати после оплаты.
+ * HTML чека пишется в скрытый iframe, вызывается window.print().
+ * Ширина ленты выбирается на компьютере кассы (localStorage), по умолчанию 58mm.
  */
 import React from "react";
 import { dayjsBranch } from "../../utility/branchTime";
 import { getCurrencySuffix } from "../../utility/currency";
 import type { Appointment, AppointmentServiceJson } from "../../pages/home/types";
+
+/** Ширина термоленты, мм. 58 — старые принтеры, 80 — например Xprinter XP-N160II. */
+export type ReceiptPaperWidth = 58 | 80;
+
+const RECEIPT_PAPER_WIDTH_STORAGE_KEY = "receiptPaperWidth";
+const DEFAULT_RECEIPT_PAPER_WIDTH: ReceiptPaperWidth = 58;
+
+/** Ширина ленты, выбранная на этом компьютере. Без настройки — 58mm, как было раньше. */
+export function getReceiptPaperWidth(): ReceiptPaperWidth {
+  try {
+    return window.localStorage.getItem(RECEIPT_PAPER_WIDTH_STORAGE_KEY) === "80" ? 80 : DEFAULT_RECEIPT_PAPER_WIDTH;
+  } catch {
+    return DEFAULT_RECEIPT_PAPER_WIDTH;
+  }
+}
+
+export function setReceiptPaperWidth(width: ReceiptPaperWidth): void {
+  try {
+    window.localStorage.setItem(RECEIPT_PAPER_WIDTH_STORAGE_KEY, String(width));
+  } catch { /* приватный режим / запрет хранилища — останется 58mm */ }
+}
 
 export type ReceiptData = {
   appointment: Appointment;
@@ -41,6 +63,8 @@ export type ReceiptData = {
   periodTo?: string | null;
   /** Оплата за период: даты занятий (YYYY-MM-DD[]) для блока «по дням». */
   periodDates?: string[];
+  /** Ширина ленты; по умолчанию — выбранная на этом компьютере (getReceiptPaperWidth). */
+  paperWidth?: ReceiptPaperWidth;
 };
 
 // "YYYY-MM-DD" → "DD.MM.YYYY"
@@ -54,11 +78,16 @@ function ddmm(iso: string): string {
   return parts.length === 3 ? `${parts[2]}.${parts[1]}` : iso;
 }
 
-// Термочек 58mm. Точно по референсу с фото.
-const RECEIPT_CSS = `
+// Термочек. Вёрстка 58mm — точно по референсу с фото; 80mm — та же, только шире.
+// Боковые поля: 58mm — 3mm (как было), 80mm — 4mm, чтобы текст попал
+// в печатную область 72mm у 80-мм принтеров.
+function receiptCss(width: ReceiptPaperWidth): string {
+  const w = `${width}mm`;
+  const padding = width === 80 ? "3mm 4mm 4mm" : "3mm 3mm 4mm";
+  return `
   @page {
     margin: 0;
-    size: 58mm auto;
+    size: ${w} auto;
   }
   * {
     margin: 0;
@@ -68,19 +97,19 @@ const RECEIPT_CSS = `
     print-color-adjust: exact !important;
   }
   html, body {
-    width: 58mm !important;
+    width: ${w} !important;
     min-width: 0 !important;
-    max-width: 58mm !important;
+    max-width: ${w} !important;
     margin: 0 !important;
     padding: 0 !important;
     background: #fff !important;
     -webkit-font-smoothing: none;
   }
   .receipt-print-root {
-    width: 58mm !important;
-    max-width: 58mm !important;
+    width: ${w} !important;
+    max-width: ${w} !important;
     margin: 0 !important;
-    padding: 3mm 3mm 4mm !important;
+    padding: ${padding} !important;
     box-sizing: border-box !important;
     font-family: "Courier New", Courier, monospace !important;
     font-size: 16px !important;
@@ -133,8 +162,9 @@ const RECEIPT_CSS = `
   /* Нижняя отрывная — только одна линия */
   .tear { border-top: 2px dashed #000; margin: 3mm 0 2mm; }
   /* Второй чек — разрыв страницы перед ним */
-  .receipt-copy { page-break-before: always; width: 58mm !important; max-width: 58mm !important; margin: 0 !important; padding: 3mm 3mm 4mm !important; box-sizing: border-box !important; font-family: "Courier New", Courier, monospace !important; font-size: 16px !important; font-weight: 700 !important; line-height: 1.4 !important; color: #000 !important; background: #fff !important; }
+  .receipt-copy { page-break-before: always; width: ${w} !important; max-width: ${w} !important; margin: 0 !important; padding: ${padding} !important; box-sizing: border-box !important; font-family: "Courier New", Courier, monospace !important; font-size: 16px !important; font-weight: 700 !important; line-height: 1.4 !important; color: #000 !important; background: #fff !important; }
 `;
+}
 
 // "110 000" без знака валюты; копейки только если они есть.
 // Неразрывный пробел — чтобы сумма не переносилась на 58mm ленте.
@@ -189,7 +219,10 @@ export function buildReceiptHtml(data: ReceiptData): string {
     periodFrom = null,
     periodTo = null,
     periodDates = [],
+    paperWidth = getReceiptPaperWidth(),
   } = data;
+  // Ширина вьюпорта в CSS-пикселях (~96dpi): 58mm → 220 (как было), 80mm → 302
+  const viewportWidth = paperWidth === 80 ? 302 : 220;
 
   // Оплата за период: «период с по», число занятий и их даты.
   const isPeriod = Boolean(periodFrom && periodTo);
@@ -282,9 +315,9 @@ export function buildReceiptHtml(data: ReceiptData): string {
 <html lang="ru">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=220"/>
+<meta name="viewport" content="width=${viewportWidth}"/>
 <title>Чек #${receiptNo}</title>
-<style>${RECEIPT_CSS}</style>
+<style>${receiptCss(paperWidth)}</style>
 </head>
 <body>
 <div class="receipt-print-root">
@@ -391,13 +424,14 @@ ${isReprint ? "" : `<div class="receipt-copy">
 }
 
 /**
- * Печатает чек через скрытый iframe с реальными размерами (58mm × 300mm).
+ * Печатает чек через скрытый iframe с реальными размерами (ширина ленты × 300mm).
  * iframe не display:none и не width:0 — браузер видит его размеры и
- * корректно применяет @page size:58mm из CSS документа.
+ * корректно применяет @page size из CSS документа.
  * Видимого popup-окна нет — пользователь видит только системный print dialog.
  */
 export function printReceipt(data: ReceiptData): void {
-  const html = buildReceiptHtml(data);
+  const paperWidth = data.paperWidth ?? getReceiptPaperWidth();
+  const html = buildReceiptHtml({ ...data, paperWidth });
 
   const iframe = document.createElement("iframe");
   // Реальные размеры нужны браузеру для @page size; visibility:hidden скрывает от пользователя
@@ -405,7 +439,7 @@ export function printReceipt(data: ReceiptData): void {
     "position:fixed",
     "left:-10000px",
     "top:0",
-    "width:58mm",
+    `width:${paperWidth}mm`,
     "height:300mm",
     "border:0",
     "visibility:hidden",

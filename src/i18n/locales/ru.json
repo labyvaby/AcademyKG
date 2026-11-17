@@ -62,7 +62,10 @@
     "empty": "Оплат пока нет",
     "loadError": "Не удалось загрузить чеки",
     "print": "Печать",
-    "fromBalance": "Со счёта"
+    "fromBalance": "Со счёта",
+    "paperWidth": "Ширина ленты принтера",
+    "paperWidthHint": "Сохраняется на этом компьютере",
+    "paperWidthOption": "{{width}} мм"
   },
   "payment": {
     "periodPayment": "Оплата за период",

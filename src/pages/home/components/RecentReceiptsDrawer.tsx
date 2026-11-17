@@ -16,6 +16,8 @@ import {
   Drawer,
   IconButton,
   Stack,
+  ToggleButton,
+  ToggleButtonGroup,
   Typography,
 } from "@mui/material";
 import CloseOutlined from "@mui/icons-material/CloseOutlined";
@@ -24,7 +26,13 @@ import { useQuery } from "@tanstack/react-query";
 import { apiFetch } from "../../../utility/apiClient";
 import dayjs from "dayjs";
 import { dayjsBranch } from "../../../utility/branchTime";
-import { hasAppointmentPayment, reprintAppointmentReceipt } from "../../../components/ui/PaymentReceipt";
+import {
+  getReceiptPaperWidth,
+  hasAppointmentPayment,
+  reprintAppointmentReceipt,
+  setReceiptPaperWidth,
+  type ReceiptPaperWidth,
+} from "../../../components/ui/PaymentReceipt";
 import { useEffectiveBranch } from "../../../hooks/useEffectiveBranch";
 import { useBranchCurrency } from "../../../hooks/useBranchCurrency";
 import { useBranchContext } from "../../../contexts/branch-context";
@@ -46,6 +54,8 @@ const RecentReceiptsDrawer: React.FC<Props> = ({ open, onClose, date, onOpenAppo
   const branch = useEffectiveBranch();
   const { selectedBranch } = useBranchContext();
   const { format } = useBranchCurrency();
+  // Ширина ленты принтера — настройка этого компьютера, действует на все чеки (и после оплаты)
+  const [paperWidth, setPaperWidth] = React.useState<ReceiptPaperWidth>(getReceiptPaperWidth);
 
   const { data: receipts = [], isFetching, isError } = useQuery<Appointment[]>({
     queryKey: ["appointments", "recent-receipts", date, selectedBranch?.id ?? null],
@@ -86,6 +96,31 @@ const RecentReceiptsDrawer: React.FC<Props> = ({ open, onClose, date, onOpenAppo
           <CloseOutlined />
         </IconButton>
       </Box>
+      <Stack direction="row" alignItems="center" spacing={1.5} sx={{ px: 2, pb: 1.5 }}>
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Typography variant="body2">{t("receipts.paperWidth")}</Typography>
+          <Typography variant="caption" color="text.secondary" display="block">
+            {t("receipts.paperWidthHint")}
+          </Typography>
+        </Box>
+        <ToggleButtonGroup
+          size="small"
+          exclusive
+          value={paperWidth}
+          onChange={(_, next: ReceiptPaperWidth | null) => {
+            if (next === null) return;
+            setReceiptPaperWidth(next);
+            setPaperWidth(next);
+          }}
+          aria-label={t("receipts.paperWidth")}
+        >
+          {([58, 80] as const).map((w) => (
+            <ToggleButton key={w} value={w} sx={{ textTransform: "none", px: 1.5, py: 0.25 }}>
+              {t("receipts.paperWidthOption", { width: w })}
+            </ToggleButton>
+          ))}
+        </ToggleButtonGroup>
+      </Stack>
       <Divider />
 
       <Box sx={{ flex: 1, overflowY: "auto" }}>
