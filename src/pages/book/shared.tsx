@@ -56,6 +56,8 @@ export function submitErrorKey(error: PublicBookingError): string | null {
   switch (error.code) {
     case "too_many_bookings":
       return "book.errors.tooManyBookings";
+    case "client_not_found":
+      return "book.errors.clientNotFound";
     case "payment_unavailable":
       return "book.errors.paymentUnavailable";
     case "network":

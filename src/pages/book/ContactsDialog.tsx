@@ -51,11 +51,8 @@ export const ContactsDialog: React.FC<{
   const defaultCode = PHONE_COUNTRY_CODES.includes(branch.phoneCode) ? branch.phoneCode : DEFAULT_PHONE_COUNTRY_CODE;
 
   const [clientName, setClientName] = React.useState("");
-  const [birthDate, setBirthDate] = React.useState("");
-  const [contactName, setContactName] = React.useState("");
   const [phoneCode, setPhoneCode] = React.useState(defaultCode);
   const [phoneLocal, setPhoneLocal] = React.useState("");
-  const [comment, setComment] = React.useState("");
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
@@ -92,10 +89,7 @@ export const ContactsDialog: React.FC<{
         date,
         time,
         clientName: clientName.trim(),
-        clientBirthDate: birthDate || null,
-        contactName: contactName.trim(),
         contactPhone: phone,
-        comment: comment.trim(),
       });
       rememberCode(booking.code);
       const payUrl = booking.payment?.payUrl;
@@ -112,7 +106,12 @@ export const ContactsDialog: React.FC<{
         return;
       }
       // Поля формы бэк называет по-человечески; общую ошибку — нашим текстом по коду.
-      setFieldErrors(e.code === "too_many_bookings" ? {} : e.fieldErrors ?? {});
+      if (e.code === "client_not_found") {
+        // Онлайн-запись — только для тех, кто уже был на очном приёме: номер не нашёлся в клинике.
+        setFieldErrors({ contactPhone: t("book.form.phoneNotFound") });
+      } else {
+        setFieldErrors(e.code === "too_many_bookings" ? {} : e.fieldErrors ?? {});
+      }
       const key = submitErrorKey(e);
       setError(key ? t(key, { phone: branch.phone ? formatPhone(branch.phone) : "" }) : t("book.errors.serverError"));
     } finally {
@@ -178,28 +177,6 @@ export const ContactsDialog: React.FC<{
             required
             fullWidth
             autoFocus={!fullScreen}
-            autoComplete="off"
-            inputProps={{ maxLength: 255 }}
-          />
-          <TextField
-            label={t("book.form.birthDate")}
-            type="date"
-            value={birthDate}
-            onChange={(e) => {
-              setBirthDate(e.target.value);
-              clearError("clientBirthDate");
-            }}
-            error={Boolean(fieldErrors.clientBirthDate)}
-            helperText={fieldErrors.clientBirthDate || t("book.form.optional")}
-            fullWidth
-            InputLabelProps={{ shrink: true }}
-          />
-          <TextField
-            label={t("book.form.contactName")}
-            helperText={t("book.form.contactNameHint")}
-            value={contactName}
-            onChange={(e) => setContactName(e.target.value)}
-            fullWidth
             autoComplete="name"
             inputProps={{ maxLength: 255 }}
           />
@@ -228,15 +205,6 @@ export const ContactsDialog: React.FC<{
               inputProps={{ inputMode: "numeric" }}
             />
           </Stack>
-          <TextField
-            label={t("book.form.comment")}
-            value={comment}
-            onChange={(e) => setComment(e.target.value)}
-            multiline
-            minRows={2}
-            fullWidth
-            inputProps={{ maxLength: 1000 }}
-          />
           <BookingTerms
             action={submitLabel}
             prepayment={prepayment ? formatPrice(prepayment.amount, branch.currency) : null}
