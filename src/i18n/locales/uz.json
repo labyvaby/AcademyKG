@@ -1433,6 +1433,7 @@
     "pickLesson": "Mashg‘ulotni tanlang",
     "lessonsCount": "Mashg‘ulotlar: {{count}}",
     "pickTime": "Vaqtni tanlang",
+    "coveredByPicked": "{{time}} dagi yozilishingiz bilan band",
     "pickTimeFirst": "Vaqtni tanlang",
     "localTime": "Vaqt mahalliy, filial bo‘yicha ({{offset}})",
     "daysAhead": "Yaqin {{count}} kun",

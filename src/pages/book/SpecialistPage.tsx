@@ -112,6 +112,20 @@ const Booking: React.FC<{ branch: PublicBranch; specialist: PublicSpecialistDeta
   const [dialogOpen, setDialogOpen] = React.useState(false);
   const [slotLost, setSlotLost] = React.useState(false);
 
+  // «Назад» со страницы банка браузер может вернуть из bfcache — со старыми окнами и
+  // открытой модалкой. Окно своей же заявки там ещё «свободно»: закрываем модалку и
+  // перезапрашиваем календарь, выбранное время сбросится само, если его уже нет.
+  const reloadCalendar = calendar.reload;
+  React.useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      setDialogOpen(false);
+      reloadCalendar();
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, [reloadCalendar]);
+
   const update = (patch: Record<string, string | null>) => {
     const next = new URLSearchParams(params);
     Object.entries(patch).forEach(([key, value]) => (value ? next.set(key, value) : next.delete(key)));
@@ -457,6 +471,19 @@ const InlineMinutes: React.FC<{ minutes: number }> = ({ minutes }) => {
   );
 };
 
+const toMinutes = (hhmm: string) => {
+  const [h, m] = hhmm.split(":").map(Number);
+  return h * 60 + m;
+};
+
+/** Окно ``hhmm`` начинается внутри занятия, выбранного на ``start`` длительностью ``duration`` минут. */
+function isWithinSession(hhmm: string, start: string, duration: number): boolean {
+  if (!start || duration <= 0) return false;
+  const from = toMinutes(start);
+  const at = toMinutes(hhmm);
+  return at > from && at < from + duration;
+}
+
 const DaysAndTimes: React.FC<{
   branch: PublicBranch;
   calendar: { data: PublicCalendar | null; loading: boolean; error: Error | null; reload: () => void };
@@ -586,6 +613,10 @@ const DaysAndTimes: React.FC<{
           <Box sx={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(78px, 1fr))", gap: 1 }}>
             {activeDay.times.map((hhmm) => {
               const picked = hhmm === time;
+              // Окна внутри выбранного занятия (17:00 на 45 мин закрывает 17:15 и 17:30):
+              // гость сразу видит, что они уйдут вместе с его записью. Клик по ним — просто
+              // перевыбор времени.
+              const covered = !picked && isWithinSession(hhmm, time, calendar.data?.durationMinutes ?? 0);
               return (
                 <Box
                   key={hhmm}
@@ -602,12 +633,18 @@ const DaysAndTimes: React.FC<{
                     fontSize: 14,
                     fontWeight: 700,
                     fontVariantNumeric: "tabular-nums",
-                    borderColor: picked ? "primary.main" : BORDER,
-                    bgcolor: picked ? "primary.main" : "background.paper",
-                    color: picked ? "primary.contrastText" : "text.primary",
+                    borderColor: picked ? "primary.main" : covered ? alpha(theme.palette.primary.main, 0.25) : BORDER,
+                    bgcolor: picked
+                      ? "primary.main"
+                      : covered
+                        ? alpha(theme.palette.primary.main, 0.08)
+                        : "background.paper",
+                    color: picked ? "primary.contrastText" : covered ? DISABLED_TEXT : "text.primary",
+                    textDecoration: covered ? "line-through" : "none",
                     boxShadow: picked ? pickedShadow(theme) : "none",
                     "&:hover": picked ? undefined : { borderColor: "primary.light" },
                   })}
+                  title={covered ? t("book.coveredByPicked", { time }) : undefined}
                 >
                   {hhmm}
                 </Box>
