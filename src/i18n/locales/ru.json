@@ -1468,6 +1468,7 @@
     "pickLesson": "Выберите занятие",
     "lessonsCount": "Занятий: {{count}}",
     "pickTime": "Выберите время",
+    "coveredByPicked": "Занято вашей записью на {{time}}",
     "pickTimeFirst": "Выберите время",
     "localTime": "Время местное, по филиалу ({{offset}})",
     "daysAhead": "Ближайшие {{count}} дн.",

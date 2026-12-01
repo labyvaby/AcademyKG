@@ -1458,6 +1458,7 @@
     "pickLesson": "Сабакты тандаңыз",
     "lessonsCount": "Сабактар: {{count}}",
     "pickTime": "Убакытты тандаңыз",
+    "coveredByPicked": "{{time}} жазылууңуз менен бош эмес",
     "pickTimeFirst": "Убакытты тандаңыз",
     "localTime": "Убакыт жергиликтүү, филиал боюнча ({{offset}})",
     "daysAhead": "Жакынкы {{count}} күн",
