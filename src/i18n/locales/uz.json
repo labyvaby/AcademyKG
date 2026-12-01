@@ -75,6 +75,7 @@
     "employeeChild": "Xodimning farzandi",
     "employeeChildInfo": "Imtiyozli chegirmani{{discount}} va qoldiqni {{target}} hisobiga ushlab qolishni to‘lov vaqtida tizim o‘zi amalga oshiradi. Naqd pul kiritish shart emas.",
     "employeeParentDefault": "xodim-ota-onaga",
+    "employeeChildDeduction": "Ish haqidan ushlab qolinadi: {{amount}}",
     "fromBalance": "Hisobdan / ballardan",
     "availableLabel": "mavjud",
     "cost": "Narxi",

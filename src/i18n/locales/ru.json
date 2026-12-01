@@ -76,6 +76,7 @@
     "employeeChild": "Ребёнок сотрудника",
     "employeeChildInfo": "Льготную скидку{{discount}} и удержание остатка на {{target}} оформит система при проведении оплаты. Наличные вносить не нужно.",
     "employeeParentDefault": "родителя-сотрудника",
+    "employeeChildDeduction": "Удержится из зарплаты: {{amount}}",
     "fromBalance": "Со счёта / баллов",
     "availableLabel": "доступно",
     "cost": "Стоимость",

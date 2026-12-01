@@ -75,6 +75,7 @@
     "employeeChild": "Кызматкердин баласы",
     "employeeChildInfo": "Жеңилдик{{discount}} жана калдыкты {{target}} эсебине кармап калууну төлөм учурунда система өзү жүргүзөт. Накталай киргизүүнүн кереги жок.",
     "employeeParentDefault": "ата-эне кызматкерге",
+    "employeeChildDeduction": "Айлыктан кармалат: {{amount}}",
     "fromBalance": "Эсептен / упайлардан",
     "availableLabel": "жеткиликтүү",
     "cost": "Наркы",
