@@ -2,7 +2,7 @@ import React from "react";
 import { Box } from "@mui/material";
 
 // Используем картинку напрямую из папки public
-const authBg = "/samsung-galaxy-tab-5120x3632-25729.jpg";
+const authBg = "/auth-bg.jpg";
 
 type Props = {
   children: React.ReactNode;
