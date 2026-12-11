@@ -294,6 +294,8 @@
     "subtitle": "Tizimga kirish",
     "tabPhone": "Telefon",
     "unknownError": "Noma’lum xatolik yuz berdi",
+    "networkError": "Server bilan aloqa yo‘q. Internetni tekshirib, qayta urinib ko‘ring.",
+    "storageError": "Brauzer kirishni saqlay olmadi: sayt xotirasi to‘lib qolgan. Brauzer sozlamalarida sayt ma’lumotlarini tozalang yoki boshqa brauzerdan kiring.",
     "enterFullPhone": "Telefon raqamini to‘liq kiriting",
     "enterPhone": "Telefon raqamini kiriting",
     "codeSentTo": "Kod {{phone}} raqamiga yuborildi",
