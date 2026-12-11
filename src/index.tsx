@@ -33,6 +33,11 @@ if (import.meta.env.DEV && typeof window !== 'undefined' && typeof window.fetch 
 }
 
 import { BrowserRouter } from "react-router";
+import { purgeLegacyStorageCaches } from "./utility/apiClient";
+
+// Старый кэш истории приёмов мог переполнить localStorage — тогда не сохраняются
+// токены и вход «не проходит». Чистим до первого рендера.
+purgeLegacyStorageCaches();
 
 const container = document.getElementById("root") as HTMLElement;
 const root = createRoot(container);
