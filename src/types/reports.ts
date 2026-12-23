@@ -182,9 +182,7 @@ export interface SpecialistPayslipResponse {
         summaryScope: "month";          // summary ВСЕГДА считается за календарный месяц
         detailScope: PayslipDetailScope;
     };
-    // ВНИМАНИЕ: summary — за весь месяц. Слоты days[] могут не покрывать его
-    // полностью (приёмы вне сетки 08–18 в слоты не попадают, но в summary входят).
-    // Не сверять sum(days[].slots[].earned) с summary.percentSum.
+    // ВНИМАНИЕ: summary — за весь месяц, даже если days[] только за половину.
     summary: {
         grossEarnings: string;
         netSalary: string;

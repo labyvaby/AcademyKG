@@ -27,7 +27,6 @@ import type { Expense, ExpenseFormValues } from "../../pages/expenses/types";
 import { AppCard, CustomDateTimePicker } from "../ui";
 import dayjs from "dayjs";
 import "dayjs/locale/ru";
-import { roundDateTimeLocalToStep } from "../../utility/time";
 import { useBranchCurrency } from "../../hooks/useBranchCurrency";
 import { useEmployees } from "../../hooks/useEmployees";
 
@@ -89,8 +88,7 @@ export const AddExpenseDrawer: React.FC<AddExpenseDrawerProps> = ({ open, onClos
       if (previewUrl) { URL.revokeObjectURL(previewUrl); setPreviewUrl(null); }
       setBusy(false);
       setTouched(false);
-      const nowStr = dayjs().format("YYYY-MM-DDTHH:mm");
-      setExpenseDate(roundDateTimeLocalToStep(nowStr, 15));
+      setExpenseDate("");
     }
   }, [open, previewUrl]);
 
@@ -119,7 +117,7 @@ export const AddExpenseDrawer: React.FC<AddExpenseDrawerProps> = ({ open, onClos
         category: values.category?.trim() || null,
         category_id: values.category_id || null,
         photo: values.photoFile,
-        created_at: (expenseDate ? dayjs(expenseDate) : dayjs()).toISOString()
+        created_at: expenseDate ? dayjs(expenseDate).toISOString() : undefined
 });
       if (created && onCreated) onCreated(created);
       notify?.({ type: "success", message: t("expenses.expenseAdded") });
@@ -171,10 +169,11 @@ export const AddExpenseDrawer: React.FC<AddExpenseDrawerProps> = ({ open, onClos
             <Stack spacing={0.5}>
               <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>{t("expenses.expenseDate")}</Typography>
               <CustomDateTimePicker
-                value={expenseDate ? dayjs(expenseDate) : null}
+                value={expenseDate ? dayjs(expenseDate) : dayjs()}
                 onChange={(val) => setExpenseDate(val ? val.format() : "")}
                 ampm={false}
-                minutesStep={15}
+                maxDate={dayjs()}
+                minutesStep={1}
                 slotProps={{ textField: { fullWidth: true, InputLabelProps: { shrink: true } } }}
               />
             </Stack>

@@ -90,7 +90,7 @@ export interface DailySummaryData {
     visitsCount: number;         // appointmentsCount за период (посещения)
     childrenCount: number;       // uniquePatientsCount за период (сами дети)
     specialistsCount: number;    // individualSpecialistsCount за период
-    afkPaidToday: number;        // byCategory.afk за день — оплачено за АФК, деньги
+    afkPaymentsToday: number;    // afkPaymentsCount за день — число оплат, не сумма (образец заказчика)
     lfkPaymentsCount: number;    // lfkPaymentsCount за период
     lfkRecalcCount: number;      // lfkRecalculationCount за период
     penaltiesPeriod: number;     // удержания за период без долгов за детей сотрудников
@@ -188,7 +188,7 @@ export async function assembleDailySummary(p: AssembleParams): Promise<DailySumm
         visitsCount: mtd.counts.appointmentsCount,
         childrenCount: mtd.counts.uniquePatientsCount,
         specialistsCount: mtd.counts.individualSpecialistsCount,
-        afkPaidToday: num(day.income.byCategory.afk),
+        afkPaymentsToday: day.counts.afkPaymentsCount,
         lfkPaymentsCount: mtd.counts.lfkPaymentsCount,
         lfkRecalcCount: mtd.counts.lfkRecalculationCount,
         penaltiesPeriod: Math.max(

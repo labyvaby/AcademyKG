@@ -112,7 +112,7 @@ export const EditExpenseDrawer: React.FC<EditExpenseDrawerProps> = ({ open, onCl
         category: values.category?.trim() || null,
         category_id: values.category_id || null,
         photo: values.photoFile || values.photo,
-        created_at: (values.created_at ? dayjs(values.created_at) : dayjs()).toISOString()
+        created_at: values.created_at && values.created_at !== initialValues.created_at ? dayjs(values.created_at).toISOString() : undefined
 });
       if (updated && onUpdated) onUpdated(updated);
       notify?.({ type: "success", message: t("expenses.expenseUpdated") });
@@ -154,6 +154,8 @@ export const EditExpenseDrawer: React.FC<EditExpenseDrawerProps> = ({ open, onCl
                 value={values.created_at ? dayjs(values.created_at) : null}
                 onChange={(val) => setValues((s) => ({ ...s, created_at: val ? val.format() : "" }))}
                 ampm={false} format="DD.MM.YYYY HH:mm"
+                maxDate={dayjs()}
+                minutesStep={1}
                 slotProps={{ textField: { fullWidth: true, placeholder: t("expenses.specifyDateTime") } }}
               />
             </Stack>

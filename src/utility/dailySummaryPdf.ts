@@ -90,8 +90,8 @@ const buildHtml = (d: DailySummaryData, currencySuffix: string): string => {
         ${row(`Количество посещений с ${d.periodFrom} по ${d.periodTo}`, fmt(d.visitsCount))}
         ${row(`Общее количество детей с ${d.periodFrom} по ${d.periodTo}`, fmt(d.childrenCount))}
         ${row("Количество специалистов", `${fmt(d.specialistsCount)} (чел)`)}
-        ${row("Оплата за АФК на сегодня", money(d.afkPaidToday))}
-        ${row("Оплата за ЛФК общая количество", fmt(d.lfkPaymentsCount))}
+        ${row("Количество оплат за АФК на сегодня", fmt(d.afkPaymentsToday))}
+        ${row(`Количество оплат за ЛФК с ${d.periodFrom} по ${d.periodTo}`, fmt(d.lfkPaymentsCount))}
         ${row("Перерасчет", fmt(d.lfkRecalcCount))}
         ${row(`Итого штрафов с ${d.periodFrom} по ${d.periodTo}`, money(d.penaltiesPeriod))}
       </table>

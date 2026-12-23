@@ -5,11 +5,11 @@
  * дня, в который сотрудник взял аванс / получил удержание, рисуется строка
  * «Аванс: 5000 — <примечание>». Примечание = поле `comment` транзакции.
  *
- * Ограничение источника (то же, что в `dailyDetails.ts`): у payroll-транзакции
- * нет даты выдачи — есть только `createdAt` (когда внесли запись) и `affectsMonth`.
- * Поэтому «в какой день взяли аванс» = день внесения; аванс, проведённый задним
- * числом, попадёт в день внесения, а не в фактический день выдачи.
+ * День аванса = дата проведения `createdAt`, месяц зарплаты = `affectsMonth`. Они могут
+ * не совпадать (аванс за декабрь выдан 3 января): такие записи относим к ближайшей
+ * половине месяца, чтобы половины в сумме давали месяц, а месяц — сводку бэка.
  */
+import dayjs from "dayjs";
 import { apiFetch } from "../utility/apiClient";
 import { dayjsBranch } from "../utility/branchTime";
 
@@ -75,6 +75,9 @@ export async function assemblePayslipAdjustments(
     const res = await apiFetch<any>(url, { signal: p.signal });
     const rows = unwrapList<PayrollTxApi>(res);
 
+    const fromStart = p.dateFrom === `${p.month}-01`;
+    const toEnd = p.dateTo === dayjs(`${p.month}-01`).endOf("month").format("YYYY-MM-DD");
+
     const byDate = new Map<string, DayAdjustments>();
     let advancesTotal = 0;
     let deductionsTotal = 0;
@@ -84,7 +87,7 @@ export async function assemblePayslipAdjustments(
         if (t.kind !== "advance" && t.kind !== "deduction") continue;
         if (!t.createdAt) continue;
         const date = dayjsBranch(t.createdAt).format("YYYY-MM-DD");
-        if (date < p.dateFrom || date > p.dateTo) continue;
+        if ((date < p.dateFrom && !fromStart) || (date > p.dateTo && !toEnd)) continue;
 
         const amount = num(t.totalAmount);
         const entry: PayslipAdjustment = { date, amount, note: (t.comment ?? "").trim() };

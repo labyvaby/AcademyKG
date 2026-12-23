@@ -126,6 +126,31 @@ const renderDayCard = (
   `;
 };
 
+const MAX_UNPLACED_LINES = 5;
+
+// Авансы/удержания месяца, проведённые вне его дней: своей карточки дня у них нет.
+const renderUnplacedAdjustments = (
+  days: SpecialistPayslipDay[],
+  adjustments?: PayslipAdjustmentsResult,
+): string => {
+  const shownDates = new Set(days.map((d) => d.date));
+  const rest = [...(adjustments?.byDate.values() ?? [])]
+    .flatMap((d) => [
+      ...d.advances.map((a) => ({ ...a, label: "Аванс", cls: "adv" })),
+      ...d.deductions.map((a) => ({ ...a, label: "Удержание", cls: "ded" })),
+    ])
+    .filter((a) => !shownDates.has(a.date))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  if (!rest.length) return "";
+  const lines = rest.slice(0, MAX_UNPLACED_LINES).map((a) =>
+    `<div class="adj ${a.cls}"><span class="adj-label">${a.date.split("-").reverse().join(".")} ${a.label}: ${fmtNum(a.amount)}</span><span class="adj-note">${a.note ? ` — ${escapeHtml(a.note)}` : ""}</span></div>`);
+  const more = rest.slice(MAX_UNPLACED_LINES);
+  if (more.length) {
+    lines.push(`<div class="adj">Ещё записей: ${more.length} на ${fmtNum(more.reduce((s, a) => s + a.amount, 0))}</div>`);
+  }
+  return `<div class="adj-block"><div class="adj">Проведены в другие даты:</div>${lines.join("")}</div>`;
+};
+
 // Локальные итоги по таблице за выводимый период (только полумесяц).
 // Это НЕ зарплата к выплате — здесь нет оклада/авансов/удержаний/соцфонда.
 const renderHalfPeriodTotalsCell = (
@@ -165,6 +190,7 @@ const renderHalfPeriodTotalsCell = (
           ${adjRows}
         </tbody>
       </table>
+      ${renderUnplacedAdjustments(days, adjustments)}
       <div class="sum-scope">${scope}</div>
       <div class="sum-period">${escapeHtml(period.label)}</div>
     </div>
@@ -172,20 +198,38 @@ const renderHalfPeriodTotalsCell = (
 };
 
 // Полный месячный summary — рисуем только если PDF явно за календарный месяц.
-const renderMonthSummaryCell = (data: SpecialistPayslipResponse, currencySuffix: string): string => {
-  const { summary, period } = data;
+const renderMonthSummaryCell = (
+  data: SpecialistPayslipResponse,
+  currencySuffix: string,
+  adjustments?: PayslipAdjustmentsResult,
+): string => {
+  const { summary, period, days } = data;
+  const lessonsCount = days.reduce((s, d) => s + d.totals.count, 0);
+  const paidCount = summary.paidAppointmentsCount;
+  const byLessons = days.reduce((s, d) => s + toNum(d.totals.sumEarned), 0);
+  const fixed = toNum(summary.grossEarnings) - byLessons;
+  // Оклад и ставки за часы/дни в таблицы дней не входят — без этой строки
+  // сумма по дням не сходилась бы с «Начислено».
+  const fixedRows = Math.round(fixed) > 0
+    ? `<tr><td class="l">По занятиям</td><td class="r">${money(byLessons, currencySuffix)}</td></tr>
+          <tr><td class="l">Оклад и фикс. ставки</td><td class="r">${money(fixed, currencySuffix)}</td></tr>`
+    : "";
   return `
     <div class="day-card summary-card">
       <table class="sum-table">
         <tbody>
-          <tr><td class="l">Кол-во занятий</td><td class="r">${fmtNum(summary.paidAppointmentsCount)}</td></tr>
-          ${discountRow(data.days, currencySuffix)}
+          <tr><td class="l">Кол-во занятий</td><td class="r">${fmtNum(lessonsCount)}</td></tr>
+          ${paidCount !== lessonsCount ? `<tr><td class="l">из них с оплатой</td><td class="r">${fmtNum(paidCount)}</td></tr>` : ""}
+          ${discountRow(days, currencySuffix)}
+          ${fixedRows}
           <tr><td class="l">Начислено</td><td class="r">${money(summary.grossEarnings, currencySuffix)}</td></tr>
           <tr><td class="l">Аванс</td><td class="r">${money(summary.advancesSum, currencySuffix)}</td></tr>
           <tr><td class="l">Удержания</td><td class="r">${money(summary.deductionsSum, currencySuffix)}</td></tr>
+          ${toNum(summary.payoutsSum) > 0 ? `<tr><td class="l">Выплачено</td><td class="r">${money(summary.payoutsSum, currencySuffix)}</td></tr>` : ""}
           <tr><td class="l">К выплате</td><td class="r">${money(summary.netSalary, currencySuffix)}</td></tr>
         </tbody>
       </table>
+      ${renderUnplacedAdjustments(days, adjustments)}
       <div class="sum-period">${escapeHtml(period.label)}</div>
     </div>
   `;
@@ -199,7 +243,7 @@ const renderSummaryCell = (
   // Месячная сводка берёт авансы/удержания из backend `summary` (он
   // авторитетен по месяцу); полумесяц — из подмешанных per-day данных.
   return data.period.detailScope === "month"
-    ? renderMonthSummaryCell(data, currencySuffix)
+    ? renderMonthSummaryCell(data, currencySuffix, adjustments)
     : renderHalfPeriodTotalsCell(data, currencySuffix, adjustments);
 };
 
@@ -313,7 +357,10 @@ const STYLES = `
   .payslip .adj.adv { color: #0a47a9; }
   .payslip .adj.ded { color: #d32f2f; }
 
-  .payslip .summary-card { justify-content: center; padding: 4mm 6mm; }
+  .payslip .summary-card { justify-content: center; padding: 2mm 6mm; }
+  .payslip .summary-card .sum-table { font-size: 8.5pt; margin-bottom: 1.5mm; }
+  .payslip .summary-card .sum-table td { padding: 0.8mm 2mm; }
+  .payslip .summary-card .adj-block { margin: 0 0 1.5mm; }
   .payslip .sum-table {
     width: 100%;
     border-collapse: collapse;
@@ -417,7 +464,8 @@ const renderSalaryPage = (
 
 // Дни идут подряд (хронологически), без привязки к колонкам недели —
 // чтобы не было «пропусков» вроде страницы с одной пятничной таблицей.
-// Показываем только будни (Пн–Пт), даже с 0 приёмов. Сб/Вс не показываем вообще.
+// Будни (Пн–Пт) показываем даже с 0 приёмов, Сб/Вс — только если в этот день были
+// занятия, авансы или удержания: они входят в итоги, и без карточки лист не сходится.
 // Общий итог (summary) — первой ячейкой первой страницы.
 const buildPages = (
   data: SpecialistPayslipResponse,
@@ -434,7 +482,7 @@ const buildPages = (
   const summaryHtml = renderSummaryCell(data, currencySuffix, adjustments);
 
   const visibleDays: SpecialistPayslipDay[] = [...days]
-    .filter((d) => !isWeekend(d.date))
+    .filter((d) => !isWeekend(d.date) || d.totals.count > 0 || adjustments?.byDate.has(d.date))
     .sort((a, b) => a.date.localeCompare(b.date));
 
   const cells: string[] = [
