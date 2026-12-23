@@ -55,6 +55,16 @@ const renderAdjustmentLines = (adj: DayAdjustments | undefined): string => {
   return `<div class="adj-block">${advs}${deds}</div>`;
 };
 
+const discountOfDay = (day: SpecialistPayslipDay): number =>
+  day.slots.reduce((sum, slot) => sum + toNum(slot.discount), 0);
+
+const discountRow = (days: SpecialistPayslipDay[], currencySuffix: string): string => {
+  const total = days.reduce((sum, d) => sum + discountOfDay(d), 0);
+  return total > 0
+    ? `<tr><td class="l">Сумма скидок</td><td class="r">${money(total, currencySuffix)}</td></tr>`
+    : "";
+};
+
 const renderDayCard = (
   day: SpecialistPayslipDay,
   specialistName: string,
@@ -62,6 +72,7 @@ const renderDayCard = (
 ): string => {
   // Нерабочий день / день без приёмов: количество за день = 0 → таблицу
   // обводим красным (заказчик: и нерабочий день, и нулевой итог = красная рамка).
+  const dayDiscount = discountOfDay(day);
   const isDayOff = toNum(day.totals.count) === 0;
   const rowsHtml = day.slots
     .map((slot) => {
@@ -73,6 +84,7 @@ const renderDayCard = (
           <td class="c time">${escapeHtml(slot.time)}</td>
           <td class="l">${individCell}</td>
           <td class="l">${pairCell}</td>
+          <td class="r">${toNum(slot.discount) > 0 ? fmtNum(slot.discount) : ""}</td>
           <td class="r">${isEmpty ? "0" : fmtNum(slot.sum)}</td>
           <td class="r">${isEmpty ? "0" : fmtNum(slot.earned)}</td>
         </tr>
@@ -93,6 +105,7 @@ const renderDayCard = (
             <th class="c w-time">Вр.<br/>зан.</th>
             <th class="l">Имя<br/>(индивид.)</th>
             <th class="l">Имя<br/>(парное)</th>
+            <th class="r w-disc">Скид<br/>ка</th>
             <th class="r w-paid">Поступи<br/>ла</th>
             <th class="r w-sum">сумма</th>
           </tr>
@@ -102,6 +115,7 @@ const renderDayCard = (
           <tr class="totals">
             <td class="c"><b>Итог:</b></td>
             <td class="c" colspan="2"><b>${fmtNum(day.totals.count)}</b></td>
+            <td class="r"><b>${dayDiscount > 0 ? fmtNum(dayDiscount) : ""}</b></td>
             <td class="r"><b>${fmtNum(day.totals.sumTotal)}</b></td>
             <td class="r"><b>${fmtNum(day.totals.sumEarned)}</b></td>
           </tr>
@@ -145,6 +159,7 @@ const renderHalfPeriodTotalsCell = (
       <table class="sum-table">
         <tbody>
           <tr><td class="l">Занятий за период</td><td class="r">${fmtNum(count)}</td></tr>
+          ${discountRow(days, currencySuffix)}
           <tr><td class="l">Поступило за период</td><td class="r">${money(totalSum, currencySuffix)}</td></tr>
           <tr><td class="l">Начислено по занятиям за период</td><td class="r">${money(totalEarned, currencySuffix)}</td></tr>
           ${adjRows}
@@ -164,6 +179,7 @@ const renderMonthSummaryCell = (data: SpecialistPayslipResponse, currencySuffix:
       <table class="sum-table">
         <tbody>
           <tr><td class="l">Кол-во занятий</td><td class="r">${fmtNum(summary.paidAppointmentsCount)}</td></tr>
+          ${discountRow(data.days, currencySuffix)}
           <tr><td class="l">Начислено</td><td class="r">${money(summary.grossEarnings, currencySuffix)}</td></tr>
           <tr><td class="l">Аванс</td><td class="r">${money(summary.advancesSum, currencySuffix)}</td></tr>
           <tr><td class="l">Удержания</td><td class="r">${money(summary.deductionsSum, currencySuffix)}</td></tr>
@@ -263,6 +279,7 @@ const STYLES = `
     padding: 0.4mm 0.6mm;
   }
   .payslip table.slots .w-time { width: 8mm; }
+  .payslip table.slots .w-disc { width: 10mm; }
   .payslip table.slots .w-paid { width: 12mm; }
   .payslip table.slots .w-sum  { width: 12mm; }
   .payslip table.slots .l { text-align: left; }
@@ -320,6 +337,16 @@ const STYLES = `
     font-weight: 700;
     font-size: 10pt;
   }
+
+  /* Одностраничный лист окладника */
+  .payslip.salary { padding: 15mm; }
+  .payslip .salary-title { font-size: 16pt; font-weight: 700; }
+  .payslip .salary-name { font-size: 13pt; margin-top: 2mm; }
+  .payslip .salary-period { font-size: 11pt; color: #56627a; margin: 1mm 0 6mm; }
+  .payslip .salary-sub { font-size: 11pt; font-weight: 700; margin: 4mm 0 2mm; }
+  .payslip .sum-table td.c { text-align: center; white-space: nowrap; }
+  .payslip.salary .sum-table td.r { white-space: nowrap; }
+  .payslip.salary .sum-table td.note { width: 45%; }
 `;
 
 interface PageBuild {
@@ -332,6 +359,62 @@ const isWeekend = (iso: string): boolean => {
   return dow === 0 || dow === 6;
 };
 
+const isSalaryOnly = (data: SpecialistPayslipResponse): boolean =>
+  toNum(data.summary.fixedSum) > 0 &&
+  toNum(data.summary.paidAppointmentsCount) === 0 &&
+  data.days.every((d) => toNum(d.totals.count) === 0 && d.slots.every((s) => !s.patientName));
+
+const MAX_SALARY_ROWS = 30; // столько строк авансов/удержаний помещается на странице A4
+
+const renderSalaryPage = (
+  data: SpecialistPayslipResponse,
+  currencySuffix: string,
+  adjustments?: PayslipAdjustmentsResult,
+): string => {
+  const { employee, period, summary } = data;
+  const row = (label: string, value: string | number): string =>
+    `<tr><td class="l">${label}</td><td class="r">${money(value, currencySuffix)}</td></tr>`;
+
+  // Сводка — за весь месяц: оклад начисляется помесячно и на половины не делится.
+  const summaryRows = [
+    row("Оклад", summary.fixedSum),
+    toNum(summary.grossEarnings) !== toNum(summary.fixedSum) ? row("Начислено", summary.grossEarnings) : "",
+    row("Аванс", summary.advancesSum),
+    row("Удержания", summary.deductionsSum),
+    toNum(summary.payoutsSum) > 0 ? row("Выплачено", summary.payoutsSum) : "",
+    row("К выплате", summary.netSalary),
+  ].join("");
+
+  const items = [...(adjustments?.byDate.values() ?? [])]
+    .flatMap((d) => [
+      ...d.advances.map((a) => ({ ...a, label: "Аванс" })),
+      ...d.deductions.map((a) => ({ ...a, label: "Удержание" })),
+    ])
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const shown = items.slice(0, MAX_SALARY_ROWS);
+  const hidden = items.slice(MAX_SALARY_ROWS);
+  const itemRows = shown
+    .map((a) => `<tr>
+        <td class="c">${escapeHtml(a.date.split("-").reverse().join("."))}</td>
+        <td class="l">${a.label}</td>
+        <td class="r">${money(a.amount, currencySuffix)}</td>
+        <td class="note">${escapeHtml(a.note)}</td>
+      </tr>`)
+    .join("");
+  const hiddenRow = hidden.length
+    ? `<tr><td class="l" colspan="2">Ещё записей: ${hidden.length}</td><td class="r">${money(hidden.reduce((s, a) => s + a.amount, 0), currencySuffix)}</td><td></td></tr>`
+    : "";
+
+  return `<div class="payslip salary"><style>${STYLES}</style>
+    <div class="salary-title">Расчётный лист</div>
+    <div class="salary-name">${escapeHtml(employee.fullName)}</div>
+    <div class="salary-period">${escapeHtml(period.month.split("-").reverse().join("."))}</div>
+    <table class="sum-table"><tbody>${summaryRows}</tbody></table>
+    ${items.length ? `<div class="salary-sub">Авансы и удержания: ${escapeHtml(period.label)}</div>
+    <table class="sum-table"><tbody>${itemRows}${hiddenRow}</tbody></table>` : ""}
+  </div>`;
+};
+
 // Дни идут подряд (хронологически), без привязки к колонкам недели —
 // чтобы не было «пропусков» вроде страницы с одной пятничной таблицей.
 // Показываем только будни (Пн–Пт), даже с 0 приёмов. Сб/Вс не показываем вообще.
@@ -342,6 +425,12 @@ const buildPages = (
   adjustments?: PayslipAdjustmentsResult,
 ): PageBuild[] => {
   const { days, employee } = data;
+
+  // Окладник: занятий нет, таблицы дней пустые — хватает одной страницы.
+  if (isSalaryOnly(data)) {
+    return [{ html: renderSalaryPage(data, currencySuffix, adjustments) }];
+  }
+
   const summaryHtml = renderSummaryCell(data, currencySuffix, adjustments);
 
   const visibleDays: SpecialistPayslipDay[] = [...days]

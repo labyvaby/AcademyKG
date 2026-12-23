@@ -36,6 +36,8 @@
     "dateFormatPlaceholder": "kk.oo.yyyy"
   },
   "home": {
+    "filterByDoctor": "Barcha mutaxassislar",
+    "visitsAndClients": "Qabullar: {{visits}} · Mijozlar: {{clients}}",
     "appointments": "Qabullar",
     "addAppointment": "Qabul qo‘shish",
     "appointmentFilters": "Qabul filtrlari",
@@ -379,6 +381,10 @@
     "passportSaveFailed": "Pasport ma’lumotlarini saqlab bo‘lmadi"
   },
   "expenses": {
+    "expenseEmployee": "Xodim",
+    "expenseEmployeeHint": "Xarajat kimga yoziladi. Mas’ul sifatida tanlansa, «Kun yakuni»ga kiradi",
+    "paymentDate": "Berilgan sana",
+    "paymentDateHint": "Yozuv shu sana bo‘yicha kun yakuni va kassaga kiradi",
     "title": "Xarajatlar",
     "addExpense": "Xarajat qo‘shish",
     "editExpense": "Xarajatni tahrirlash",
@@ -869,6 +875,7 @@
     "shiftsEmpty": "Tanlangan davrda smenalar bo‘lmagan"
   },
   "reports": {
+    "debtsWithEmployeeChildren": "shu jumladan xodimlar farzandlari: {{amount}}",
     "loadError": "Moliyaviy hisobotni yuklash xatosi",
     "loadFailed": "Moliyaviy hisobotni yuklab bo‘lmadi",
     "services": "Xizmatlar",
@@ -989,6 +996,9 @@
     "createFirstCategory": "Birinchi kategoriyani yaratish"
   },
   "services": {
+    "reportingCategory": "Hisobotlar uchun toifa",
+    "reportingCategoryHint": "«Kun yakuni» AFK va igna terapiyasi tushumini shu bo‘yicha hisoblaydi",
+    "reportingCategories": {"other": "Boshqa", "afk": "AFK", "lfk": "LFK", "acupuncture": "Igna terapiyasi"},
     "cannotEditRecord": "Bu yozuvni tahrirlab bo‘lmaydi (Services o‘zgartirish jadvalida ID yo‘q).",
     "serviceDeleted": "Xizmat o‘chirildi",
     "deleteError": "Xizmatni o‘chirib bo‘lmadi. RLS huquqlarini tekshiring.",
@@ -1228,6 +1238,10 @@
     "deleteShiftMessage": "«{{name}}» xodimining smenasi o‘chiriladi."
   },
   "patientSearch": {
+    "deleteClient": "Mijozni o‘chirish",
+    "deleteClientConfirm": "«{{name}}» mijozini o‘chirasizmi? U qidiruvdan yo‘qoladi, oldingi qabullar va to‘lovlar hisobotlarda qoladi.",
+    "clientDeleted": "Mijoz o‘chirildi",
+    "deleteClientError": "Mijozni o‘chirib bo‘lmadi",
     "title": "Mijozni qidirish",
     "addClient": "Mijoz qo‘shish",
     "cardTab": "Karta",

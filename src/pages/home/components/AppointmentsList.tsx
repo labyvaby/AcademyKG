@@ -12,6 +12,7 @@ import {
   Typography,
   Avatar,
   LinearProgress,
+  TextField,
 } from "@mui/material";
 import { useTheme, alpha } from "@mui/material/styles";
 import type { SxProps, Theme } from "@mui/material";
@@ -28,6 +29,7 @@ import { getStatusConfig, getStatusChipSx } from "../../../config/appointmentSta
 import dayjs from "dayjs";
 import { dayjsBranch } from "../../../utility/branchTime";
 
+import AppAutocomplete from "../../../components/ui/AppAutocomplete";
 import type { Appointment } from "../types";
 import type { Shift } from "../../../services/shifts";
 
@@ -332,6 +334,29 @@ export const AppointmentsList: React.FC<AppointmentsListProps & { onAddSlot?: (d
       return false;
     });
   }, [items, effectiveSelectedDoctor]);
+
+  // Приёмы и клиенты за день или период (с учётом выбранного врача). Группа — это столько приёмов,
+  // сколько в ней участников; один ребёнок с несколькими приёмами считается один раз.
+  const dayCounts = React.useMemo(() => {
+    let visits = 0;
+    const clients = new Set<string>();
+    // В «Все услуги» вместо даты приходит подпись периода — тогда считаем все строки
+    const isSingleDay = /^\d{2}\.\d{2}\.\d{4}$/.test(titleDate);
+    filteredItems.forEach((item) => {
+      if (isSingleDay && item.appointment_at && dayjsBranch(item.appointment_at).format("DD.MM.YYYY") !== titleDate) return;
+      if (item.is_group && item.group_data) {
+        item.group_data.participants.forEach((p) => {
+          visits += 1;
+          clients.add(p.patientId || p.patientName);
+        });
+        return;
+      }
+      visits += 1;
+      const key = item.patient_id || item.patient_name;
+      if (key) clients.add(String(key));
+    });
+    return { visits, clients: clients.size };
+  }, [filteredItems, titleDate]);
 
   // Mouse drag scroll functionality
   const scrollContainerRef = React.useRef<HTMLDivElement>(null);
@@ -661,9 +686,29 @@ export const AppointmentsList: React.FC<AppointmentsListProps & { onAddSlot?: (d
             sx={{ width: '100%' }}
           >
             {/* Title fixed */}
-            <Typography variant="subtitle1" noWrap sx={{ fontWeight: 700 }}>
-              {t("home.appointmentsWithDate", { date: titleDate })}
-            </Typography>
+            <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1.5} flexWrap="wrap">
+              <Box sx={{ minWidth: 0 }}>
+                <Typography variant="subtitle1" noWrap sx={{ fontWeight: 700 }}>
+                  {t("home.appointmentsWithDate", { date: titleDate })}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {t("home.visitsAndClients", dayCounts)}
+                </Typography>
+              </Box>
+              {!hideDoctorFilter && !restrictToDoctorId && availableDoctors.length > 0 && (
+                <AppAutocomplete
+                  size="small"
+                  options={availableDoctors}
+                  getOptionLabel={(o) => o.name}
+                  getOptionKey={(o) => o.id}
+                  isOptionEqualToValue={(o, v) => o.id === v.id}
+                  value={availableDoctors.find((d) => d.name === selectedDoctor) ?? null}
+                  onChange={(_, v) => setSelectedDoctor(v?.name ?? null)}
+                  sx={{ flex: "1 1 200px", maxWidth: { sm: 280 } }}
+                  renderInput={(params) => <TextField {...params} placeholder={t("home.filterByDoctor")} />}
+                />
+              )}
+            </Stack>
 
             {/* Stories Filter лента */}
             {!hideDoctorFilter && !restrictToDoctorId && (

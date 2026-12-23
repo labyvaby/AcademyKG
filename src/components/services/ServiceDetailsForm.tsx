@@ -6,8 +6,9 @@
  */
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Stack, TextField, InputAdornment, Typography, Paper, Tabs, Tab, Collapse } from "@mui/material";
+import { Stack, TextField, InputAdornment, MenuItem, Typography, Paper, Tabs, Tab, Collapse } from "@mui/material";
 import { useBranchCurrency } from "../../hooks/useBranchCurrency";
+import { SERVICE_REPORTING_CATEGORIES, type ServiceReportingCategory } from "../../services/services";
 
 // Стили для вкладок-переключателей (копируем логику из товаров для единообразия)
 const toggleTabStyles = (theme: any, color: string) => ({
@@ -39,6 +40,8 @@ export type ServiceDetailsFormProps = {
   setMaxParticipants: (v: string) => void;
   durationMinutes: string;
   setDurationMinutes: (v: string) => void;
+  reportingCategory: ServiceReportingCategory;
+  setReportingCategory: (v: ServiceReportingCategory) => void;
   touched?: boolean;
 };
 
@@ -57,6 +60,8 @@ const ServiceDetailsForm: React.FC<ServiceDetailsFormProps> = ({
   setMaxParticipants,
   durationMinutes,
   setDurationMinutes,
+  reportingCategory,
+  setReportingCategory,
   touched = false,
 }) => {
   const { t } = useTranslation();
@@ -170,6 +175,24 @@ const ServiceDetailsForm: React.FC<ServiceDetailsFormProps> = ({
           />
         </Stack>
       </Collapse>
+
+      {/* Категория для отчётов */}
+      <Stack spacing={0.5}>
+        <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>
+          {t("services.reportingCategory")}
+        </Typography>
+        <TextField
+          select
+          fullWidth
+          value={reportingCategory}
+          onChange={(e) => setReportingCategory(e.target.value as ServiceReportingCategory)}
+          helperText={t("services.reportingCategoryHint")}
+        >
+          {SERVICE_REPORTING_CATEGORIES.map((c) => (
+            <MenuItem key={c} value={c}>{t(`services.reportingCategories.${c}`)}</MenuItem>
+          ))}
+        </TextField>
+      </Stack>
 
       {/* Длительность */}
       <Stack spacing={0.5}>

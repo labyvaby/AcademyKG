@@ -154,6 +154,10 @@ const ReportsPage: React.FC = () => {
     // Расходы за месяц
     const [totalExpenses, setTotalExpenses] = useState<number>(0);
     const [expensesByDate, setExpensesByDate] = useState<Record<string, number>>({});
+    // Долги детей сотрудников (удержаны из зарплаты родителя): в расходы не входят,
+    // показываем в колонке «Долг» вместе с неоплаченными остатками приёмов.
+    const [childDebtTotal, setChildDebtTotal] = useState<number>(0);
+    const [childDebtByDate, setChildDebtByDate] = useState<Record<string, number>>({});
 
     // Session cache: key = 'branch:YYYY-MM', invalidated on branch/month change
     const cache = React.useRef(new Map<string, FinancialReportResponse>());
@@ -219,12 +223,17 @@ const ReportsPage: React.FC = () => {
                 setTotalExpenses(toNumber(d?.totals?.totalExpenses));
                 const byDateArr: any[] = Array.isArray(d?.byDate) ? d.byDate : [];
                 const byDateMap: Record<string, number> = {};
+                const childDebtMap: Record<string, number> = {};
                 byDateArr.forEach((entry: any) => {
-                    if (entry?.date) byDateMap[entry.date] = toNumber(entry.totalExpenses);
+                    if (!entry?.date) return;
+                    byDateMap[entry.date] = toNumber(entry.totalExpenses);
+                    childDebtMap[entry.date] = toNumber(entry.employeeChildDeductionExpenses);
                 });
                 setExpensesByDate(byDateMap);
+                setChildDebtTotal(toNumber(d?.totals?.employeeChildDeductionExpenses));
+                setChildDebtByDate(childDebtMap);
             } catch {
-                if (!cancelled) { setTotalExpenses(0); setExpensesByDate({}); }
+                if (!cancelled) { setTotalExpenses(0); setExpensesByDate({}); setChildDebtTotal(0); setChildDebtByDate({}); }
             }
         };
         void load();
@@ -297,12 +306,16 @@ const ReportsPage: React.FC = () => {
             },
             {
                 title: t("reports.debts"),
-                primaryValue: formatKGS(reportTotals.debtSum),
-                secondaryText: t("reports.remainingToPay"),
+                primaryValue: formatKGS(reportTotals.debtSum + childDebtTotal),
+                secondaryText: childDebtTotal > 0
+                    ? t("reports.debtsWithEmployeeChildren", { amount: formatKGS(childDebtTotal) })
+                    : t("reports.remainingToPay"),
                 color: 'error',
             },
         ];
-    }, [reportTotals, visibleReportData, t]);
+    }, [reportTotals, visibleReportData, totalExpenses, childDebtTotal, formatKGS, t]);
+
+    const getDayDebt = (day: { date: string; debtSum: number }) => day.debtSum + (childDebtByDate[day.date] ?? 0);
 
     return (
         <Box sx={{
@@ -403,7 +416,7 @@ const ReportsPage: React.FC = () => {
                                                         <Typography variant="subtitle1" color="secondary.main" fontWeight={800}>{formatKGS(day.balanceSum)}</Typography>
                                                     </Grid2>
                                                 )}
-                                                {(day.discountSum > 0 || day.debtSum > 0) && (
+                                                {(day.discountSum > 0 || getDayDebt(day) > 0) && (
                                                     <Grid2 size={12}>
                                                         <Typography variant="caption" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', gap: 0.5, justifyContent: 'space-between' }}>
                                                             <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
@@ -415,7 +428,7 @@ const ReportsPage: React.FC = () => {
                                                                 {t("reports.discount")}: {formatKGS(day.discountSum)}
                                                             </Typography>
                                                             <Typography variant="subtitle2" color="error.main" fontWeight={800}>
-                                                                {t("reports.debt")}: {formatKGS(day.debtSum)}
+                                                                {t("reports.debt")}: {formatKGS(getDayDebt(day))}
                                                             </Typography>
                                                         </Stack>
                                                     </Grid2>
@@ -465,7 +478,7 @@ const ReportsPage: React.FC = () => {
                                                     <TableCell align="right" sx={{ color: 'success.main', fontWeight: 600 }}>{formatKGS(getDayRevenue(day))}</TableCell>
                                                     <TableCell align="right" sx={{ color: 'secondary.main' }}>{day.balanceSum > 0 ? formatKGS(day.balanceSum) : '-'}</TableCell>
                                                     <TableCell align="right" sx={{ color: 'warning.main' }}>{day.discountSum > 0 ? formatKGS(day.discountSum) : '-'}</TableCell>
-                                                    <TableCell align="right" sx={{ color: 'error.main' }}>{day.debtSum > 0 ? formatKGS(day.debtSum) : '-'}</TableCell>
+                                                    <TableCell align="right" sx={{ color: 'error.main' }}>{getDayDebt(day) > 0 ? formatKGS(getDayDebt(day)) : '-'}</TableCell>
                                                 </TableRow>
                                             ))}
                                             <TableRow sx={{ bgcolor: alpha(theme.palette.primary.main, 0.05) }}>
@@ -477,7 +490,7 @@ const ReportsPage: React.FC = () => {
                                                 <TableCell align="right" sx={{ fontWeight: 800, color: 'success.main' }}>{formatKGS(getDayRevenue(reportTotals))}</TableCell>
                                                 <TableCell align="right" sx={{ fontWeight: 800, color: 'secondary.main' }}>{formatKGS(reportTotals.balanceSum)}</TableCell>
                                                 <TableCell align="right" sx={{ fontWeight: 800, color: 'warning.main' }}>{formatKGS(reportTotals.discountSum)}</TableCell>
-                                                <TableCell align="right" sx={{ fontWeight: 800, color: 'error.main' }}>{formatKGS(reportTotals.debtSum)}</TableCell>
+                                                <TableCell align="right" sx={{ fontWeight: 800, color: 'error.main' }}>{formatKGS(reportTotals.debtSum + childDebtTotal)}</TableCell>
                                             </TableRow>
                                         </TableBody>
                                     </Table>

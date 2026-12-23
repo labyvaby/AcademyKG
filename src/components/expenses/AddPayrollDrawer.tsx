@@ -19,7 +19,7 @@ import CloseOutlined from "@mui/icons-material/CloseOutlined";
 import AccountBalanceWalletOutlined from "@mui/icons-material/AccountBalanceWalletOutlined";
 import CreditCardOutlined from "@mui/icons-material/CreditCardOutlined";
 import { useNotification } from "@refinedev/core";
-import { PayrollTransactionsService } from "../../services/payroll-transactions";
+import { PayrollTransactionsService, paidOnToIso } from "../../services/payroll-transactions";
 import { PAYROLL_KIND_OPTIONS, type PayrollTransaction, type PayrollFormValues } from "../../pages/expenses/types";
 import { useEmployees } from "../../hooks/useEmployees";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
@@ -36,6 +36,7 @@ const defaultValues: PayrollFormValues = {
   employee_id: null,
   kind: null,
   affects_month: dayjs().format("YYYY-MM"),
+  paid_on: dayjs().format("YYYY-MM-DD"),
   name: "",
   cash_amount: 0,
   cashless_amount: 0,
@@ -53,7 +54,7 @@ export const AddPayrollDrawer: React.FC<AddPayrollDrawerProps> = ({ open, onClos
 
   React.useEffect(() => {
     if (!open) {
-      setValues({ ...defaultValues, affects_month: dayjs().format("YYYY-MM") });
+      setValues({ ...defaultValues, affects_month: dayjs().format("YYYY-MM"), paid_on: dayjs().format("YYYY-MM-DD") });
       setBusy(false);
       setTouched(false);
     }
@@ -75,6 +76,7 @@ export const AddPayrollDrawer: React.FC<AddPayrollDrawerProps> = ({ open, onClos
         employee_id: values.employee_id!,
         kind: values.kind!,
         affects_month: values.affects_month,
+        created_at: paidOnToIso(values.paid_on),
         name: values.name?.trim() || null,
         cash_amount: Number(values.cash_amount) || 0,
         cashless_amount: Number(values.cashless_amount) || 0,
@@ -173,6 +175,18 @@ export const AddPayrollDrawer: React.FC<AddPayrollDrawerProps> = ({ open, onClos
                     helperText: touched && !values.affects_month ? t("common.requiredField") : ""
 }
 }}
+              />
+            </Stack>
+
+            {/* Дата проведения: по ней запись попадает в сводку дня и кассу */}
+            <Stack spacing={0.5}>
+              <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>{t("expenses.paymentDate")}</Typography>
+              <DatePicker
+                format="DD.MM.YYYY"
+                disableFuture
+                value={values.paid_on ? dayjs(values.paid_on) : null}
+                onChange={(val) => setValues((s) => ({ ...s, paid_on: val?.isValid() ? val.format("YYYY-MM-DD") : "" }))}
+                slotProps={{ textField: { fullWidth: true, helperText: t("expenses.paymentDateHint") } }}
               />
             </Stack>
 

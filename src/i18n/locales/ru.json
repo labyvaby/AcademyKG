@@ -36,6 +36,8 @@
     "dateFormatPlaceholder": "дд.мм.гггг"
   },
   "home": {
+    "filterByDoctor": "Все специалисты",
+    "visitsAndClients": "Приёмов: {{visits}} · Клиентов: {{clients}}",
     "appointments": "Приемы",
     "addAppointment": "Добавить прием",
     "appointmentFilters": "Фильтры приемов",
@@ -383,6 +385,10 @@
     "passportSaveFailed": "Не удалось сохранить паспортные данные"
   },
   "expenses": {
+    "expenseEmployee": "Сотрудник",
+    "expenseEmployeeHint": "На кого записан расход. Попадёт в «Сводку дня», если выбрать его ответственным",
+    "paymentDate": "Дата выдачи",
+    "paymentDateHint": "По этой дате запись попадёт в сводку дня и кассу",
     "title": "Расходы",
     "addExpense": "Добавить расход",
     "editExpense": "Редактировать расход",
@@ -877,6 +883,7 @@
     "shiftsEmpty": "За выбранный период смен не было"
   },
   "reports": {
+    "debtsWithEmployeeChildren": "в т.ч. дети сотрудников: {{amount}}",
     "loadError": "Ошибка загрузки финансового отчета",
     "loadFailed": "Не удалось загрузить финансовый отчет",
     "services": "Услуги",
@@ -998,6 +1005,9 @@
     "createFirstCategory": "Создать первую категорию"
   },
   "services": {
+    "reportingCategory": "Категория для отчётов",
+    "reportingCategoryHint": "По ней «Сводка дня» считает приход АФК и иглотерапии",
+    "reportingCategories": {"other": "Другое", "afk": "АФК", "lfk": "ЛФК", "acupuncture": "Иглотерапия"},
     "cannotEditRecord": "Эту запись нельзя редактировать (нет ID в таблице изменений Services).",
     "serviceDeleted": "Услуга удалена",
     "deleteError": "Не удалось удалить услугу. Проверьте права RLS.",
@@ -1238,6 +1248,10 @@
     "deleteShiftMessage": "Смена сотрудника «{{name}}» будет удалена."
   },
   "patientSearch": {
+    "deleteClient": "Удалить клиента",
+    "deleteClientConfirm": "Удалить клиента «{{name}}»? Он исчезнет из поиска, прошлые приёмы и оплаты останутся в отчётах.",
+    "clientDeleted": "Клиент удалён",
+    "deleteClientError": "Не удалось удалить клиента",
     "title": "Поиск клиента",
     "addClient": "Добавить клиент",
     "cardTab": "Карточка",

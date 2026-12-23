@@ -78,17 +78,22 @@ export interface DailySummaryData {
     childDebtToday: number;
     childDebtPeriod: number;
 
+    // Долги детей сотрудников — удержано из зарплаты родителя
+    employeeChildDebtToday: number;
+    employeeChildDebtPeriod: number;
+
     // Фактическая наличка = период − авансы − долги − расходы ответственного
     factualCash: number;
 
     // Счётчики
     lessonsCount: number;        // appointmentsCount за день
-    childrenCount: number;       // appointmentsCount за период (посещения, не уникальные)
+    visitsCount: number;         // appointmentsCount за период (посещения)
+    childrenCount: number;       // uniquePatientsCount за период (сами дети)
     specialistsCount: number;    // individualSpecialistsCount за период
-    afkPaymentsToday: number;    // afkPaymentsCount за день
+    afkPaidToday: number;        // byCategory.afk за день — оплачено за АФК, деньги
     lfkPaymentsCount: number;    // lfkPaymentsCount за период
     lfkRecalcCount: number;      // lfkRecalculationCount за период
-    penaltiesPeriod: number;     // deductionExpenses за период
+    penaltiesPeriod: number;     // удержания за период без долгов за детей сотрудников
 }
 
 export interface AssembleParams {
@@ -172,16 +177,23 @@ export async function assembleDailySummary(p: AssembleParams): Promise<DailySumm
         childDebtToday: num(day.debt.debtSum),
         childDebtPeriod: num(mtd.debt.debtSum),
 
+        employeeChildDebtToday: num(day.expenses.employeeChildDeductionExpenses),
+        employeeChildDebtPeriod: num(mtd.expenses.employeeChildDeductionExpenses),
+
         factualCash,
 
         lessonsCount: day.counts.appointmentsCount,
-        // На образце «детей» = 906 при 76 занятиях/день — это сумма посещений
-        // за период, а не уникальные дети (uniquePatientsCount не используем).
-        childrenCount: mtd.counts.appointmentsCount,
+        // Посещения и дети — разные строки: раньше число посещений (на образце 906
+        // при 76 занятиях в день) печаталось как «Общее количество детей».
+        visitsCount: mtd.counts.appointmentsCount,
+        childrenCount: mtd.counts.uniquePatientsCount,
         specialistsCount: mtd.counts.individualSpecialistsCount,
-        afkPaymentsToday: day.counts.afkPaymentsCount,
+        afkPaidToday: num(day.income.byCategory.afk),
         lfkPaymentsCount: mtd.counts.lfkPaymentsCount,
         lfkRecalcCount: mtd.counts.lfkRecalculationCount,
-        penaltiesPeriod: num(mtd.expenses.deductionExpenses),
+        penaltiesPeriod: Math.max(
+            0,
+            num(mtd.expenses.deductionExpenses) - num(mtd.expenses.employeeChildDeductionExpenses),
+        ),
     };
 }

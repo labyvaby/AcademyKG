@@ -36,6 +36,8 @@
     "dateFormatPlaceholder": "кк.аа.жжжж"
   },
   "home": {
+    "filterByDoctor": "Бардык адистер",
+    "visitsAndClients": "Кабыл алуулар: {{visits}} · Кардарлар: {{clients}}",
     "appointments": "Кабыл алуулар",
     "addAppointment": "Кабыл алуу кошуу",
     "appointmentFilters": "Кабыл алуу чыпкалары",
@@ -379,6 +381,10 @@
     "passportSaveFailed": "Паспорт маалыматтарын сактоо мүмкүн болбоду"
   },
   "expenses": {
+    "expenseEmployee": "Кызматкер",
+    "expenseEmployeeHint": "Чыгым кимге жазылат. Жооптуу катары тандалса, «Күндүн жыйынтыгына» кирет",
+    "paymentDate": "Берилген күнү",
+    "paymentDateHint": "Жазуу ушул күн боюнча күндүн жыйынтыгына жана кассага кирет",
     "title": "Чыгымдар",
     "addExpense": "Чыгым кошуу",
     "editExpense": "Чыгымды түзөтүү",
@@ -869,6 +875,7 @@
     "shiftsEmpty": "Тандалган мезгилде смена болгон жок"
   },
   "reports": {
+    "debtsWithEmployeeChildren": "анын ичинде кызматкерлердин балдары: {{amount}}",
     "loadError": "Каржы отчетун жүктөө катасы",
     "loadFailed": "Каржы отчетун жүктөө мүмкүн болгон жок",
     "services": "Кызматтар",
@@ -989,6 +996,9 @@
     "createFirstCategory": "Биринчи категорияны түзүү"
   },
   "services": {
+    "reportingCategory": "Отчёттор үчүн категория",
+    "reportingCategoryHint": "«Күндүн жыйынтыгы» АФК жана ийне терапиясынын кирешесин ушул боюнча эсептейт",
+    "reportingCategories": {"other": "Башка", "afk": "АФК", "lfk": "ЛФК", "acupuncture": "Ийне терапиясы"},
     "cannotEditRecord": "Бул жазууну түзөтүүгө болбойт (Services өзгөртүү таблицасында ID жок).",
     "serviceDeleted": "Кызмат өчүрүлдү",
     "deleteError": "Кызматты өчүрүү мүмкүн болгон жок. RLS укуктарын текшериңиз.",
@@ -1228,6 +1238,10 @@
     "deleteShiftMessage": "«{{name}}» кызматкеринин сменасы өчүрүлөт."
   },
   "patientSearch": {
+    "deleteClient": "Кардарды өчүрүү",
+    "deleteClientConfirm": "«{{name}}» кардарын өчүрөсүзбү? Ал издөөдөн жоголот, мурунку кабыл алуулар жана төлөмдөр отчёттордо калат.",
+    "clientDeleted": "Кардар өчүрүлдү",
+    "deleteClientError": "Кардарды өчүрүү мүмкүн болбоду",
     "title": "Клиентти издөө",
     "addClient": "Клиент кошуу",
     "cardTab": "Карта",

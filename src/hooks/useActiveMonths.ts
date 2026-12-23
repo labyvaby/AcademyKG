@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { apiFetch } from "../utility/apiClient";
-import dayjs from "dayjs";
 
 /**
- * Загружает уникальные месяцы из appointments-aggregated за последние 3 года.
- * Возвращает Set<'YYYY-MM'> или null пока загружается.
+ * Месяцы, в которых есть доступные пользователю приёмы. Считает бэкенд: раньше месяцы
+ * собирались из одной страницы приёмов (максимум 500 последних) и в списке был только текущий.
+ * Возвращает Set<'YYYY-MM'> или null, пока грузится или если запрос не удался
+ * (страницы в этом случае показывают все месяцы).
  */
 export function useActiveMonths(
     _table: string,
@@ -23,25 +24,15 @@ export function useActiveMonths(
 
         const fetchMonths = async () => {
             try {
-                const threeYearsAgo = dayjs().subtract(3, 'year').startOf('month').format('YYYY-MM-DD');
-                const oneYearAhead = dayjs().add(1, 'year').endOf('month').format('YYYY-MM-DD');
-
-                const res: any = await apiFetch(`/api/v1/appointments/?dateFrom=${threeYearsAgo}&dateTo=${oneYearAhead}&pageSize=1000`);
-
+                const res: any = await apiFetch("/api/v1/appointments/months/");
                 if (cancelled) return;
-
-                const items: any[] = res?.data?.results ?? res?.results ?? (Array.isArray(res?.data) ? res.data : null) ?? (Array.isArray(res) ? res : []);
-                const months = new Set<string>();
-                items.forEach((row: any) => {
-                    const val = row.appointmentAt ?? row.appointment_at;
-                    if (val) months.add(dayjs(val).format('YYYY-MM'));
-                });
+                const items = res?.data ?? res;
+                const months = new Set<string>(Array.isArray(items) ? items : []);
 
                 setActiveMonths(months);
             } catch (e) {
                 console.error('useActiveMonths error:', e);
-                // Вернуть пустой Set чтобы не блокировать UI
-                if (!cancelled) setActiveMonths(new Set());
+                if (!cancelled) setActiveMonths(null);
             }
         };
 

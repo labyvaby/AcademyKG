@@ -26,14 +26,14 @@ const escapeHtml = (s: string): string =>
 const row = (label: string, value: string, color?: string): string => {
     const c = color ? `color:${color};` : "";
     return `<tr>
-      <td style="border:1px solid #000;padding:2mm 3mm;font-size:10pt;font-weight:700;${c}">${escapeHtml(label)}</td>
-      <td style="border:1px solid #000;padding:2mm 3mm;font-size:10pt;font-weight:700;text-align:right;white-space:nowrap;${c}">${escapeHtml(value)}</td>
+      <td style="border:1px solid #000;padding:1.4mm 3mm;font-size:10pt;font-weight:700;${c}">${escapeHtml(label)}</td>
+      <td style="border:1px solid #000;padding:1.4mm 3mm;font-size:10pt;font-weight:700;text-align:right;white-space:nowrap;${c}">${escapeHtml(value)}</td>
     </tr>`;
 };
 
 // Секция-заголовок на всю ширину.
 const section = (title: string): string =>
-    `<tr><td colspan="2" style="border:1px solid #000;padding:1.5mm 3mm;font-size:10pt;font-weight:800;text-align:center;background:#f0f0f0;">${escapeHtml(title)}</td></tr>`;
+    `<tr><td colspan="2" style="border:1px solid #000;padding:1.1mm 3mm;font-size:10pt;font-weight:800;text-align:center;background:#f0f0f0;">${escapeHtml(title)}</td></tr>`;
 
 const buildHtml = (d: DailySummaryData, currencySuffix: string): string => {
     // Денежное значение с валютой филиала («10 000 сум»); счётчики — через fmt().
@@ -78,13 +78,19 @@ const buildHtml = (d: DailySummaryData, currencySuffix: string): string => {
         ${section("Долги детей")}
         ${row("за сегодня", money(d.childDebtToday))}
         ${row(`Итого с ${d.periodFrom} по ${d.periodTo}`, money(d.childDebtPeriod))}
+
+        <!-- Долги детей сотрудников: удержаны из зарплаты родителя -->
+        ${section("Долги детей сотрудников (удержано из зарплаты)")}
+        ${row("за сегодня", money(d.employeeChildDebtToday))}
+        ${row(`Итого с ${d.periodFrom} по ${d.periodTo}`, money(d.employeeChildDebtPeriod))}
         ${row("Фактическая наличка", money(d.factualCash), BLUE)}
 
         <!-- Счётчики (без валюты) -->
         ${row("Количество занятий", fmt(d.lessonsCount))}
+        ${row(`Количество посещений с ${d.periodFrom} по ${d.periodTo}`, fmt(d.visitsCount))}
         ${row(`Общее количество детей с ${d.periodFrom} по ${d.periodTo}`, fmt(d.childrenCount))}
         ${row("Количество специалистов", `${fmt(d.specialistsCount)} (чел)`)}
-        ${row("Оплата за АФК на сегодня", money(d.afkPaymentsToday))}
+        ${row("Оплата за АФК на сегодня", money(d.afkPaidToday))}
         ${row("Оплата за ЛФК общая количество", fmt(d.lfkPaymentsCount))}
         ${row("Перерасчет", fmt(d.lfkRecalcCount))}
         ${row(`Итого штрафов с ${d.periodFrom} по ${d.periodTo}`, money(d.penaltiesPeriod))}

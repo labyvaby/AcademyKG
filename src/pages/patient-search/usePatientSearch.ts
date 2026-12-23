@@ -189,6 +189,10 @@ export function usePatientList(options?: UsePatientListOptions) {
     );
   }, []);
 
+  const removePatient = React.useCallback((id: string) => {
+    setPatients((prev) => prev.filter((p) => p.id !== id));
+  }, []);
+
   return {
     loading,
     errorMsg,
@@ -199,6 +203,7 @@ export function usePatientList(options?: UsePatientListOptions) {
     loadMore,
     reload,
     patchPatient,
+    removePatient,
     PER_PAGE,
   };
 }

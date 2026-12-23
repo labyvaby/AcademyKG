@@ -5,10 +5,13 @@ import { fetchAllPages } from "../../../utility/pagination";
 // ── Маппинг из API ответа ──────────────────────────────────────────────────
 
 function toClient(r: any): Client {
+  // У детей свой номер обычно пуст — телефон записан у ответственного лица (родителя)
+  const responsible = r.responsiblePersons ?? r.responsible_persons;
+  const responsiblePhone = Array.isArray(responsible) ? responsible.find((p: any) => p?.phone)?.phone : null;
   return {
     id: String(r.id ?? r.uuid ?? ""),
     fullName: r.fullName ?? r.full_name ?? r.fio ?? "",
-    phone: r.phone ?? r.phoneNumber ?? r.phone_number ?? null,
+    phone: r.phone || r.phoneNumber || r.phone_number || responsiblePhone || null,
     photoUrl: r.photoUrl ?? r.photo_url ?? r.photo ?? undefined,
   };
 }

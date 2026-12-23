@@ -29,6 +29,7 @@ import dayjs from "dayjs";
 import "dayjs/locale/ru";
 import { roundDateTimeLocalToStep } from "../../utility/time";
 import { useBranchCurrency } from "../../hooks/useBranchCurrency";
+import { useEmployees } from "../../hooks/useEmployees";
 
 type AddExpenseDrawerProps = {
   open: boolean;
@@ -54,6 +55,7 @@ type ExpenseCategory = { id: string; name: string };
 export const AddExpenseDrawer: React.FC<AddExpenseDrawerProps> = ({ open, onClose, onCreated }) => {
   const { t } = useTranslation();
   const { suffix } = useBranchCurrency();
+  const { employees, loading: loadingEmployees } = useEmployees(open);
   const { open: notify } = useNotification();
   const [values, setValues] = React.useState<ExpenseFormValues>(defaultValues);
   const [previewUrl, setPreviewUrl] = React.useState<string | null>(null);
@@ -203,6 +205,22 @@ export const AddExpenseDrawer: React.FC<AddExpenseDrawerProps> = ({ open, onClos
                 renderInput={(params) => <TextField {...params} placeholder={t("expenses.selectCategory")} fullWidth />}
                 loadingText={t("expenses.loadingCategories")}
                 noOptionsText={loadingCategories ? t("common.loading") : t("expenses.noCategories")}
+              />
+            </Stack>
+
+            {/* Сотрудник: на кого записан расход (руководитель, ответственный) */}
+            <Stack spacing={0.5}>
+              <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>{t("expenses.expenseEmployee")}</Typography>
+              <AppAutocomplete
+                options={employees}
+                loading={loadingEmployees}
+                getOptionLabel={(o) => o.full_name}
+                getOptionKey={(o) => o.id}
+                isOptionEqualToValue={(o, v) => o.id === v.id}
+                value={employees.find((e) => e.id === values.employee_id) || null}
+                onChange={(_, v) => setValues((s) => ({ ...s, employee_id: v?.id || null }))}
+                renderInput={(params) => <TextField {...params} placeholder={t("expenses.selectEmployee")} fullWidth helperText={t("expenses.expenseEmployeeHint")} />}
+                noOptionsText={t("expenses.noEmployees")}
               />
             </Stack>
 

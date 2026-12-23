@@ -98,7 +98,8 @@ export interface ExpensesMonthlyTotals {
     totalExpenses: number;
     payrollExpenses: number;
     advanceExpenses: number;
-    deductionExpenses: number;   // удержания/штрафы (есть в OpenAPI)
+    deductionExpenses: number;   // удержания/штрафы — в totalExpenses НЕ входят
+    employeeChildDeductionExpenses?: number; // из них — за приёмы детей сотрудников
     operationalExpenses: number;
     otherExpenses?: number;
     cashExpenses: number;
@@ -151,6 +152,7 @@ export interface SpecialistPayslipSlot {
     //   earned        = service_price * paymentFactor * percent
     // Неоплаченный приём → sum = "0.00", earned = "0.00".
     earned: string;                     // decimal-строка
+    discount?: string;                  // скидка на занятие (строки + доля скидки приёма)
 }
 
 export interface SpecialistPayslipDay {
@@ -233,6 +235,7 @@ export interface DailySummaryExpensesBlock {
     operationalExpenses: string;
     advanceExpenses: string;
     deductionExpenses: string;
+    employeeChildDeductionExpenses?: string; // удержано с сотрудников за приёмы их детей
     payrollExpenses: string;
     responsibleEmployeeExpenses: string;
     totalExpenses: string;

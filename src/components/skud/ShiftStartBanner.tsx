@@ -13,7 +13,7 @@ const today = () => dayjs().format("YYYY-MM-DD");
 
 /**
  * Глобальный баннер: «Вы не начали свой день, пожалуйста отметьтесь»
- * Показывается вверху страницы (кроме /skud) когда у текущего
+ * Стоит в потоке над содержимым страницы, шапку не закрывает (кроме /skud) когда у текущего
  * сотрудника нет активной смены на сегодня.
  */
 export const ShiftStartBanner: React.FC = () => {
@@ -56,20 +56,14 @@ export const ShiftStartBanner: React.FC = () => {
   return (
     <Box
       sx={{
-        position: "fixed",
-        top: 12,
-        left: 0,
-        right: 0,
-        zIndex: 1400,
+        flexShrink: 0,
         display: "flex",
         justifyContent: "center",
-        px: 2,
-        pointerEvents: "none",
+        mb: 1,
       }}
     >
       <Box
         sx={(t) => ({
-          pointerEvents: "auto",
           display: "inline-flex",
           alignItems: "center",
           gap: 1,
