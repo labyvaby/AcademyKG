@@ -969,6 +969,105 @@
     "advancesDebtsHint": "Kun bo‘yicha tafsilot: kimga avans berildi va kimning qarzi qoldi. Dolzarb qarz ko‘rsatiladi — keyin yopilgan qarz hisobotga kirmaydi.",
     "endpointNotImplemented": "Hisobot endpointi backendda hali amalga oshirilmagan.",
     "lessonsGenerationError": "«Kunlik darslar» hisobotini yaratib bo‘lmadi.",
+    "reconciliation": {
+      "title": "Hisobotlarni solishtirish",
+      "hint": "Hisobotlarni o‘zaro solishtiradi va summalar qayerda va nega mos kelmasligini ko‘rsatadi. Ma’lumotlarni o‘zgartirmaydi.",
+      "day": "Kun uchun",
+      "month": "Oy boshidan",
+      "payrollMonth": "Butun oy uchun maosh va xarajatlar",
+      "ok": "Mos keladi",
+      "explained": "Izohi bor",
+      "problem": "Tekshirish kerak",
+      "allGood": "Barcha hisobotlar mos keladi",
+      "hasProblems": "Tekshirish kerak bo‘lgan farqlar: {{count}}",
+      "unexplained": "Izohsiz",
+      "difference": "Farq",
+      "count": "{{count}} ta",
+      "showItems": "Ko‘rsatish",
+      "hideItems": "Yashirish",
+      "more": "yana {{count}}",
+      "checks": {
+        "cash": {
+          "title": "Naqd",
+          "left": "Kun yakuni",
+          "right": "Kassa"
+        },
+        "cashless": {
+          "title": "Naqdsiz",
+          "left": "Kun yakuni",
+          "right": "Kassa"
+        },
+        "income": {
+          "title": "Barcha tushumlar",
+          "left": "Oylik hisobot",
+          "right": "Kassa"
+        },
+        "expenses": {
+          "title": "Xarajatlar",
+          "left": "Kun yakuni",
+          "right": "Kassa"
+        },
+        "net_cash": {
+          "title": "Jami naqd",
+          "left": "Kun yakuni",
+          "right": "Kassa"
+        },
+        "lessons": {
+          "title": "Tushum va darslar",
+          "left": "Yakundagi tushum",
+          "right": "Kunlik darslar"
+        },
+        "debt": {
+          "title": "Qarzlar",
+          "left": "Hisobotdagi qarz",
+          "right": "O‘tgan darslar uchun qarz"
+        },
+        "payments": {
+          "title": "Qabullar to‘lovi",
+          "left": "Darslar narxi",
+          "right": "To‘lovlar, chegirmalar va qarzlar"
+        },
+        "earnings": {
+          "title": "Mutaxassislarga hisoblash",
+          "left": "Yopilgan darslar",
+          "right": "Maoshga kirgan"
+        },
+        "month_expenses": {
+          "title": "Oylik xarajatlar",
+          "left": "Oy xarajatlari",
+          "right": "Kassa"
+        },
+        "payroll_payments": {
+          "title": "Avanslar, to‘lovlar va ushlanmalar",
+          "left": "Oy xarajatlari",
+          "right": "Maosh hisoboti"
+        }
+      },
+      "reasons": {
+        "cashless_expenses": "Yakun naqddan naqdsiz xarajatlarni ham ayiradi",
+        "group_without_services": "Bolaning xizmati ko‘rsatilmagan guruh darslari",
+        "period_payment": "Davr uchun to‘lov: pul va darslar turli kunlarda",
+        "not_held": "To‘langan, lekin kelmagan",
+        "goods": "Tovarlar",
+        "unpaid": "Darslar hali to‘lanmagan",
+        "appointment_discount": "Qabul chegirmasi tushumdan ayirilmagan",
+        "cancelled_debt": "Bekor qilingan qabullar qarzi",
+        "no_show_debt": "Kelmaganlar uchun qarz",
+        "future_debt": "Kelgusi darslar uchun qarz",
+        "overpaid": "Narxidan ko‘p to‘langan",
+        "underpaid": "Narxidan kam to‘langan, lekin qarz yo‘q",
+        "subscription": "Abonement darslari: mutaxassisga 0 hisoblangan",
+        "employee_child": "Xodimlar bolalari: mutaxassisga 0 hisoblangan",
+        "full_discount": "100% chegirma: mutaxassisga 0 hisoblangan",
+        "no_performer": "Mutaxassis ko‘rsatilmagan",
+        "inactive_employee": "Xodim faol emas va maoshga kirmaydi",
+        "other_branch_employee": "Xodim boshqa filialda",
+        "no_salary_rule": "Xodimning bu xizmatga stavkasi yo‘q",
+        "paid_in_other_month": "Shu oy uchun, lekin boshqa oyda berilgan",
+        "for_other_month": "Shu oyda berilgan, lekin boshqa oy uchun",
+        "issued_by_other_branch": "Boshqa filial bergan"
+      }
+    },
     "lessonsHint": "Tanlangan kundagi darslarning xizmatlar bo‘yicha tafsiloti + AFK bo‘limi. Hisobotga faqat to‘langan darslar kiradi."
   },
   "categories": {

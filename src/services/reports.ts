@@ -7,6 +7,7 @@ import {
     SpecialistPayslipResponse,
     DailySummaryResponse,
     DailyLessonsResponse,
+    ReconciliationResponse,
     PeriodHalf,
     Envelope,
 } from "../types/reports";
@@ -110,6 +111,20 @@ export const getDailyLessons = async (
 
     return apiFetch<Envelope<DailyLessonsResponse>>(
         `/api/v1/reports/daily-lessons/?${params.toString()}`,
+        { signal },
+    );
+};
+
+// Сверка отчётов между собой; branch и date обязательны.
+export const getReconciliation = async (
+    branch: string,
+    date: string,                   // YYYY-MM-DD
+    signal?: AbortSignal,
+): Promise<Envelope<ReconciliationResponse>> => {
+    const params = new URLSearchParams({ branch, date });
+
+    return apiFetch<Envelope<ReconciliationResponse>>(
+        `/api/v1/reports/reconciliation/?${params.toString()}`,
         { signal },
     );
 };

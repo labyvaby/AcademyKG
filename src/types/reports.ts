@@ -305,3 +305,36 @@ export interface DailyLessonsResponse {
         totals: { count: number; total: string };
     };
 }
+
+// ─── Сверка отчётов (GET /reports/reconciliation/) ──────────────────────────
+// Суммы причин — со знаком «левый отчёт минус правый».
+export type ReconciliationStatus = "ok" | "explained" | "problem";
+
+export interface ReconciliationReason {
+    key: string;
+    isProblem: boolean;
+    amount: string | number;
+    count: number;
+    items: { label: string; date: string | null; amount: string | number }[];
+}
+
+export interface ReconciliationCheck {
+    key: string;
+    status: ReconciliationStatus;
+    leftTotal: string | number;
+    rightTotal: string | number;
+    difference: string | number;
+    unexplained: string | number;
+    reasons: ReconciliationReason[];
+}
+
+export interface ReconciliationResponse {
+    date: string;
+    totals: Record<ReconciliationStatus, number>;
+    scopes: {
+        key: "day" | "month_to_date" | "payroll_month";
+        dateFrom: string;
+        dateTo: string;
+        checks: ReconciliationCheck[];
+    }[];
+}
