@@ -148,7 +148,8 @@ export interface SpecialistPayslipSlot {
     // "Поступила" = paid_cash + paid_card + paid_balance + paid_bonuses (включая бонусы).
     sum: string;                        // decimal-строка ("1000.00")
     // Доля специалиста за слот через payroll-формулу:
-    //   paymentFactor = (paid_cash + paid_card + paid_balance) / total_cost   // БЕЗ бонусов
+    //   paymentFactor = (paid_cash + paid_card + paid_balance + paid_by_period) / total_amount   // БЕЗ бонусов
+    //   занятие по абонементу: paymentFactor = 1, service_price — цена до обнуления
     //   earned        = service_price * paymentFactor * percent
     // Неоплаченный приём → sum = "0.00", earned = "0.00".
     earned: string;                     // decimal-строка
