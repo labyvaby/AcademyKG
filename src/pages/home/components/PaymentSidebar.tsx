@@ -238,6 +238,19 @@ export const PaymentSidebar: React.FC<PaymentSidebarProps> = ({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [open, appointment?.id]);
 
+    // Ребёнок сотрудника: скидка = процент из карты, деньгами не платит — весь остаток
+    // удерживается из зарплаты родителя (бэкенд обнуляет наличные/карту). Кассиры вводили
+    // остаток наличными, и удержание выходило меньше или не создавалось.
+    const employeeChildLocked = isEmployeeChild && employeeChildPercent !== null;
+    useEffect(() => {
+        if (!open || !employeeChildLocked) return;
+        setDiscountPercent(employeeChildPercent as number);
+        setCash(0);
+        setCard(0);
+        setBalanceUsed(0);
+        setPointsUsed(0);
+    }, [open, employeeChildLocked, employeeChildPercent, appointment?.id]);
+
     // Calculate Discount Amount
     const discountAmount = Math.round((basePrice * discountPercent) / 100);
 
@@ -509,6 +522,11 @@ export const PaymentSidebar: React.FC<PaymentSidebarProps> = ({
                                             target: employeeParentName ? `«${employeeParentName}»` : t("payment.employeeParentDefault"),
                                         })}
                                     </Typography>
+                                    {employeeChildLocked && (
+                                        <Typography variant="caption" fontWeight={600} display="block" sx={{ mt: 0.5 }}>
+                                            {t("payment.employeeChildDeduction", { amount: `${finalPrice.toLocaleString()} ${suffix}` })}
+                                        </Typography>
+                                    )}
                                 </Paper>
                             )}
 
@@ -528,6 +546,7 @@ export const PaymentSidebar: React.FC<PaymentSidebarProps> = ({
                                             fullWidth
                                             type="number"
                                             value={(balanceUsed + pointsUsed) === 0 ? "" : balanceUsed + pointsUsed}
+                                            disabled={employeeChildLocked}
                                             onChange={(e) => {
                                                 if (e.target.value === "") {
                                                     setBalanceUsed(0);
@@ -575,6 +594,7 @@ export const PaymentSidebar: React.FC<PaymentSidebarProps> = ({
                                         size="small"
                                         fullWidth
                                         value={discountPercent}
+                                        disabled={employeeChildLocked}
                                         onChange={(e) => setDiscountPercent(Math.min(100, Math.max(0, Number(e.target.value) || 0)))}
                                         inputProps={{ min: 0, max: 100, style: { textAlign: 'center' } }}
                                         sx={{ ...noSpinnersSx }}
@@ -592,6 +612,7 @@ export const PaymentSidebar: React.FC<PaymentSidebarProps> = ({
                                         <Button
                                             size="small"
                                             variant="text"
+                                            disabled={employeeChildLocked}
                                             onClick={() => {
                                                 setCash(Math.max(0, finalPrice - balanceUsed - pointsUsed));
                                                 setCard(0);
@@ -608,6 +629,7 @@ export const PaymentSidebar: React.FC<PaymentSidebarProps> = ({
                                             fullWidth
                                             type="number"
                                             value={cash}
+                                            disabled={employeeChildLocked}
                                             onChange={(e) => {
                                                 if (e.target.value === "") {
                                                     setCash("");
@@ -633,6 +655,7 @@ export const PaymentSidebar: React.FC<PaymentSidebarProps> = ({
                                         <Button
                                             size="small"
                                             variant="text"
+                                            disabled={employeeChildLocked}
                                             onClick={() => {
                                                 setCard(Math.max(0, finalPrice - balanceUsed - pointsUsed));
                                                 setCash(0);
@@ -649,6 +672,7 @@ export const PaymentSidebar: React.FC<PaymentSidebarProps> = ({
                                             fullWidth
                                             type="number"
                                             value={card}
+                                            disabled={employeeChildLocked}
                                             onChange={(e) => {
                                                 if (e.target.value === "") {
                                                     setCard("");

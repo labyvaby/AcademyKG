@@ -353,9 +353,9 @@ export function buildReceiptHtml(data: ReceiptData, width: ReceiptWidth = getRec
   <div class="sep"></div>
 
   <!-- Скидка, если есть -->
-  ${discountPercent > 0 ? `
+  ${discountAmount > 0 ? `
   <div class="row">
-    <span class="row-l">Скидка ${discountPercent}%</span>
+    <span class="row-l">Скидка${discountPercent > 0 ? ` ${discountPercent}%` : ""}</span>
     <span class="row-r">-${formatMoney(discountAmount)}</span>
   </div>` : ""}
 

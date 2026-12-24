@@ -36,6 +36,8 @@
     "dateFormatPlaceholder": "kk.oo.yyyy"
   },
   "home": {
+    "filterByDoctor": "Barcha mutaxassislar",
+    "visitsAndClients": "Qabullar: {{visits}} · Mijozlar: {{clients}}",
     "appointments": "Qabullar",
     "addAppointment": "Qabul qo‘shish",
     "appointmentFilters": "Qabul filtrlari",
@@ -75,6 +77,7 @@
     "employeeChild": "Xodimning farzandi",
     "employeeChildInfo": "Imtiyozli chegirmani{{discount}} va qoldiqni {{target}} hisobiga ushlab qolishni to‘lov vaqtida tizim o‘zi amalga oshiradi. Naqd pul kiritish shart emas.",
     "employeeParentDefault": "xodim-ota-onaga",
+    "employeeChildDeduction": "Ish haqidan ushlab qolinadi: {{amount}}",
     "fromBalance": "Hisobdan / ballardan",
     "availableLabel": "mavjud",
     "cost": "Narxi",
@@ -294,6 +297,8 @@
     "subtitle": "Tizimga kirish",
     "tabPhone": "Telefon",
     "unknownError": "Noma’lum xatolik yuz berdi",
+    "networkError": "Server bilan aloqa yo‘q. Internetni tekshirib, qayta urinib ko‘ring.",
+    "storageError": "Brauzer kirishni saqlay olmadi: sayt xotirasi to‘lib qolgan. Brauzer sozlamalarida sayt ma’lumotlarini tozalang yoki boshqa brauzerdan kiring.",
     "enterFullPhone": "Telefon raqamini to‘liq kiriting",
     "enterPhone": "Telefon raqamini kiriting",
     "codeSentTo": "Kod {{phone}} raqamiga yuborildi",
@@ -378,6 +383,10 @@
     "passportSaveFailed": "Pasport ma’lumotlarini saqlab bo‘lmadi"
   },
   "expenses": {
+    "expenseEmployee": "Xodim",
+    "expenseEmployeeHint": "Xarajat kimga yoziladi. Mas’ul sifatida tanlansa, «Kun yakuni»ga kiradi",
+    "paymentDate": "Berilgan sana",
+    "paymentDateHint": "Yozuv shu sana bo‘yicha kun yakuni va kassaga kiradi",
     "title": "Xarajatlar",
     "addExpense": "Xarajat qo‘shish",
     "editExpense": "Xarajatni tahrirlash",
@@ -868,6 +877,7 @@
     "shiftsEmpty": "Tanlangan davrda smenalar bo‘lmagan"
   },
   "reports": {
+    "debtsWithEmployeeChildren": "shu jumladan xodimlar farzandlari: {{amount}}",
     "loadError": "Moliyaviy hisobotni yuklash xatosi",
     "loadFailed": "Moliyaviy hisobotni yuklab bo‘lmadi",
     "services": "Xizmatlar",
@@ -961,6 +971,104 @@
     "advancesDebtsHint": "Kun bo‘yicha tafsilot: kimga avans berildi va kimning qarzi qoldi. Dolzarb qarz ko‘rsatiladi — keyin yopilgan qarz hisobotga kirmaydi.",
     "endpointNotImplemented": "Hisobot endpointi backendda hali amalga oshirilmagan.",
     "lessonsGenerationError": "«Kunlik darslar» hisobotini yaratib bo‘lmadi.",
+    "reconciliation": {
+      "title": "Hisobotlarni solishtirish",
+      "hint": "Hisobotlarni o‘zaro solishtiradi va summalar qayerda va nega mos kelmasligini ko‘rsatadi. Ma’lumotlarni o‘zgartirmaydi.",
+      "day": "Kun uchun",
+      "month": "Oy boshidan",
+      "payrollMonth": "Butun oy uchun maosh va xarajatlar",
+      "ok": "Mos keladi",
+      "explained": "Izohi bor",
+      "problem": "Tekshirish kerak",
+      "allGood": "Barcha hisobotlar mos keladi",
+      "hasProblems": "Tekshirish kerak bo‘lgan farqlar: {{count}}",
+      "unexplained": "Izohsiz",
+      "difference": "Farq",
+      "count": "{{count}} ta",
+      "showItems": "Ko‘rsatish",
+      "hideItems": "Yashirish",
+      "more": "yana {{count}}",
+      "checks": {
+        "cash": {
+          "title": "Naqd",
+          "left": "Kun yakuni",
+          "right": "Kassa"
+        },
+        "cashless": {
+          "title": "Naqdsiz",
+          "left": "Kun yakuni",
+          "right": "Kassa"
+        },
+        "income": {
+          "title": "Barcha tushumlar",
+          "left": "Oylik hisobot",
+          "right": "Kassa"
+        },
+        "expenses": {
+          "title": "Xarajatlar",
+          "left": "Kun yakuni",
+          "right": "Kassa"
+        },
+        "net_cash": {
+          "title": "Jami naqd",
+          "left": "Kun yakuni",
+          "right": "Kassa"
+        },
+        "lessons": {
+          "title": "Tushum va darslar",
+          "left": "Yakundagi tushum",
+          "right": "Kunlik darslar"
+        },
+        "debt": {
+          "title": "Qarzlar",
+          "left": "Hisobotdagi qarz",
+          "right": "O‘tgan darslar uchun qarz"
+        },
+        "payments": {
+          "title": "Qabullar to‘lovi",
+          "left": "Darslar narxi",
+          "right": "To‘lovlar, chegirmalar va qarzlar"
+        },
+        "earnings": {
+          "title": "Mutaxassislarga hisoblash",
+          "left": "Yopilgan darslar",
+          "right": "Maoshga kirgan"
+        },
+        "month_expenses": {
+          "title": "Oylik xarajatlar",
+          "left": "Oy xarajatlari",
+          "right": "Kassa"
+        },
+        "payroll_payments": {
+          "title": "Avanslar, to‘lovlar va ushlanmalar",
+          "left": "Oy xarajatlari",
+          "right": "Maosh hisoboti"
+        }
+      },
+      "reasons": {
+        "cashless_expenses": "Yakun naqddan naqdsiz xarajatlarni ham ayiradi",
+        "group_without_services": "Bolaning xizmati ko‘rsatilmagan guruh darslari",
+        "period_payment": "Davr uchun to‘lov: pul va darslar turli kunlarda",
+        "not_held": "To‘langan, lekin kelmagan",
+        "goods": "Tovarlar",
+        "unpaid": "Darslar hali to‘lanmagan",
+        "appointment_discount": "Qabul chegirmasi tushumdan ayirilmagan",
+        "cancelled_debt": "Bekor qilingan qabullar qarzi",
+        "no_show_debt": "Kelmaganlar uchun qarz",
+        "future_debt": "Kelgusi darslar uchun qarz",
+        "overpaid": "Narxidan ko‘p to‘langan",
+        "underpaid": "Narxidan kam to‘langan, lekin qarz yo‘q",
+        "employee_child": "Xodimlar bolalari: mutaxassisga 0 hisoblangan",
+        "full_discount": "100% chegirma: mutaxassisga 0 hisoblangan",
+        "no_performer": "Mutaxassis ko‘rsatilmagan",
+        "inactive_employee": "Xodim faol emas va maoshga kirmaydi",
+        "other_branch_employee": "Xodim boshqa filialda",
+        "no_salary_rule": "Xodimning bu xizmatga stavkasi yo‘q",
+        "paid_in_other_month": "Shu oy uchun, lekin boshqa oyda berilgan",
+        "for_other_month": "Shu oyda berilgan, lekin boshqa oy uchun",
+        "issued_by_other_branch": "Boshqa filial bergan"
+      }
+    },
     "lessonsHint": "Tanlangan kundagi darslarning xizmatlar bo‘yicha tafsiloti + AFK bo‘limi. Hisobotga faqat to‘langan darslar kiradi."
   },
   "categories": {
@@ -988,6 +1096,9 @@
     "createFirstCategory": "Birinchi kategoriyani yaratish"
   },
   "services": {
+    "reportingCategory": "Hisobotlar uchun toifa",
+    "reportingCategoryHint": "«Kun yakuni» AFK va igna terapiyasi tushumini shu bo‘yicha hisoblaydi",
+    "reportingCategories": {"other": "Boshqa", "afk": "AFK", "lfk": "LFK", "acupuncture": "Igna terapiyasi"},
     "cannotEditRecord": "Bu yozuvni tahrirlab bo‘lmaydi (Services o‘zgartirish jadvalida ID yo‘q).",
     "serviceDeleted": "Xizmat o‘chirildi",
     "deleteError": "Xizmatni o‘chirib bo‘lmadi. RLS huquqlarini tekshiring.",
@@ -1227,6 +1338,10 @@
     "deleteShiftMessage": "«{{name}}» xodimining smenasi o‘chiriladi."
   },
   "patientSearch": {
+    "deleteClient": "Mijozni o‘chirish",
+    "deleteClientConfirm": "«{{name}}» mijozini o‘chirasizmi? U qidiruvdan yo‘qoladi, oldingi qabullar va to‘lovlar hisobotlarda qoladi.",
+    "clientDeleted": "Mijoz o‘chirildi",
+    "deleteClientError": "Mijozni o‘chirib bo‘lmadi",
     "title": "Mijozni qidirish",
     "addClient": "Mijoz qo‘shish",
     "cardTab": "Karta",
@@ -1375,6 +1490,7 @@
       "tooManyAttempts": "Urinishlar juda ko‘p. Bir necha daqiqa kutib, qaytadan urinib ko‘ring.",
       "tooManyBookings": "Bu raqamda administrator qo‘ng‘irog‘ini kutayotgan arizalar bor. Qo‘ng‘iroqni kuting yoki bizga qo‘ng‘iroq qiling.",
       "paymentUnavailable": "Onlayn to‘lov hozir mavjud emas. Bir-ikki daqiqadan keyin urinib ko‘ring yoki {{phone}} telefoni orqali yoziling.",
+      "clientNotFound": "Onlayn yozilish faqat avval qabulimizda bo‘lganlar uchun. Avval yuzma-yuz konsultatsiya kerak: mutaxassis bolani ko‘rib, davolash rejasini tuzadi. Konsultatsiyaga {{phone}} telefoni orqali yoziling.",
       "targetGone": "Bu mutaxassisga yozilish hozir mavjud emas. Sahifani yangilab, qaytadan tanlang.",
       "serverError": "Arizani yuborib bo‘lmadi. Bir daqiqadan keyin qaytadan urinib ko‘ring.",
       "loadText": "Internetni tekshirib, qaytadan urinib ko‘ring.",
@@ -1382,15 +1498,16 @@
       "slotTakenHint": "Siz formani to‘ldirayotganingizda bu vaqt band qilindi. Boshqa vaqtni tanlang."
     },
     "form": {
-      "clientName": "Kimni yozamiz",
-      "clientNameHint": "Ism va familiya. Agar bolani yozayotgan bo‘lsangiz — uning ma’lumotlarini kiriting",
+      "clientName": "F.I.Sh.",
+      "clientNameHint": "Agar bolani yozayotgan bo‘lsangiz — uning F.I.Sh.ini kiriting",
       "birthDate": "Tug‘ilgan sana",
       "optional": "Ixtiyoriy",
       "contactName": "Ismingiz",
       "contactNameHint": "Agar o‘zingizni emas, boshqa kishini yozayotgan bo‘lsangiz — sizga qanday murojaat qilaylik",
       "phone": "Telefon",
-      "phoneHint": "Administrator yozilishni tasdiqlash uchun qo‘ng‘iroq qiladi",
+      "phoneHint": "Klinikada qoldirgan raqamingiz. Administrator yozilishni tasdiqlash uchun qo‘ng‘iroq qiladi",
       "phoneInvalid": "Telefon raqamini tekshiring",
+      "phoneNotFound": "Bu raqam klinika mijozlari orasida yo‘q",
       "comment": "Izoh",
       "required": "Bu maydonni to‘ldiring",
       "submit": "Yozilish",
@@ -1456,6 +1573,7 @@
     "pickLesson": "Mashg‘ulotni tanlang",
     "lessonsCount": "Mashg‘ulotlar: {{count}}",
     "pickTime": "Vaqtni tanlang",
+    "coveredByPicked": "{{time}} dagi yozilishingiz bilan band",
     "pickTimeFirst": "Vaqtni tanlang",
     "localTime": "Vaqt mahalliy, filial bo‘yicha ({{offset}})",
     "daysAhead": "Yaqin {{count}} kun",

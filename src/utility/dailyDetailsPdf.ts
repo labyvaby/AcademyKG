@@ -52,7 +52,7 @@ const buildHtml = (d: DailyDetailsData, suffix: string): string => {
     const dateLabel = dayjs(d.date).format("DD.MM.YYYY");
 
     return `
-    <div style="width:190mm;margin:0 auto;padding:6mm;font-family:Arial, sans-serif;color:#000;box-sizing:border-box;">
+    <div style="width:190mm;margin:0 auto;padding:0 6mm;font-family:Arial, sans-serif;color:#000;box-sizing:border-box;">
       <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
         <colgroup><col style="width:65%"/><col style="width:35%"/></colgroup>
 
@@ -94,9 +94,10 @@ export const generateDailyDetailsPDF = async (data: DailyDetailsData, currencySu
     try {
         const blob = await html2pdf()
             .set({
-                margin: [0, 0, 0, 0],
+                margin: [6, 0, 6, 0], // поля нужны и на второй странице, поэтому не padding-ом
                 image: { type: "jpeg", quality: 0.98 },
                 html2canvas: { scale: 2 },
+                ...({ pagebreak: { mode: ["css", "legacy"], avoid: "tr" } } as object), // не резать строки между страницами; в типах html2pdf опции нет
                 jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
             })
             .from(container)

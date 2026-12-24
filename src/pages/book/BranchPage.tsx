@@ -362,7 +362,8 @@ export const SpecialistPhoto: React.FC<{ specialist: PublicSpecialist; height: n
         alt={specialist.fullName}
         loading="lazy"
         onError={() => setBroken(true)}
-        sx={{ width: "100%", height, objectFit: "cover", display: "block" }}
+        // Фото вертикальные, карточка почти квадратная: прижимаем кадр к верху, чтобы не срезать голову.
+        sx={{ width: "100%", height, objectFit: "cover", objectPosition: "50% 0%", display: "block" }}
       />
     );
   }

@@ -27,8 +27,8 @@ import type { Expense, ExpenseFormValues } from "../../pages/expenses/types";
 import { AppCard, CustomDateTimePicker } from "../ui";
 import dayjs from "dayjs";
 import "dayjs/locale/ru";
-import { roundDateTimeLocalToStep } from "../../utility/time";
 import { useBranchCurrency } from "../../hooks/useBranchCurrency";
+import { useEmployees } from "../../hooks/useEmployees";
 
 type AddExpenseDrawerProps = {
   open: boolean;
@@ -54,6 +54,7 @@ type ExpenseCategory = { id: string; name: string };
 export const AddExpenseDrawer: React.FC<AddExpenseDrawerProps> = ({ open, onClose, onCreated }) => {
   const { t } = useTranslation();
   const { suffix } = useBranchCurrency();
+  const { employees, loading: loadingEmployees } = useEmployees(open);
   const { open: notify } = useNotification();
   const [values, setValues] = React.useState<ExpenseFormValues>(defaultValues);
   const [previewUrl, setPreviewUrl] = React.useState<string | null>(null);
@@ -87,8 +88,7 @@ export const AddExpenseDrawer: React.FC<AddExpenseDrawerProps> = ({ open, onClos
       if (previewUrl) { URL.revokeObjectURL(previewUrl); setPreviewUrl(null); }
       setBusy(false);
       setTouched(false);
-      const nowStr = dayjs().format("YYYY-MM-DDTHH:mm");
-      setExpenseDate(roundDateTimeLocalToStep(nowStr, 15));
+      setExpenseDate("");
     }
   }, [open, previewUrl]);
 
@@ -117,13 +117,13 @@ export const AddExpenseDrawer: React.FC<AddExpenseDrawerProps> = ({ open, onClos
         category: values.category?.trim() || null,
         category_id: values.category_id || null,
         photo: values.photoFile,
-        created_at: (expenseDate ? dayjs(expenseDate) : dayjs()).toISOString()
+        created_at: expenseDate ? dayjs(expenseDate).toISOString() : undefined
 });
       if (created && onCreated) onCreated(created);
       notify?.({ type: "success", message: t("expenses.expenseAdded") });
       onClose();
-    } catch {
-      notify?.({ type: "error", message: t("expenses.createExpenseError") });
+    } catch (e) {
+      notify?.({ type: "error", message: t("expenses.createExpenseError"), description: e instanceof Error ? e.message : undefined });
     } finally {
       setBusy(false);
     }
@@ -169,10 +169,11 @@ export const AddExpenseDrawer: React.FC<AddExpenseDrawerProps> = ({ open, onClos
             <Stack spacing={0.5}>
               <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>{t("expenses.expenseDate")}</Typography>
               <CustomDateTimePicker
-                value={expenseDate ? dayjs(expenseDate) : null}
+                value={expenseDate ? dayjs(expenseDate) : dayjs()}
                 onChange={(val) => setExpenseDate(val ? val.format() : "")}
                 ampm={false}
-                minutesStep={15}
+                maxDate={dayjs()}
+                minutesStep={1}
                 slotProps={{ textField: { fullWidth: true, InputLabelProps: { shrink: true } } }}
               />
             </Stack>
@@ -203,6 +204,22 @@ export const AddExpenseDrawer: React.FC<AddExpenseDrawerProps> = ({ open, onClos
                 renderInput={(params) => <TextField {...params} placeholder={t("expenses.selectCategory")} fullWidth />}
                 loadingText={t("expenses.loadingCategories")}
                 noOptionsText={loadingCategories ? t("common.loading") : t("expenses.noCategories")}
+              />
+            </Stack>
+
+            {/* Сотрудник: на кого записан расход (руководитель, ответственный) */}
+            <Stack spacing={0.5}>
+              <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>{t("expenses.expenseEmployee")}</Typography>
+              <AppAutocomplete
+                options={employees}
+                loading={loadingEmployees}
+                getOptionLabel={(o) => o.full_name}
+                getOptionKey={(o) => o.id}
+                isOptionEqualToValue={(o, v) => o.id === v.id}
+                value={employees.find((e) => e.id === values.employee_id) || null}
+                onChange={(_, v) => setValues((s) => ({ ...s, employee_id: v?.id || null }))}
+                renderInput={(params) => <TextField {...params} placeholder={t("expenses.selectEmployee")} fullWidth helperText={t("expenses.expenseEmployeeHint")} />}
+                noOptionsText={t("expenses.noEmployees")}
               />
             </Stack>
 

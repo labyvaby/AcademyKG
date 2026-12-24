@@ -12,8 +12,8 @@
  * responsiblePerson Алиев Эрмек Орозбекович).
  *
  * Ограничения источников (проверены вживую):
- * - у payroll-транзакций нет даты выдачи — фильтруем по createdAt; аванс,
- *   проведённый задним числом, попадёт в день проведения, а не в «свой»;
+ * - авансы и удержания отбирает бэк по дате проведения (createdOn), месяц
+ *   зарплаты (affectsMonth) не важен — так итог сходится со «Сводкой дня»;
  * - Appointment.debt живой: долг, погашённый позже, исчезает из отчёта
  *   за прошлый день (та же семантика, что у day.debt.debtSum в сводке дня).
  */
@@ -48,7 +48,6 @@ type PayrollTxApi = {
     kind?: string;
     totalAmount?: string | number;
     comment?: string | null;
-    createdAt?: string;
 };
 
 type AggAppointmentApi = {
@@ -85,7 +84,7 @@ export async function assembleDailyDetails(p: AssembleDailyDetailsParams): Promi
 
     const [txRes, dedRes, aggRes] = await Promise.all([
         apiFetch<any>(
-            `/api/v1/payroll-transactions/?kind=advance&affectsMonth=${month}&branch=${p.branchId}&pageSize=500`,
+            `/api/v1/payroll-transactions/?kind=advance&createdOn=${p.date}&branch=${p.branchId}&pageSize=500`,
             { signal: p.signal },
         ),
         // Удержания (kind=deduction) — в т.ч. авто-удержания за детей сотрудников
@@ -93,7 +92,7 @@ export async function assembleDailyDetails(p: AssembleDailyDetailsParams): Promi
         // С 2026-07-06 — отдельная секция «УДЕРЖАНИЯ» со своим итогом; заодно
         // итог «АВАНСЫ» снова сходится со строкой авансов «Сводки дня».
         apiFetch<any>(
-            `/api/v1/payroll-transactions/?kind=deduction&affectsMonth=${month}&branch=${p.branchId}&pageSize=500`,
+            `/api/v1/payroll-transactions/?kind=deduction&createdOn=${p.date}&branch=${p.branchId}&pageSize=500`,
             { signal: p.signal },
         ),
         apiFetch<any>(
@@ -103,15 +102,13 @@ export async function assembleDailyDetails(p: AssembleDailyDetailsParams): Promi
     ]);
 
     // ── Авансы + удержания за день (по дате проведения createdAt, Бишкек) ──
-    const isSameDay = (t: PayrollTxApi) =>
-        Boolean(t.createdAt && dayjsBranch(t.createdAt).format("YYYY-MM-DD") === p.date);
     const toRow = (t: PayrollTxApi, fallbackNote = ""): DailyDetailRow => ({
         name: t.employee?.fullName || "Без имени",
         note: (t.comment ?? "").trim() || fallbackNote,
         amount: num(t.totalAmount),
     });
     const advances: DailyDetailRow[] =
-        unwrapList<PayrollTxApi>(txRes).filter(isSameDay).map((t) => toRow(t));
+        unwrapList<PayrollTxApi>(txRes).map((t) => toRow(t));
 
     // ── Удержания: короткое описание «ребёнок (чей ребёнок, услуга)» ──────
     // Имя ребёнка и услуга живут ТОЛЬКО в тексте comment бэка
@@ -139,7 +136,7 @@ export async function assembleDailyDetails(p: AssembleDailyDetailsParams): Promi
         return toRow(t);
     };
     const deductions: DailyDetailRow[] =
-        unwrapList<PayrollTxApi>(dedRes).filter(isSameDay).map(parseDeduction);
+        unwrapList<PayrollTxApi>(dedRes).map(parseDeduction);
 
     // ── Долги детей за день: приёмы дня с debt > 0, кроме отменённых ──────
     const dayDebts = unwrapList<AggAppointmentApi>(aggRes).filter(

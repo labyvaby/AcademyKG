@@ -30,10 +30,10 @@ const escapeHtml = (s: string): string =>
 
 const td = (
     content: string,
-    opts: { align?: "left" | "right" | "center"; bg?: string; color?: string; bold?: boolean } = {},
+    opts: { align?: "left" | "right" | "center"; bg?: string; color?: string; bold?: boolean; wrap?: boolean } = {},
 ): string => {
-    const { align = "left", bg, color, bold = true } = opts;
-    return `<td style="border:${BORDER};padding:1.5mm 2.5mm;font-size:9.5pt;${bold ? "font-weight:700;" : ""}text-align:${align};${bg ? `background:${bg};` : ""}${color ? `color:${color};` : ""}white-space:nowrap;">${content}</td>`;
+    const { align = "left", bg, color, bold = true, wrap = false } = opts;
+    return `<td style="border:${BORDER};padding:1.5mm 2.5mm;font-size:9.5pt;${bold ? "font-weight:700;" : ""}text-align:${align};${bg ? `background:${bg};` : ""}${color ? `color:${color};` : ""}${wrap ? "word-break:break-word;" : "white-space:nowrap;"}">${content}</td>`;
 };
 
 // Жёлтая шапка на всю ширину (дата / «АФК <дата>»).
@@ -59,7 +59,7 @@ const buildHtml = (d: DailyLessonsData, currencySuffix: string): string => {
             const bg = row.blue ? BLUE : undefined;
             const color = row.blue ? "#fff" : undefined;
             return `<tr>
-              ${td(escapeHtml(row.label), { bg, color })}
+              ${td(escapeHtml(row.label), { bg, color, wrap: true })}
               ${td(fmt(row.count), { align: "right", bg, color })}
               ${td(fmt(row.unitPrice), { align: "right", bg, color })}
               ${td(fmt(row.total), { align: "right", bg, color })}
@@ -78,7 +78,7 @@ const buildHtml = (d: DailyLessonsData, currencySuffix: string): string => {
     const afkBody = d.afkRows
         .map(
             (row) => `<tr>
-              ${td(escapeHtml(row.label), {})}
+              ${td(escapeHtml(row.label), { wrap: true })}
               ${td(fmt(row.count), { align: "right" })}
               ${td(fmt(row.unitPrice), { align: "right" })}
               ${td(fmt(row.total), { align: "right" })}
@@ -94,7 +94,7 @@ const buildHtml = (d: DailyLessonsData, currencySuffix: string): string => {
     </tr>`;
 
     return `
-    <div style="width:190mm;margin:0 auto;padding:6mm;font-family:Arial, sans-serif;color:#000;box-sizing:border-box;">
+    <div style="width:190mm;margin:0 auto;padding:0 6mm;font-family:Arial, sans-serif;color:#000;box-sizing:border-box;">
       <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
         <colgroup>
           <col style="width:55%"/><col style="width:12%"/><col style="width:16%"/><col style="width:17%"/>
@@ -129,10 +129,11 @@ export const generateDailyLessonsPDF = async (data: DailyLessonsData, currencySu
     try {
         const blob = await html2pdf()
             .set({
-                margin: [0, 0, 0, 0],
+                margin: [6, 0, 6, 0], // поля нужны и на второй странице, поэтому не padding-ом
                 filename: `zanyatiya_${data.date}.pdf`,
                 image: { type: "jpeg", quality: 0.98 },
                 html2canvas: { scale: 2 },
+                ...({ pagebreak: { mode: ["css", "legacy"], avoid: "tr" } } as object), // не резать строки между страницами; в типах html2pdf опции нет
                 jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
             })
             .from(container)

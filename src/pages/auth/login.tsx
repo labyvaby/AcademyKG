@@ -40,6 +40,7 @@ import {
   PASSWORD_RESET_FLOW_KEY,
 } from "../../services/auth";
 import { refetchPermissions } from "../../hooks/usePermissions";
+import { isApiError } from "../../utility/apiClient";
 
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_MS = 5 * 60 * 1000; // 5 минут
@@ -53,7 +54,31 @@ function getFailState(): { count: number; lockedUntil: number } {
 }
 
 function setFailState(count: number, lockedUntil: number) {
-  localStorage.setItem("login_fail_state", JSON.stringify({ count, lockedUntil }));
+  try {
+    localStorage.setItem("login_fail_state", JSON.stringify({ count, lockedUntil }));
+  } catch { /* хранилище недоступно — блокировка останется только в памяти */ }
+}
+
+/** Браузер не смог записать в localStorage (переполнена квота). */
+function isStorageQuotaError(err: unknown): boolean {
+  return (
+    err instanceof DOMException &&
+    (err.name === "QuotaExceededError" || err.name === "NS_ERROR_DOM_QUOTA_REACHED" || err.code === 22)
+  );
+}
+
+/** fetch не дошёл до сервера (нет сети, обрыв TLS). */
+function isNetworkError(err: unknown): boolean {
+  return err instanceof TypeError && /fetch|network|load failed/i.test(err.message);
+}
+
+/**
+ * Неудачная попытка — только если сервер отверг данные (4xx). Ошибки сети,
+ * браузера и сервера (5xx) не значат, что введён неверный пароль или код, и не
+ * должны приближать блокировку входа.
+ */
+function isRejectedCredentials(err: unknown): boolean {
+  return isApiError(err) && typeof err.status === "number" && err.status >= 400 && err.status < 500 && err.status !== 429;
 }
 
 function clearFailState() {
@@ -162,6 +187,8 @@ const LoginPage: React.FC = () => {
   }, [navigate, redirectTo]);
 
   const getErrorMessage = (err: unknown): string => {
+    if (isStorageQuotaError(err)) return t("login.storageError");
+    if (isNetworkError(err)) return t("login.networkError");
     if (err instanceof Error) return err.message;
     if (typeof err === "object" && err !== null && "message" in err) {
       return String((err as { message: unknown }).message);
@@ -181,6 +208,13 @@ const LoginPage: React.FC = () => {
       return true;
     }
     return false;
+  };
+
+  const handleLoginError = (err: unknown) => {
+    if (!handle429FromServer(err) && isRejectedCredentials(err)) {
+      handleFailedAttempt();
+    }
+    setErrorMsg(getErrorMessage(err));
   };
 
   const handleSendCode = async (e: React.FormEvent) => {
@@ -243,8 +277,7 @@ const LoginPage: React.FC = () => {
       await refetchPermissions();
       navigate(redirectTo, { replace: true });
     } catch (err) {
-      handleFailedAttempt();
-      setErrorMsg(getErrorMessage(err));
+      handleLoginError(err);
     } finally {
       setLoading(false);
     }
@@ -275,10 +308,7 @@ const LoginPage: React.FC = () => {
       await refetchPermissions();
       navigate(redirectTo, { replace: true });
     } catch (err) {
-      if (!handle429FromServer(err)) {
-        handleFailedAttempt();
-      }
-      setErrorMsg(getErrorMessage(err));
+      handleLoginError(err);
     } finally {
       setLoading(false);
     }
@@ -302,10 +332,7 @@ const LoginPage: React.FC = () => {
       await refetchPermissions();
       navigate(redirectTo, { replace: true });
     } catch (err) {
-      if (!handle429FromServer(err)) {
-        handleFailedAttempt();
-      }
-      setErrorMsg(getErrorMessage(err));
+      handleLoginError(err);
     } finally {
       setLoading(false);
     }

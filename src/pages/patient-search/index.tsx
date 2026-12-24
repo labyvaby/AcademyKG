@@ -5,7 +5,9 @@ import { Box, Grid, Typography, Tabs, Tab } from "@mui/material";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
 
+import { useNotification } from "@refinedev/core";
 import { AppBottomSheet, PageHeader } from "../../components/ui";
+import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import { usePatientSearchWithCache } from "./usePatientSearchWithCache";
 import { usePatientHistory } from "./usePatientHistory";
@@ -55,6 +57,10 @@ export const PatientSearchPage: React.FC = () => {
 
   const canCreatePatient = hasPermission(PERMISSIONS.RECEPTION_READ);
   const canUpdatePatient = hasPermission(PERMISSIONS.CLIENTS_UPDATE);
+  const canDeletePatient = hasPermission(PERMISSIONS.CLIENTS_DELETE);
+  const { open: notify } = useNotification();
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
 
 
@@ -68,6 +74,7 @@ export const PatientSearchPage: React.FC = () => {
     loadMore,
     reload,
     patchPatient,
+    removePatient,
     selectedPatient: selected,
     setSelectedPatient: setSelected,
   } = usePatientSearchWithCache();
@@ -267,6 +274,28 @@ export const PatientSearchPage: React.FC = () => {
       }
     : null;
 
+  // Мягкое удаление: клиент пропадает из поиска, его приёмы и оплаты остаются
+  const handleDeletePatient = async () => {
+    if (!selected) return;
+    const id = selected.id;
+    setDeleting(true);
+    try {
+      await apiFetch(`/api/v1/clients/${id}/`, { method: "DELETE" });
+      removePatient(id);
+      setSelected(null);
+      setDeleteOpen(false);
+      notify?.({ type: "success", message: t("patientSearch.clientDeleted") });
+    } catch (e) {
+      notify?.({
+        type: "error",
+        message: t("patientSearch.deleteClientError"),
+        description: e instanceof Error ? e.message : undefined,
+      });
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   const patientCardDocProps = canUpdatePatient
     ? { documents, onAddDocument: handleAddDocument, onDeleteDocument: handleDeleteDocument }
     : {};
@@ -284,6 +313,7 @@ export const PatientSearchPage: React.FC = () => {
           lastHeight={vitals?.height}
           lastTemperature={vitals?.temperature}
           onEdit={canUpdatePatient ? () => setEditOpen(true) : undefined}
+          onDelete={canDeletePatient ? () => setDeleteOpen(true) : undefined}
           onTopUp={canUpdatePatient ? () => setTopUpOpen(true) : undefined}
           balance={balance}
           {...patientCardDocProps}
@@ -399,6 +429,7 @@ export const PatientSearchPage: React.FC = () => {
                         lastHeight={vitals?.height}
                         lastTemperature={vitals?.temperature}
                         onEdit={canUpdatePatient ? () => setEditOpen(true) : undefined}
+                        onDelete={canDeletePatient ? () => setDeleteOpen(true) : undefined}
                         onTopUp={canUpdatePatient ? () => setTopUpOpen(true) : undefined}
                         balance={balance}
                         {...patientCardDocProps}
@@ -437,6 +468,7 @@ export const PatientSearchPage: React.FC = () => {
                     lastHeight={vitals?.height}
                     lastTemperature={vitals?.temperature}
                     onEdit={canUpdatePatient ? () => setEditOpen(true) : undefined}
+                    onDelete={canDeletePatient ? () => setDeleteOpen(true) : undefined}
                     onTopUp={canUpdatePatient ? () => setTopUpOpen(true) : undefined}
                     balance={balance}
                     {...patientCardDocProps}
@@ -461,6 +493,17 @@ export const PatientSearchPage: React.FC = () => {
           )}
         </Grid>
       </Box>
+
+      <ConfirmDialog
+        open={deleteOpen}
+        onClose={() => { if (!deleting) setDeleteOpen(false); }}
+        onConfirm={handleDeletePatient}
+        title={t("patientSearch.deleteClient")}
+        message={t("patientSearch.deleteClientConfirm", { name: selected?.fio ?? "" })}
+        confirmText={t("common.delete")}
+        variant="error"
+        loading={deleting}
+      />
 
       {/* Drawer: Добавить клиента */}
       <AddPatientDrawer

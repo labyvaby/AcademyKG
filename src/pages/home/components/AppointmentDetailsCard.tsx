@@ -56,6 +56,7 @@ import { canSeePatientBalance, canViewSpecialistContent, canViewAllAppointments 
 import { getStatusConfig, getStatusChipSx, APPOINTMENT_STATUSES } from "../../../config/appointmentStatuses";
 import { useAppointmentDetails } from "../../../hooks/useAppointmentDetails";
 import { usePatientBalance } from "../../patient-search/usePatientBalance";
+import { clearPatientHistoryCache } from "../../patient-search/usePatientHistory";
 
 import { Appointment } from "../types";
 import { useBranchCurrency } from "../../../hooks/useBranchCurrency";
@@ -223,11 +224,7 @@ export const AppointmentDetailsCard: React.FC<AppointmentDetailsCardProps> = ({
         });
 
         // Чистим кэш истории клиентов
-        try {
-          Object.keys(localStorage)
-            .filter(k => k.startsWith("patientSearch.history.v1."))
-            .forEach(k => localStorage.removeItem(k));
-        } catch { /* ignore */ }
+        clearPatientHistoryCache();
 
         open?.({
           message: t("details.appointmentDeleted"),

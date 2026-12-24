@@ -25,6 +25,7 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import FileDownloadOutlined from '@mui/icons-material/FileDownloadOutlined';
 import PrintOutlined from '@mui/icons-material/PrintOutlined';
+import RuleOutlined from '@mui/icons-material/RuleOutlined';
 
 import { PageHeader, MonthNavigation, ReportBranchSelect } from "../../components/ui";
 import { usePageTitle } from "../../hooks/usePageTitle";
@@ -38,6 +39,7 @@ import SalaryReportRow from "./components/SalaryReportRow";
 import DailySummaryDialog from "./components/DailySummaryDialog";
 import DailyAdvancesDebtsDialog from "./components/DailyAdvancesDebtsDialog";
 import DailyLessonsDialog from "./components/DailyLessonsDialog";
+import ReconciliationDialog from "./components/ReconciliationDialog";
 
 // Гармоничная палитра
 const C = {
@@ -125,6 +127,7 @@ const SalaryReportsPage: React.FC = () => {
     const [dailySummaryOpen, setDailySummaryOpen] = useState(false);
     const [advancesDebtsOpen, setAdvancesDebtsOpen] = useState(false);
     const [dailyLessonsOpen, setDailyLessonsOpen] = useState(false);
+    const [reconciliationOpen, setReconciliationOpen] = useState(false);
     const activeMonths = useAvailableReportMonths("payrollMonths");
     const month = useMemo(() => dayjs(selectedDate).format('YYYY-MM'), [selectedDate]);
     const branchKey = branchId ?? "all";
@@ -275,7 +278,7 @@ const SalaryReportsPage: React.FC = () => {
                 <Stack spacing={{ xs: 2, md: 3 }} sx={{ display: 'flex', flexDirection: 'column' }}>
 
                     {/* Действия отчёта */}
-                    <Stack direction="row" spacing={1.5} justifyContent="flex-end" alignItems="center" sx={{ px: 0.5 }}>
+                    <Stack direction="row" spacing={1.5} justifyContent="flex-end" alignItems="center" flexWrap="wrap" useFlexGap sx={{ px: 0.5 }}>
                         <ReportBranchSelect />
                         <Button
                             variant="outlined"
@@ -300,6 +303,14 @@ const SalaryReportsPage: React.FC = () => {
                             onClick={() => setDailyLessonsOpen(true)}
                         >
                             {t("salaryReports.dailyLessons")}
+                        </Button>
+                        <Button
+                            variant="outlined"
+                            size="small"
+                            startIcon={<RuleOutlined />}
+                            onClick={() => setReconciliationOpen(true)}
+                        >
+                            {t("salaryReports.reconciliation.title")}
                         </Button>
                     </Stack>
 
@@ -470,6 +481,7 @@ const SalaryReportsPage: React.FC = () => {
                     onClose={() => setAdvancesDebtsOpen(false)}
                     initialDate={selectedDate}
                 />
+                <ReconciliationDialog open={reconciliationOpen} onClose={() => setReconciliationOpen(false)} />
                 <DailyLessonsDialog
                     open={dailyLessonsOpen}
                     onClose={() => setDailyLessonsOpen(false)}
