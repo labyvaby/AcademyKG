@@ -24,6 +24,16 @@ export interface TokenRefreshResponse {
 }
 
 /**
+ * Вход паролем и проверка SMS-кода — без клиентского rate-limit apiFetch.
+ * Он считал любые запросы, в том числе успешные входы, и после 5 за 5 минут
+ * (смена сотрудников за общим компьютером, повторный вход) показывал
+ * «Слишком много неудачных попыток», не обращаясь к серверу. Подбор пароля
+ * ограничивают счётчик неудачных попыток на странице входа и сервер
+ * (throttle + блокировка по логину). Запрос SMS-кода (это деньги) — под лимитом.
+ */
+const SKIP_CLIENT_LIMIT_FOR_LOGIN = true;
+
+/**
  * Шаг 1: Запрос SMS-кода на телефон.
  * POST /api/v1/auth/login/
  * Body: { phoneNumber: string }
@@ -62,7 +72,8 @@ export async function verifySmsCode(
       method: "POST",
       body: JSON.stringify({ phoneNumber, code, purpose }),
     },
-    true
+    true,
+    SKIP_CLIENT_LIMIT_FOR_LOGIN
   );
 
   const access = res?.data?.accessToken ?? res?.data?.access ?? res?.access ?? "";
@@ -91,7 +102,8 @@ export async function loginWithEmail(
       method: "POST",
       body: JSON.stringify({ email, password }),
     },
-    true
+    true,
+    SKIP_CLIENT_LIMIT_FOR_LOGIN
   );
 
   const access = res?.data?.accessToken ?? res?.data?.access ?? res?.access ?? "";
@@ -122,7 +134,8 @@ export async function loginWithPhone(
       method: "POST",
       body: JSON.stringify({ phoneNumber, password }),
     },
-    true
+    true,
+    SKIP_CLIENT_LIMIT_FOR_LOGIN
   );
 
   const access = res?.data?.accessToken ?? res?.data?.access ?? res?.access ?? "";

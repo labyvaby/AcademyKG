@@ -7,9 +7,39 @@ import React from "react";
 import { fetchAllPages } from "../../utility/pagination";
 import type { HistoryRow, Patient } from "../../types/models";
 
-const HISTORY_CACHE_PREFIX = "patientSearch.history.v1.";
-
 type HistoryCache = { ts: number; items: HistoryRow[] };
+
+// Кэш в памяти вкладки, а не в localStorage: полная история каждого открытого
+// клиента копилась там без удаления и переполняла квоту браузера — после этого
+// не сохранялись токены, и вход переставал работать.
+const HISTORY_CACHE_TTL_MS = 5 * 60 * 1000;
+const HISTORY_CACHE_MAX_ENTRIES = 30;
+const historyCache = new Map<string, HistoryCache>();
+
+function readHistoryCache(id: string): HistoryRow[] | null {
+  const entry = historyCache.get(id);
+  if (!entry) return null;
+  if (Date.now() - entry.ts >= HISTORY_CACHE_TTL_MS) {
+    historyCache.delete(id);
+    return null;
+  }
+  return entry.items;
+}
+
+function writeHistoryCache(id: string, items: HistoryRow[]) {
+  historyCache.delete(id); // переставляем в конец — Map хранит порядок вставки
+  historyCache.set(id, { ts: Date.now(), items });
+  while (historyCache.size > HISTORY_CACHE_MAX_ENTRIES) {
+    const oldest = historyCache.keys().next().value;
+    if (oldest === undefined) break;
+    historyCache.delete(oldest);
+  }
+}
+
+/** Сбросить кэш истории всех клиентов (например после удаления приёма). */
+export function clearPatientHistoryCache() {
+  historyCache.clear();
+}
 
 function mapAppointmentToHistoryRow(r: any): HistoryRow {
   const servicesArr: any[] = Array.isArray(r.services) ? r.services : [];
@@ -61,11 +91,7 @@ export function usePatientHistory(selected: Patient | null) {
 
   const invalidate = React.useCallback(() => {
     if (!selectedId) return;
-    try {
-      localStorage.removeItem(HISTORY_CACHE_PREFIX + selectedId);
-    } catch {
-      // noop
-    }
+    historyCache.delete(selectedId);
   }, [selectedId]);
 
   const reload = React.useCallback(() => {
@@ -93,20 +119,12 @@ export function usePatientHistory(selected: Patient | null) {
         setLoading(true);
         setErrorMsg(null);
 
-        // Try cache first
-        try {
-          const raw = localStorage.getItem(HISTORY_CACHE_PREFIX + selectedId);
-          if (raw) {
-            const parsed = JSON.parse(raw) as HistoryCache;
-            // Cache valid for 5 minutes
-            if (Date.now() - parsed.ts < 5 * 60 * 1000) {
-              setHistory(parsed.items || []);
-              setLoading(false);
-              return;
-            }
-          }
-        } catch {
-          // ignore cache errors
+        // Сначала кэш (5 минут)
+        const cached = readHistoryCache(selectedId);
+        if (cached) {
+          setHistory(cached);
+          setLoading(false);
+          return;
         }
 
         // Load from REST API. Передаём signal — при быстром переключении
@@ -125,13 +143,7 @@ export function usePatientHistory(selected: Patient | null) {
 
         setHistory(hist);
 
-        // Cache result
-        try {
-          const payload: HistoryCache = { ts: Date.now(), items: hist };
-          localStorage.setItem(HISTORY_CACHE_PREFIX + selectedId, JSON.stringify(payload));
-        } catch {
-          // ignore
-        }
+        writeHistoryCache(selectedId, hist);
       } catch (e: any) {
         if (ctrl.signal.aborted || e?.name === "AbortError") return;
         console.error("usePatientHistory error:", e);

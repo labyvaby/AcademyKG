@@ -160,14 +160,42 @@ function isAccessTokenExpired(token: string | null | undefined): boolean {
   return exp <= nowSeconds + ACCESS_EXPIRY_LEEWAY_SECONDS;
 }
 
+// Прежние кэши в localStorage, которые росли без ограничений (история приёмов
+// каждого открытого клиента). Переполняли квоту браузера — и токены входа
+// переставали сохраняться. Теперь кэш в памяти, старые ключи вычищаем.
+const LEGACY_CACHE_PREFIXES = ["patientSearch.history.v1."];
+
+/** Удаляет устаревшие кэши из localStorage. Возвращает число удалённых ключей. */
+export function purgeLegacyStorageCaches(): number {
+  try {
+    const keys = Object.keys(localStorage).filter((k) =>
+      LEGACY_CACHE_PREFIXES.some((prefix) => k.startsWith(prefix)),
+    );
+    keys.forEach((k) => localStorage.removeItem(k));
+    return keys.length;
+  } catch {
+    return 0;
+  }
+}
+
+function writeTokens(access: string, refresh: string) {
+  localStorage.setItem(TOKEN_KEY, access);
+  localStorage.setItem(REFRESH_KEY, refresh);
+  localStorage.setItem(SESSION_STARTED_AT_KEY, String(Date.now()));
+  localStorage.removeItem(LOGOUT_AT_KEY);
+}
+
 export const tokenStorage = {
   getAccess: () => localStorage.getItem(TOKEN_KEY),
   getRefresh: () => localStorage.getItem(REFRESH_KEY),
   set: (access: string, refresh: string) => {
-    localStorage.setItem(TOKEN_KEY, access);
-    localStorage.setItem(REFRESH_KEY, refresh);
-    localStorage.setItem(SESSION_STARTED_AT_KEY, String(Date.now()));
-    localStorage.removeItem(LOGOUT_AT_KEY);
+    try {
+      writeTokens(access, refresh);
+    } catch (err) {
+      // Хранилище переполнено — освобождаем место от кэшей и пробуем ещё раз.
+      if (purgeLegacyStorageCaches() === 0) throw err;
+      writeTokens(access, refresh);
+    }
   },
   clear: () => {
     localStorage.removeItem(TOKEN_KEY);
@@ -203,7 +231,12 @@ async function refreshAccessToken(): Promise<string | null> {
     const json = await res.json();
     const newAccess: string = json?.data?.accessToken ?? json?.data?.access ?? json?.access;
     if (newAccess) {
-      localStorage.setItem("academy_access_token", newAccess);
+      try {
+        localStorage.setItem(TOKEN_KEY, newAccess);
+      } catch {
+        purgeLegacyStorageCaches();
+        localStorage.setItem(TOKEN_KEY, newAccess);
+      }
       return newAccess;
     }
     return null;
