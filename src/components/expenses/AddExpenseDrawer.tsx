@@ -122,8 +122,8 @@ export const AddExpenseDrawer: React.FC<AddExpenseDrawerProps> = ({ open, onClos
       if (created && onCreated) onCreated(created);
       notify?.({ type: "success", message: t("expenses.expenseAdded") });
       onClose();
-    } catch {
-      notify?.({ type: "error", message: t("expenses.createExpenseError") });
+    } catch (e) {
+      notify?.({ type: "error", message: t("expenses.createExpenseError"), description: e instanceof Error ? e.message : undefined });
     } finally {
       setBusy(false);
     }

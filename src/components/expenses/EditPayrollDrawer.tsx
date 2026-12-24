@@ -24,7 +24,7 @@ import { PAYROLL_KIND_OPTIONS, type PayrollTransaction, type PayrollFormValues }
 import { useEmployees } from "../../hooks/useEmployees";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
-import { dayjsBranch } from "../../utility/branchTime";
+import { dayjsBranch, nowInBranch } from "../../utility/branchTime";
 import { useBranchCurrency } from "../../hooks/useBranchCurrency";
 
 type EditPayrollDrawerProps = {
@@ -75,7 +75,9 @@ export const EditPayrollDrawer: React.FC<EditPayrollDrawerProps> = ({ open, onCl
         kind: values.kind!,
         affects_month: values.affects_month,
         // Время исходной записи не трогаем, пока дату не поменяли
-        created_at: values.paid_on !== initialValues.paid_on ? paidOnToIso(values.paid_on) : undefined,
+        created_at: values.paid_on && values.paid_on !== initialValues.paid_on
+          ? paidOnToIso(values.paid_on) ?? nowInBranch().format()
+          : undefined,
         name: values.name?.trim() || null,
         cash_amount: Number(values.cash_amount) || 0,
         cashless_amount: Number(values.cashless_amount) || 0,
@@ -84,8 +86,8 @@ export const EditPayrollDrawer: React.FC<EditPayrollDrawerProps> = ({ open, onCl
       if (onUpdated) onUpdated(updated);
       notify?.({ type: "success", message: t("expenses.transactionUpdated") });
       onClose();
-    } catch {
-      notify?.({ type: "error", message: t("expenses.updateTransactionError") });
+    } catch (e) {
+      notify?.({ type: "error", message: t("expenses.updateTransactionError"), description: e instanceof Error ? e.message : undefined });
     } finally {
       setBusy(false);
     }

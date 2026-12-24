@@ -24,6 +24,7 @@ import { PAYROLL_KIND_OPTIONS, type PayrollTransaction, type PayrollFormValues }
 import { useEmployees } from "../../hooks/useEmployees";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
+import { nowInBranch } from "../../utility/branchTime";
 import { useBranchCurrency } from "../../hooks/useBranchCurrency";
 
 type AddPayrollDrawerProps = {
@@ -35,8 +36,8 @@ type AddPayrollDrawerProps = {
 const defaultValues: PayrollFormValues = {
   employee_id: null,
   kind: null,
-  affects_month: dayjs().format("YYYY-MM"),
-  paid_on: dayjs().format("YYYY-MM-DD"),
+  affects_month: "",
+  paid_on: "",
   name: "",
   cash_amount: 0,
   cashless_amount: 0,
@@ -53,8 +54,10 @@ export const AddPayrollDrawer: React.FC<AddPayrollDrawerProps> = ({ open, onClos
   const { employees, loading: loadingEmployees } = useEmployees(open);
 
   React.useEffect(() => {
-    if (!open) {
-      setValues({ ...defaultValues, affects_month: dayjs().format("YYYY-MM"), paid_on: dayjs().format("YYYY-MM-DD") });
+    // Даты ставим при открытии: страница может быть открыта со вчерашнего дня
+    if (open) {
+      const now = nowInBranch();
+      setValues({ ...defaultValues, affects_month: now.format("YYYY-MM"), paid_on: now.format("YYYY-MM-DD") });
       setBusy(false);
       setTouched(false);
     }
@@ -85,8 +88,8 @@ export const AddPayrollDrawer: React.FC<AddPayrollDrawerProps> = ({ open, onClos
       if (onCreated) onCreated(created);
       notify?.({ type: "success", message: t("expenses.transactionAdded") });
       onClose();
-    } catch {
-      notify?.({ type: "error", message: t("expenses.createTransactionError") });
+    } catch (e) {
+      notify?.({ type: "error", message: t("expenses.createTransactionError"), description: e instanceof Error ? e.message : undefined });
     } finally {
       setBusy(false);
     }

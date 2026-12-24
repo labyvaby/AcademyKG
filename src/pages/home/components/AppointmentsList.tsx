@@ -35,6 +35,13 @@ import type { Shift } from "../../../services/shifts";
 
 import type { EmployeesRow } from "../../expenses/types";
 
+// Отменённые и неявки в счётчик не входят — как в «Сводке дня»
+const NOT_HELD_STATUSES = new Set([
+  "cancelled", "canceled", "отменено",
+  "no_show", "not_came", "patient_not_came", "trainer_not_came", "клиент не пришел",
+]);
+const isNotHeld = (status?: string | null) => NOT_HELD_STATUSES.has((status ?? "").trim().toLowerCase());
+
 type AppointmentsListProps = {
   titleDate: string; // formatted dd.MM.yyyy
   loading: boolean;
@@ -346,11 +353,13 @@ export const AppointmentsList: React.FC<AppointmentsListProps & { onAddSlot?: (d
       if (isSingleDay && item.appointment_at && dayjsBranch(item.appointment_at).format("DD.MM.YYYY") !== titleDate) return;
       if (item.is_group && item.group_data) {
         item.group_data.participants.forEach((p) => {
+          if (isNotHeld(p.status)) return;
           visits += 1;
           clients.add(p.patientId || p.patientName);
         });
         return;
       }
+      if (isNotHeld(item.status)) return;
       visits += 1;
       const key = item.patient_id || item.patient_name;
       if (key) clients.add(String(key));

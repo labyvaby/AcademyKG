@@ -117,8 +117,8 @@ export const EditExpenseDrawer: React.FC<EditExpenseDrawerProps> = ({ open, onCl
       if (updated && onUpdated) onUpdated(updated);
       notify?.({ type: "success", message: t("expenses.expenseUpdated") });
       onClose();
-    } catch {
-      notify?.({ type: "error", message: t("expenses.updateExpenseError") });
+    } catch (e) {
+      notify?.({ type: "error", message: t("expenses.updateExpenseError"), description: e instanceof Error ? e.message : undefined });
     } finally {
       setBusy(false);
     }
