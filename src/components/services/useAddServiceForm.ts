@@ -8,7 +8,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useNotification } from "@refinedev/core";
-import { createService } from "../../services/services";
+import { createService, type ServiceReportingCategory } from "../../services/services";
 import { useEffectiveBranch } from "../../hooks/useEffectiveBranch";
 
 export type CreatedService = {
@@ -44,6 +44,7 @@ export function useAddServiceForm({ open, onClose, onCreated }: UseAddServiceFor
   const [isGroup, setIsGroup] = React.useState(false);
   const [maxParticipants, setMaxParticipants] = React.useState("");
   const [durationMinutes, setDurationMinutes] = React.useState("");
+  const [reportingCategory, setReportingCategory] = React.useState<ServiceReportingCategory>("other");
   const [photoFile, setPhotoFile] = React.useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
@@ -59,6 +60,7 @@ export function useAddServiceForm({ open, onClose, onCreated }: UseAddServiceFor
       setIsGroup(false);
       setMaxParticipants("");
       setDurationMinutes("");
+      setReportingCategory("other");
       setPhotoFile(null);
       setPhotoPreview(null);
       setBusy(false);
@@ -123,6 +125,7 @@ export function useAddServiceForm({ open, onClose, onCreated }: UseAddServiceFor
         isGroup,
         maxParticipants: isGroup && maxParticipants ? Number(maxParticipants) : null,
         durationMinutes: durationMinutes ? Number(durationMinutes) : null,
+        reportingCategory,
         imageUrl: photoFile,
       });
 
@@ -147,7 +150,7 @@ export function useAddServiceForm({ open, onClose, onCreated }: UseAddServiceFor
     } finally {
       setBusy(false);
     }
-  }, [name, price, photoFile, description, isActive, isGroup, maxParticipants, durationMinutes, branchId, onClose, onCreated, notify, t]);
+  }, [name, price, photoFile, description, isActive, isGroup, maxParticipants, durationMinutes, reportingCategory, branchId, onClose, onCreated, notify, t]);
 
   const submitDisabled =
     !name.trim() ||
@@ -164,6 +167,7 @@ export function useAddServiceForm({ open, onClose, onCreated }: UseAddServiceFor
       isGroup,
       maxParticipants,
       durationMinutes,
+      reportingCategory,
       photoFile,
       photoPreview,
       busy,
@@ -177,6 +181,7 @@ export function useAddServiceForm({ open, onClose, onCreated }: UseAddServiceFor
       setIsGroup,
       setMaxParticipants,
       setDurationMinutes,
+      setReportingCategory,
       onPickPhoto,
       handleSubmit,
     },

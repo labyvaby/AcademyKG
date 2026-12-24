@@ -46,13 +46,25 @@ const toRow = (d: ApiEmployee): EmployeesRow => {
 const fetchEmployeesBase = async (branchId?: string): Promise<ApiEmployee[]> => {
   try {
     const branchParam = branchId ? `&branch=${branchId}` : "";
-    const res: any = await apiFetch(`/api/v1/employees/?status=active${branchParam}`);
-    // Handle nesting if API returns { data: { results: [...] } }
-    let results = res?.data?.results ?? res?.results;
-    if (!results && res?.data && Array.isArray(res.data)) {
-        results = res.data;
+    // Без pageSize сервер отдаёт первые 20 сотрудников — списки (аванс, зарплата)
+    // обрывались на середине алфавита. Берём максимальную страницу и дочитываем остальные.
+    const PAGE_SIZE = 500;
+    const all: ApiEmployee[] = [];
+    for (let page = 1; page <= 20; page++) {
+      const res: any = await apiFetch(
+        `/api/v1/employees/?status=active${branchParam}&pageSize=${PAGE_SIZE}&page=${page}`,
+      );
+      // Handle nesting if API returns { data: { results: [...] } }
+      let results = res?.data?.results ?? res?.results;
+      if (!results && res?.data && Array.isArray(res.data)) {
+          results = res.data;
+      }
+      const chunk: ApiEmployee[] = results ?? [];
+      all.push(...chunk);
+      const hasNext = Boolean(res?.data?.next ?? res?.next);
+      if (!hasNext || chunk.length < PAGE_SIZE) break;
     }
-    return results ?? [];
+    return all;
   } catch (err) {
     console.error("apiFetch fetchEmployeesBase error:", err);
     throw err;

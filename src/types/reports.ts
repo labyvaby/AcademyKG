@@ -98,7 +98,8 @@ export interface ExpensesMonthlyTotals {
     totalExpenses: number;
     payrollExpenses: number;
     advanceExpenses: number;
-    deductionExpenses: number;   // удержания/штрафы (есть в OpenAPI)
+    deductionExpenses: number;   // удержания/штрафы — в totalExpenses НЕ входят
+    employeeChildDeductionExpenses?: number; // из них — за приёмы детей сотрудников
     operationalExpenses: number;
     otherExpenses?: number;
     cashExpenses: number;
@@ -147,10 +148,12 @@ export interface SpecialistPayslipSlot {
     // "Поступила" = paid_cash + paid_card + paid_balance + paid_bonuses (включая бонусы).
     sum: string;                        // decimal-строка ("1000.00")
     // Доля специалиста за слот через payroll-формулу:
-    //   paymentFactor = (paid_cash + paid_card + paid_balance) / total_cost   // БЕЗ бонусов
+    //   paymentFactor = (paid_cash + paid_card + paid_balance + paid_by_period) / total_amount   // БЕЗ бонусов
+    //   занятие по абонементу: paymentFactor = 1, service_price — цена до обнуления
     //   earned        = service_price * paymentFactor * percent
     // Неоплаченный приём → sum = "0.00", earned = "0.00".
     earned: string;                     // decimal-строка
+    discount?: string;                  // скидка на занятие (строки + доля скидки приёма)
 }
 
 export interface SpecialistPayslipDay {
@@ -180,9 +183,7 @@ export interface SpecialistPayslipResponse {
         summaryScope: "month";          // summary ВСЕГДА считается за календарный месяц
         detailScope: PayslipDetailScope;
     };
-    // ВНИМАНИЕ: summary — за весь месяц. Слоты days[] могут не покрывать его
-    // полностью (приёмы вне сетки 08–18 в слоты не попадают, но в summary входят).
-    // Не сверять sum(days[].slots[].earned) с summary.percentSum.
+    // ВНИМАНИЕ: summary — за весь месяц, даже если days[] только за половину.
     summary: {
         grossEarnings: string;
         netSalary: string;
@@ -233,6 +234,7 @@ export interface DailySummaryExpensesBlock {
     operationalExpenses: string;
     advanceExpenses: string;
     deductionExpenses: string;
+    employeeChildDeductionExpenses?: string; // удержано с сотрудников за приёмы их детей
     payrollExpenses: string;
     responsibleEmployeeExpenses: string;
     totalExpenses: string;
@@ -303,4 +305,37 @@ export interface DailyLessonsResponse {
         rows: DailyLessonsAfkRow[];
         totals: { count: number; total: string };
     };
+}
+
+// ─── Сверка отчётов (GET /reports/reconciliation/) ──────────────────────────
+// Суммы причин — со знаком «левый отчёт минус правый».
+export type ReconciliationStatus = "ok" | "explained" | "problem";
+
+export interface ReconciliationReason {
+    key: string;
+    isProblem: boolean;
+    amount: string | number;
+    count: number;
+    items: { label: string; date: string | null; amount: string | number }[];
+}
+
+export interface ReconciliationCheck {
+    key: string;
+    status: ReconciliationStatus;
+    leftTotal: string | number;
+    rightTotal: string | number;
+    difference: string | number;
+    unexplained: string | number;
+    reasons: ReconciliationReason[];
+}
+
+export interface ReconciliationResponse {
+    date: string;
+    totals: Record<ReconciliationStatus, number>;
+    scopes: {
+        key: "day" | "month_to_date" | "payroll_month";
+        dateFrom: string;
+        dateTo: string;
+        checks: ReconciliationCheck[];
+    }[];
 }

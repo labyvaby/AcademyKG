@@ -72,6 +72,7 @@ export type PayrollFormValues = {
   employee_id: string | null;
   kind: PayrollKind | null;
   affects_month: string;
+  paid_on: string; // YYYY-MM-DD — дата проведения (created_at на бэке)
   name: string;
   cash_amount: number;
   cashless_amount: number;

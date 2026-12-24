@@ -75,6 +75,7 @@ export type PatientLite = {
 type Props = {
   patient: PatientLite;
   onEdit?: () => void;
+  onDelete?: () => void;
   onTopUp?: () => void;
   balance?: PatientBalance | null;
   lastDateTime?: string;
@@ -111,6 +112,7 @@ function isImageUrl(url: string): boolean {
 const PatientCard: React.FC<Props> = ({
   patient,
   onEdit,
+  onDelete,
   onTopUp,
   balance,
   lastDateTime,
@@ -188,7 +190,7 @@ const PatientCard: React.FC<Props> = ({
                 <PersonOutlineOutlined color="primary" />
                 <Typography variant="h6">{t("patientSearch.clientCardTitle")}</Typography>
               </Stack>
-              {patient && (onTopUp || onEdit) && (
+              {patient && (onTopUp || onEdit || onDelete) && (
                 <Stack direction="row" spacing={1} flexShrink={0}>
                   {onTopUp && (
                     <Button size="small" variant="outlined" color="success" onClick={onTopUp} startIcon={<AccountBalanceWalletOutlined />}>
@@ -199,6 +201,13 @@ const PatientCard: React.FC<Props> = ({
                     <Button size="small" variant="contained" onClick={onEdit} startIcon={<EditOutlined />}>
                       {t("common.edit")}
                     </Button>
+                  )}
+                  {onDelete && (
+                    <Tooltip title={t("patientSearch.deleteClient")}>
+                      <IconButton size="small" color="error" onClick={onDelete} aria-label={t("patientSearch.deleteClient")}>
+                        <DeleteOutlineOutlined fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
                   )}
                 </Stack>
               )}

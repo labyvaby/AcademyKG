@@ -149,6 +149,8 @@ const AddServiceDrawer: React.FC<Props> = ({ open, onClose, onCreated }) => {
           setMaxParticipants={handlers.setMaxParticipants}
           durationMinutes={state.durationMinutes}
           setDurationMinutes={handlers.setDurationMinutes}
+          reportingCategory={state.reportingCategory}
+          setReportingCategory={handlers.setReportingCategory}
           touched={state.touched}
         />
       </Stack>

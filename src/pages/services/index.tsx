@@ -1,4 +1,5 @@
 import React from "react";
+import type { ServiceReportingCategory } from "../../services/services";
 import { useTranslation } from "react-i18next";
 import {
   Box,
@@ -95,6 +96,7 @@ type AggregatedService = {
   isGroup?: boolean;
   maxParticipants?: number | null;
   durationMinutes?: number | null;
+  reportingCategory?: ServiceReportingCategory;
 };
 
 // Агрегация: объединяем строки по ID услуги, собираем сотрудников
@@ -173,6 +175,7 @@ const ServicesPage: React.FC = () => {
     isGroup?: boolean;
     maxParticipants?: number | null;
     durationMinutes?: number | null;
+  reportingCategory?: ServiceReportingCategory;
   } | null>(null);
 
   // Подтверждение удаления
@@ -207,6 +210,7 @@ const ServicesPage: React.FC = () => {
             isGroup: item.isGroup ?? item.is_group ?? false,
             maxParticipants: item.maxParticipants ?? item.max_participants ?? null,
             durationMinutes: item.durationMinutes ?? item.duration_minutes ?? item.duration ?? null,
+            reportingCategory: item.reportingCategory ?? "other",
           });
         }
         const next = res?.data?.next ?? res?.next ?? null;
@@ -299,6 +303,7 @@ const ServicesPage: React.FC = () => {
       isGroup: row.isGroup ?? false,
       maxParticipants: row.maxParticipants ?? null,
       durationMinutes: row.durationMinutes ?? null,
+      reportingCategory: row.reportingCategory,
     });
     setEditOpen(true);
   };

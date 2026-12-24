@@ -19,11 +19,12 @@ import CloseOutlined from "@mui/icons-material/CloseOutlined";
 import AccountBalanceWalletOutlined from "@mui/icons-material/AccountBalanceWalletOutlined";
 import CreditCardOutlined from "@mui/icons-material/CreditCardOutlined";
 import { useNotification } from "@refinedev/core";
-import { PayrollTransactionsService } from "../../services/payroll-transactions";
+import { PayrollTransactionsService, paidOnToIso } from "../../services/payroll-transactions";
 import { PAYROLL_KIND_OPTIONS, type PayrollTransaction, type PayrollFormValues } from "../../pages/expenses/types";
 import { useEmployees } from "../../hooks/useEmployees";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
+import { dayjsBranch, nowInBranch } from "../../utility/branchTime";
 import { useBranchCurrency } from "../../hooks/useBranchCurrency";
 
 type EditPayrollDrawerProps = {
@@ -43,6 +44,7 @@ export const EditPayrollDrawer: React.FC<EditPayrollDrawerProps> = ({ open, onCl
     employee_id: record.employee_id || null,
     kind: record.kind || null,
     affects_month: record.affects_month || "",
+    paid_on: record.created_at ? dayjsBranch(record.created_at).format("YYYY-MM-DD") : "",
     name: record.name || "",
     cash_amount: record.cash_amount || 0,
     cashless_amount: record.cashless_amount || 0,
@@ -72,6 +74,10 @@ export const EditPayrollDrawer: React.FC<EditPayrollDrawerProps> = ({ open, onCl
         employee_id: values.employee_id!,
         kind: values.kind!,
         affects_month: values.affects_month,
+        // Время исходной записи не трогаем, пока дату не поменяли
+        created_at: values.paid_on && values.paid_on !== initialValues.paid_on
+          ? paidOnToIso(values.paid_on) ?? nowInBranch().format()
+          : undefined,
         name: values.name?.trim() || null,
         cash_amount: Number(values.cash_amount) || 0,
         cashless_amount: Number(values.cashless_amount) || 0,
@@ -80,8 +86,8 @@ export const EditPayrollDrawer: React.FC<EditPayrollDrawerProps> = ({ open, onCl
       if (onUpdated) onUpdated(updated);
       notify?.({ type: "success", message: t("expenses.transactionUpdated") });
       onClose();
-    } catch {
-      notify?.({ type: "error", message: t("expenses.updateTransactionError") });
+    } catch (e) {
+      notify?.({ type: "error", message: t("expenses.updateTransactionError"), description: e instanceof Error ? e.message : undefined });
     } finally {
       setBusy(false);
     }
@@ -150,7 +156,19 @@ export const EditPayrollDrawer: React.FC<EditPayrollDrawerProps> = ({ open, onCl
               />
             </Stack>
 
-            {/* Название */}
+            {/* Дата проведения: по ней запись попадает в сводку дня и кассу */}
+            <Stack spacing={0.5}>
+              <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>{t("expenses.paymentDate")}</Typography>
+              <DatePicker
+                format="DD.MM.YYYY"
+                disableFuture
+                value={values.paid_on ? dayjs(values.paid_on) : null}
+                onChange={(val) => setValues((s) => ({ ...s, paid_on: val?.isValid() ? val.format("YYYY-MM-DD") : "" }))}
+                slotProps={{ textField: { fullWidth: true, helperText: t("expenses.paymentDateHint") } }}
+              />
+            </Stack>
+
+            {/* Название (опционально) */}
             <Stack spacing={0.5}>
               <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>{t("expenses.name")}</Typography>
               <TextField value={values.name} onChange={(e) => setValues((s) => ({ ...s, name: e.target.value }))}

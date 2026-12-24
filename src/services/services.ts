@@ -5,6 +5,10 @@ function resolveUrl(url: string | null | undefined): string | undefined {
   return resolveApiUrl(url) ?? undefined;
 }
 
+// Категория для отчётов: по ней «Сводка дня» выделяет приход АФК и иглотерапии
+export const SERVICE_REPORTING_CATEGORIES = ["other", "afk", "lfk", "acupuncture"] as const;
+export type ServiceReportingCategory = (typeof SERVICE_REPORTING_CATEGORIES)[number];
+
 // Frontend DTO used across the app
 export type ServiceRow = {
   id: string;
@@ -17,6 +21,7 @@ export type ServiceRow = {
   isGroup?: boolean;
   maxParticipants?: number | null;
   durationMinutes?: number | null;
+  reportingCategory?: ServiceReportingCategory;
 };
 
 // Paged variant kept consistent with strict typing
@@ -152,6 +157,7 @@ export type CreateServiceData = {
   isGroup?: boolean;
   maxParticipants?: number | null;
   durationMinutes?: number | null;
+  reportingCategory?: ServiceReportingCategory;
 };
 
 export type UpdateServiceData = Partial<CreateServiceData>;
@@ -171,6 +177,7 @@ export const createService = async (data: CreateServiceData & { branchId: string
     fd.append("duration_minutes", String(data.durationMinutes));
   }
   if (data.description) fd.append("description", data.description);
+  if (data.reportingCategory) fd.append("reportingCategory", data.reportingCategory);
 
   if (data.imageUrl instanceof File) {
     fd.append("imageUrl", data.imageUrl);
@@ -194,6 +201,7 @@ export const updateService = async (id: string | number, data: UpdateServiceData
   if (data.isActive !== undefined) fd.append("isActive", String(data.isActive));
   if (data.description !== undefined) fd.append("description", data.description || "");
   if (data.isGroup !== undefined) fd.append("isGroup", String(data.isGroup));
+  if (data.reportingCategory) fd.append("reportingCategory", data.reportingCategory);
   if (data.isGroup && data.maxParticipants != null) {
     fd.append("maxParticipants", String(data.maxParticipants));
   } else if (data.isGroup === false) {

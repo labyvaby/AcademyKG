@@ -15,7 +15,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
-FROM nginx:1.27-alpine AS runner
+FROM nginx:1.30.9-alpine AS runner
 ENV NODE_ENV=production
 
 COPY --from=builder /app/dist /usr/share/nginx/html

@@ -36,6 +36,8 @@
     "dateFormatPlaceholder": "kk.oo.yyyy"
   },
   "home": {
+    "filterByDoctor": "Barcha mutaxassislar",
+    "visitsAndClients": "Qabullar: {{visits}} · Mijozlar: {{clients}}",
     "appointments": "Qabullar",
     "addAppointment": "Qabul qo‘shish",
     "appointmentFilters": "Qabul filtrlari",
@@ -62,7 +64,10 @@
     "empty": "Hozircha to‘lovlar yo‘q",
     "loadError": "Cheklarni yuklab bo‘lmadi",
     "print": "Chop etish",
-    "fromBalance": "Hisobdan"
+    "fromBalance": "Hisobdan",
+    "paperWidth": "Lenta kengligi",
+    "paperWidthMm": "{{width}} mm",
+    "paperWidthHint": "Sozlama shu kompyuterda saqlanadi va barcha cheklarga qo‘llanadi"
   },
   "payment": {
     "periodPayment": "Davr uchun to‘lov",
@@ -72,6 +77,7 @@
     "employeeChild": "Xodimning farzandi",
     "employeeChildInfo": "Imtiyozli chegirmani{{discount}} va qoldiqni {{target}} hisobiga ushlab qolishni to‘lov vaqtida tizim o‘zi amalga oshiradi. Naqd pul kiritish shart emas.",
     "employeeParentDefault": "xodim-ota-onaga",
+    "employeeChildDeduction": "Ish haqidan ushlab qolinadi: {{amount}}",
     "fromBalance": "Hisobdan / ballardan",
     "availableLabel": "mavjud",
     "cost": "Narxi",
@@ -254,6 +260,7 @@
     "reception": "Registratura",
     "specialist": "Mutaxassis kabineti",
     "allServices": "Barcha xizmatlar",
+    "bookings": "Onlayn arizalar",
     "schedule": "Jadval",
     "skud": "SKUD",
     "clientSchedule": "Mijoz jadvali",
@@ -290,6 +297,8 @@
     "subtitle": "Tizimga kirish",
     "tabPhone": "Telefon",
     "unknownError": "Noma’lum xatolik yuz berdi",
+    "networkError": "Server bilan aloqa yo‘q. Internetni tekshirib, qayta urinib ko‘ring.",
+    "storageError": "Brauzer kirishni saqlay olmadi: sayt xotirasi to‘lib qolgan. Brauzer sozlamalarida sayt ma’lumotlarini tozalang yoki boshqa brauzerdan kiring.",
     "enterFullPhone": "Telefon raqamini to‘liq kiriting",
     "enterPhone": "Telefon raqamini kiriting",
     "codeSentTo": "Kod {{phone}} raqamiga yuborildi",
@@ -310,7 +319,28 @@
     "emailAddress": "Email manzil",
     "password": "Parol",
     "forgotPassword": "Parolni unutdingizmi?",
-    "signingIn": "Kirilmoqda..."
+    "signingIn": "Kirilmoqda...",
+    "noPasswordUseCode": "Parol yo‘qmi? SMS kod orqali kirish",
+    "usePhonePassword": "Raqam va parol orqali kirish",
+    "enterPassword": "Parolni kiriting",
+    "changeTitle": "Parolni o‘zgartiring",
+    "changeWarning": "Siz standart parol bilan kirdingiz — u barcha yangi xodimlarda bir xil. Akkauntingizga sizdan boshqa hech kim kira olmasligi uchun o‘z parolingizni o‘ylab toping.",
+    "newPassword": "Yangi parol",
+    "repeatPassword": "Parolni takrorlang",
+    "minLength": "Kamida {{count}} ta belgi",
+    "passwordsMismatch": "Parollar mos kelmadi",
+    "saveAndContinue": "Saqlash va davom etish",
+    "saving": "Saqlanmoqda…",
+    "logout": "Chiqish",
+    "credentialsTitle": "Kirish ma’lumotlari",
+    "credentialsHint": "«{{name}}» xodimiga bering: u «Telefon» bo‘limida raqam va shu parol bilan kiradi. Birinchi kirishda tizim o‘z parolini o‘ylab topishni so‘raydi.",
+    "credentialsLogin": "Telefon raqami",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "understood": "Tushunarli",
+    "forgotPhoneHint": "SMS orqali kod oling va kiring — kirgandan so‘ng yangi parol o‘rnating.",
+    "resetTitle": "Yangi parol",
+    "resetInfo": "Siz SMS kodi orqali kirdingiz. Yangi parol o‘ylab toping — keyin raqam va shu parol bilan kirasiz."
   },
   "profile": {
     "selectedBranch": "Tanlangan filial: {{name}}",
@@ -336,6 +366,13 @@
     "passwordMin8": "Yangi parol kamida 8 belgidan iborat bo‘lishi kerak",
     "passwordChanged": "Parol o‘zgartirildi. Qayta kirish amalga oshirilmoqda...",
     "passwordChangeFailed": "Parolni o‘zgartirib bo‘lmadi",
+    "forgotCurrentPassword": "Parolni bilmayman — SMS orqali kod olish",
+    "smsCode": "SMS kodi",
+    "smsCodeSent": "Kod tizimga kiradigan raqamingizga SMS orqali yuborildi. Uni quyida kiriting.",
+    "smsCodeFailed": "Kodni yuborib bo‘lmadi",
+    "enterSmsCode": "SMS kodini kiriting",
+    "resendCode": "Qayta yuborish",
+    "useCurrentPassword": "Joriy parolni kiritish",
     "profileUpdated": "Profil yangilandi",
     "profileSaveFailed": "Profilni saqlab bo‘lmadi",
     "phoneViaHr": "Aloqa ma’lumotlari HR-modul orqali yangilanadi",
@@ -346,6 +383,10 @@
     "passportSaveFailed": "Pasport ma’lumotlarini saqlab bo‘lmadi"
   },
   "expenses": {
+    "expenseEmployee": "Xodim",
+    "expenseEmployeeHint": "Xarajat kimga yoziladi. Mas’ul sifatida tanlansa, «Kun yakuni»ga kiradi",
+    "paymentDate": "Berilgan sana",
+    "paymentDateHint": "Yozuv shu sana bo‘yicha kun yakuni va kassaga kiradi",
     "title": "Xarajatlar",
     "addExpense": "Xarajat qo‘shish",
     "editExpense": "Xarajatni tahrirlash",
@@ -503,6 +544,25 @@
     "willCreateCount_other": "{{count}} ta smena yaratiladi:"
   },
   "employees": {
+    "resetPassword": "Parolni tiklash",
+    "resetPasswordTitle": "Parol tiklansinmi?",
+    "resetPasswordText": "«{{name}}» xodimining paroli standart parolga aylanadi, joriy barcha kirishlari yakunlanadi. U telefon raqami va standart parol bilan kira oladi — tizim darhol o‘z parolini o‘ylab topishni so‘raydi.",
+    "resetPasswordFailed": "Parolni tiklab bo‘lmadi",
+    "showcase": {
+      "title": "Yozilish saytidagi profil",
+      "hint": "Uni ota-onalar onlayn yozilishdagi mutaxassis sahifasida ko‘radi — u ishlaydigan barcha filiallarda.",
+      "bio": "Mutaxassis haqida",
+      "careerStartYear": "Ishlay boshlagan yili",
+      "careerStartYearHint": "Tajribani sayt o‘zi hisoblaydi, masalan 2018",
+      "careerStartYearInvalid": "1960-yildan joriy yilgacha",
+      "languages": "Mashg‘ulot tillari",
+      "lang": {
+        "ru": "Ruscha",
+        "ky": "Qirg‘izcha",
+        "uz": "O‘zbekcha",
+        "en": "Inglizcha"
+      }
+    },
     "addEmployee": "Xodim qo‘shish",
     "groupByRoles": "Rollar bo‘yicha guruhlash",
     "listView": "Ro‘yxat",
@@ -817,6 +877,7 @@
     "shiftsEmpty": "Tanlangan davrda smenalar bo‘lmagan"
   },
   "reports": {
+    "debtsWithEmployeeChildren": "shu jumladan xodimlar farzandlari: {{amount}}",
     "loadError": "Moliyaviy hisobotni yuklash xatosi",
     "loadFailed": "Moliyaviy hisobotni yuklab bo‘lmadi",
     "services": "Xizmatlar",
@@ -910,6 +971,104 @@
     "advancesDebtsHint": "Kun bo‘yicha tafsilot: kimga avans berildi va kimning qarzi qoldi. Dolzarb qarz ko‘rsatiladi — keyin yopilgan qarz hisobotga kirmaydi.",
     "endpointNotImplemented": "Hisobot endpointi backendda hali amalga oshirilmagan.",
     "lessonsGenerationError": "«Kunlik darslar» hisobotini yaratib bo‘lmadi.",
+    "reconciliation": {
+      "title": "Hisobotlarni solishtirish",
+      "hint": "Hisobotlarni o‘zaro solishtiradi va summalar qayerda va nega mos kelmasligini ko‘rsatadi. Ma’lumotlarni o‘zgartirmaydi.",
+      "day": "Kun uchun",
+      "month": "Oy boshidan",
+      "payrollMonth": "Butun oy uchun maosh va xarajatlar",
+      "ok": "Mos keladi",
+      "explained": "Izohi bor",
+      "problem": "Tekshirish kerak",
+      "allGood": "Barcha hisobotlar mos keladi",
+      "hasProblems": "Tekshirish kerak bo‘lgan farqlar: {{count}}",
+      "unexplained": "Izohsiz",
+      "difference": "Farq",
+      "count": "{{count}} ta",
+      "showItems": "Ko‘rsatish",
+      "hideItems": "Yashirish",
+      "more": "yana {{count}}",
+      "checks": {
+        "cash": {
+          "title": "Naqd",
+          "left": "Kun yakuni",
+          "right": "Kassa"
+        },
+        "cashless": {
+          "title": "Naqdsiz",
+          "left": "Kun yakuni",
+          "right": "Kassa"
+        },
+        "income": {
+          "title": "Barcha tushumlar",
+          "left": "Oylik hisobot",
+          "right": "Kassa"
+        },
+        "expenses": {
+          "title": "Xarajatlar",
+          "left": "Kun yakuni",
+          "right": "Kassa"
+        },
+        "net_cash": {
+          "title": "Jami naqd",
+          "left": "Kun yakuni",
+          "right": "Kassa"
+        },
+        "lessons": {
+          "title": "Tushum va darslar",
+          "left": "Yakundagi tushum",
+          "right": "Kunlik darslar"
+        },
+        "debt": {
+          "title": "Qarzlar",
+          "left": "Hisobotdagi qarz",
+          "right": "O‘tgan darslar uchun qarz"
+        },
+        "payments": {
+          "title": "Qabullar to‘lovi",
+          "left": "Darslar narxi",
+          "right": "To‘lovlar, chegirmalar va qarzlar"
+        },
+        "earnings": {
+          "title": "Mutaxassislarga hisoblash",
+          "left": "Yopilgan darslar",
+          "right": "Maoshga kirgan"
+        },
+        "month_expenses": {
+          "title": "Oylik xarajatlar",
+          "left": "Oy xarajatlari",
+          "right": "Kassa"
+        },
+        "payroll_payments": {
+          "title": "Avanslar, to‘lovlar va ushlanmalar",
+          "left": "Oy xarajatlari",
+          "right": "Maosh hisoboti"
+        }
+      },
+      "reasons": {
+        "cashless_expenses": "Yakun naqddan naqdsiz xarajatlarni ham ayiradi",
+        "group_without_services": "Bolaning xizmati ko‘rsatilmagan guruh darslari",
+        "period_payment": "Davr uchun to‘lov: pul va darslar turli kunlarda",
+        "not_held": "To‘langan, lekin kelmagan",
+        "goods": "Tovarlar",
+        "unpaid": "Darslar hali to‘lanmagan",
+        "appointment_discount": "Qabul chegirmasi tushumdan ayirilmagan",
+        "cancelled_debt": "Bekor qilingan qabullar qarzi",
+        "no_show_debt": "Kelmaganlar uchun qarz",
+        "future_debt": "Kelgusi darslar uchun qarz",
+        "overpaid": "Narxidan ko‘p to‘langan",
+        "underpaid": "Narxidan kam to‘langan, lekin qarz yo‘q",
+        "employee_child": "Xodimlar bolalari: mutaxassisga 0 hisoblangan",
+        "full_discount": "100% chegirma: mutaxassisga 0 hisoblangan",
+        "no_performer": "Mutaxassis ko‘rsatilmagan",
+        "inactive_employee": "Xodim faol emas va maoshga kirmaydi",
+        "other_branch_employee": "Xodim boshqa filialda",
+        "no_salary_rule": "Xodimning bu xizmatga stavkasi yo‘q",
+        "paid_in_other_month": "Shu oy uchun, lekin boshqa oyda berilgan",
+        "for_other_month": "Shu oyda berilgan, lekin boshqa oy uchun",
+        "issued_by_other_branch": "Boshqa filial bergan"
+      }
+    },
     "lessonsHint": "Tanlangan kundagi darslarning xizmatlar bo‘yicha tafsiloti + AFK bo‘limi. Hisobotga faqat to‘langan darslar kiradi."
   },
   "categories": {
@@ -937,6 +1096,9 @@
     "createFirstCategory": "Birinchi kategoriyani yaratish"
   },
   "services": {
+    "reportingCategory": "Hisobotlar uchun toifa",
+    "reportingCategoryHint": "«Kun yakuni» AFK va igna terapiyasi tushumini shu bo‘yicha hisoblaydi",
+    "reportingCategories": {"other": "Boshqa", "afk": "AFK", "lfk": "LFK", "acupuncture": "Igna terapiyasi"},
     "cannotEditRecord": "Bu yozuvni tahrirlab bo‘lmaydi (Services o‘zgartirish jadvalida ID yo‘q).",
     "serviceDeleted": "Xizmat o‘chirildi",
     "deleteError": "Xizmatni o‘chirib bo‘lmadi. RLS huquqlarini tekshiring.",
@@ -1045,6 +1207,14 @@
     "notImportant": "Muhim emas"
   },
   "branches": {
+    "country": "Mamlakat",
+    "countryHint": "Valyuta, vaqt mintaqasi, telefon kodi va onlayn yozilish tillarini belgilaydi",
+    "countryOptions": {
+      "KG": "Qirg‘iziston",
+      "UZ": "O‘zbekiston"
+    },
+    "countryMismatch": "Valyuta yoki vaqt mintaqasi mamlakatga mos emas. Mintaqani o‘zgartirsangiz, yozilgan qabullar vaqti mintaqalar farqiga suriladi.",
+    "countryFix": "Tuzatish",
     "enterBranchName": "Filial nomini kiriting",
     "selectOrganization": "Tashkilotni tanlang",
     "editBranch": "Filialni tahrirlash",
@@ -1168,6 +1338,10 @@
     "deleteShiftMessage": "«{{name}}» xodimining smenasi o‘chiriladi."
   },
   "patientSearch": {
+    "deleteClient": "Mijozni o‘chirish",
+    "deleteClientConfirm": "«{{name}}» mijozini o‘chirasizmi? U qidiruvdan yo‘qoladi, oldingi qabullar va to‘lovlar hisobotlarda qoladi.",
+    "clientDeleted": "Mijoz o‘chirildi",
+    "deleteClientError": "Mijozni o‘chirib bo‘lmadi",
     "title": "Mijozni qidirish",
     "addClient": "Mijoz qo‘shish",
     "cardTab": "Karta",
@@ -1194,6 +1368,7 @@
     "topUp": "To‘ldirish",
     "accountType": "Hisob turi",
     "paymentMethod": "To‘lov usuli",
+    "onlineMethod": "Onlayn to‘lov",
     "amount": "Summa",
     "negativeNumberHint": "Manfiy son — hisobdan yechish",
     "operationSuccessful": "✓ Amaliyot muvaffaqiyatli bajarildi",
@@ -1231,5 +1406,423 @@
     "serviceWithoutId": "API identifikatorsiz xizmat qaytardi.",
     "specifyValidDateTime": "To‘g‘ri sana va vaqtni ko‘rsating.",
     "multiServiceAppointmentError": "Bu qabulda bir nechta xizmat bor. Uni to‘liq qabul kartasidan o‘zgartiring."
+  },
+  "book": {
+    "me": {
+      "title": "Mening yozuvlarim",
+      "loginHint": "Yozilishda yoki markazda qoldirgan telefon raqamingiz bilan kiring — kelgusi mashg‘ulotlar va arizalarni ko‘rsatamiz.",
+      "phoneHint": "Kod bilan SMS yuboramiz",
+      "code": "SMS kodi",
+      "codeSent": "Kod {{phone}} raqamiga yuborildi",
+      "getCode": "Kod olish",
+      "signIn": "Kirish",
+      "changePhone": "Boshqa raqam",
+      "resend": "Qayta yuborish",
+      "resendIn": "{{seconds}} soniyadan keyin qayta",
+      "byCode": "Ariza kodi bormi? Holatini tekshirish",
+      "signOut": "Chiqish",
+      "visits": "Kelgusi mashg‘ulotlar",
+      "requests": "Arizalar",
+      "empty": "Hozircha yozuvlar yo‘q",
+      "emptyHint": "Bu yerda shu raqamdan kelgan arizalar va kartasida shu raqam ko‘rsatilgan bolalarning mashg‘ulotlari chiqadi.",
+      "changeByPhone": "Mashg‘ulotni ko‘chirish yoki bekor qilish filial telefoni orqali.",
+      "errors": {
+        "sms_unavailable": "Bu raqam uchun SMS orqali kirish hozircha mavjud emas. Arizani kodi bo‘yicha tekshiring.",
+        "code_cooldown": "Kod yuborildi. Bir daqiqadan keyin qayta yuborish mumkin.",
+        "too_many_codes": "Bir kunda juda ko‘p kod. Ertaga urinib ko‘ring yoki filialga qo‘ng‘iroq qiling.",
+        "code_invalid": "Kod noto‘g‘ri.",
+        "code_expired": "Kod muddati tugadi — yangisini so‘rang.",
+        "too_many_attempts": "Juda ko‘p urinish — yangi kod so‘rang.",
+        "generic": "Kirib bo‘lmadi. Qaytadan urinib ko‘ring."
+      }
+    },
+    "brandTitle": "Akademiya KG",
+    "brandSubtitle": "Mashg‘ulotlarga onlayn yozilish",
+    "back": "Orqaga",
+    "retry": "Qayta urinish",
+    "today": "bugun",
+    "tomorrow": "ertaga",
+    "minutes": "{{count}} daq",
+    "nearest": "Eng yaqin bo‘sh vaqt: {{day}}",
+    "noSlotsSoon": "Hozircha bo‘sh vaqt yo‘q",
+    "otherTime": "Boshqa vaqt",
+    "pickDay": "Kunni tanlang",
+    "pickOtherTime": "Boshqa vaqtni tanlash",
+    "timezoneNote": "Vaqt mahalliy, filial bo‘yicha ko‘rsatilgan. Mashg‘ulot davomiyligi — {{duration}}.",
+    "checkStatusLink": "Ariza qoldirganmisiz? Holatini tekshirish",
+    "unavailableTitle": "Onlayn yozilish vaqtincha mavjud emas",
+    "unavailableText": "Bizga qo‘ng‘iroq qiling, administrator qulay vaqtni tanlab beradi.",
+    "prepayment": {
+      "badge": "Onlayn oldindan to‘lov {{amount}}",
+      "line": "Onlayn oldindan to‘lov",
+      "submitWithAmount": "{{amount}} to‘lash va yozilish",
+      "hint": "Bank sahifasi ochiladi. Vaqt siz uchun 15 daqiqa band qilib turiladi — to‘lovdan keyin administrator yozilishni tasdiqlash uchun qo‘ng‘iroq qiladi."
+    },
+    "terms": {
+      "title": "Muhim",
+      "prepayment": "{{amount}} oldindan to‘lov mashg‘ulot to‘loviga hisoblanadi va kelmasangiz qaytarilmaydi.",
+      "changeByPhone": "Yozilishni {{phone}} telefoni orqali ko‘chirish yoki bekor qilish mumkin.",
+      "changeByCall": "Yozilishni faqat markazga qo‘ng‘iroq qilib ko‘chirish yoki bekor qilish mumkin.",
+      "consentPlain": "«{{action}}» tugmasini bosib, siz yozilish bo‘yicha bog‘lanish uchun shaxsiy ma’lumotlaringiz qayta ishlanishiga rozilik bildirasiz.",
+      "consentBoth": "«{{action}}» tugmasini bosib, siz <rules>yozilish qoidalariga</rules> va <privacy>maxfiylik siyosatiga</privacy> rozilik bildirasiz.",
+      "consentRules": "«{{action}}» tugmasini bosib, siz <rules>yozilish qoidalariga</rules> va yozilish bo‘yicha bog‘lanish uchun shaxsiy ma’lumotlaringiz qayta ishlanishiga rozilik bildirasiz.",
+      "consentPrivacy": "«{{action}}» tugmasini bosib, siz <privacy>maxfiylik siyosatiga</privacy> rozilik bildirasiz."
+    },
+    "steps": {
+      "branch": "Filialni tanlang",
+      "branchHint": "Qayerda shug‘ullanish sizga qulay",
+      "service": "Mashg‘ulotni tanlang",
+      "specialist": "Mutaxassisni tanlang",
+      "time": "Kun va vaqtni tanlang",
+      "contacts": "Aloqa ma’lumotlari"
+    },
+    "empty": {
+      "services": "Mashg‘ulotlarga onlayn yozilish hozircha ochilmagan",
+      "specialists": "Bu mashg‘ulotga onlayn yozilish uchun mutaxassislar yo‘q",
+      "slots": "Yaqin kunlarda bo‘sh vaqt yo‘q",
+      "callUs": "Bizga qo‘ng‘iroq qiling — vaqtni qo‘lda tanlab beramiz.",
+      "specialistLessons": "Mutaxassisda hozircha onlayn yozilish uchun mashg‘ulotlar yo‘q"
+    },
+    "errors": {
+      "loadTitle": "Ma’lumotlarni yuklab bo‘lmadi",
+      "slotTakenTitle": "Bu vaqt hozirgina band qilindi",
+      "slotTakenText": "Siz formani to‘ldirayotganingizda bu vaqtni boshqa kishi band qildi. Boshqa vaqtni tanlang — kiritilgan ma’lumotlarni qaytadan kiritishga to‘g‘ri keladi.",
+      "tooManyAttempts": "Urinishlar juda ko‘p. Bir necha daqiqa kutib, qaytadan urinib ko‘ring.",
+      "tooManyBookings": "Bu raqamda administrator qo‘ng‘irog‘ini kutayotgan arizalar bor. Qo‘ng‘iroqni kuting yoki bizga qo‘ng‘iroq qiling.",
+      "paymentUnavailable": "Onlayn to‘lov hozir mavjud emas. Bir-ikki daqiqadan keyin urinib ko‘ring yoki {{phone}} telefoni orqali yoziling.",
+      "clientNotFound": "Onlayn yozilish faqat avval qabulimizda bo‘lganlar uchun. Avval yuzma-yuz konsultatsiya kerak: mutaxassis bolani ko‘rib, davolash rejasini tuzadi. Konsultatsiyaga {{phone}} telefoni orqali yoziling.",
+      "targetGone": "Bu mutaxassisga yozilish hozir mavjud emas. Sahifani yangilab, qaytadan tanlang.",
+      "serverError": "Arizani yuborib bo‘lmadi. Bir daqiqadan keyin qaytadan urinib ko‘ring.",
+      "loadText": "Internetni tekshirib, qaytadan urinib ko‘ring.",
+      "network": "Server bilan aloqa yo‘q. Internetni tekshirib, qaytadan urinib ko‘ring.",
+      "slotTakenHint": "Siz formani to‘ldirayotganingizda bu vaqt band qilindi. Boshqa vaqtni tanlang."
+    },
+    "form": {
+      "clientName": "F.I.Sh.",
+      "clientNameHint": "Agar bolani yozayotgan bo‘lsangiz — uning F.I.Sh.ini kiriting",
+      "birthDate": "Tug‘ilgan sana",
+      "optional": "Ixtiyoriy",
+      "contactName": "Ismingiz",
+      "contactNameHint": "Agar o‘zingizni emas, boshqa kishini yozayotgan bo‘lsangiz — sizga qanday murojaat qilaylik",
+      "phone": "Telefon",
+      "phoneHint": "Klinikada qoldirgan raqamingiz. Administrator yozilishni tasdiqlash uchun qo‘ng‘iroq qiladi",
+      "phoneInvalid": "Telefon raqamini tekshiring",
+      "phoneNotFound": "Bu raqam klinika mijozlari orasida yo‘q",
+      "comment": "Izoh",
+      "required": "Bu maydonni to‘ldiring",
+      "submit": "Yozilish",
+      "consent": "«Yozilish» tugmasini bosib, siz yozilish bo‘yicha bog‘lanish uchun shaxsiy ma’lumotlaringiz qayta ishlanishiga rozilik bildirasiz."
+    },
+    "status": {
+      "sentTitle": "Ariza yuborildi!",
+      "sentText": "Administrator yozilishni tasdiqlash uchun siz bilan bog‘lanadi.",
+      "saveCode": "Ariza kodini saqlab qo‘ying — u orqali holatini tekshirish mumkin.",
+      "codeLabel": "Ariza kodi",
+      "copy": "Kodni nusxalash",
+      "copied": "Nusxalandi",
+      "when": "Qachon",
+      "service": "Mashg‘ulot",
+      "specialist": "Mutaxassis",
+      "client": "Kim yozildi",
+      "price": "Narxi",
+      "refresh": "Holatni yangilash",
+      "bookAgain": "Yana yozilish",
+      "checkTitle": "Ariza holati",
+      "checkHint": "Arizani yuborgandan keyin olgan kodingizni kiriting",
+      "check": "Tekshirish",
+      "recent": "So‘nggi arizalaringiz",
+      "checkOther": "Boshqa kodni tekshirish",
+      "notFoundTitle": "Ariza topilmadi",
+      "notFoundText": "Kodni tekshiring yoki bizga qo‘ng‘iroq qiling.",
+      "paidTitle": "To‘lov qabul qilindi!",
+      "paidText": "Vaqt siz uchun band qilindi. Administrator yozilishni tasdiqlash uchun qo‘ng‘iroq qiladi.",
+      "waitingBank": "Bankdan to‘lov tasdig‘ini kutyapmiz — odatda bu bir necha soniya. Sahifani yopmang.",
+      "changeByPhone": "Yozilishni ko‘chirish yoki bekor qilish:",
+      "payment": {
+        "due": "To‘lov uchun {{amount}}",
+        "left": "Vaqt yana {{time}} band qilib turiladi",
+        "pay": "To‘lash",
+        "paid": "{{amount}} oldindan to‘lov qabul qilindi."
+      },
+      "labels": {
+        "awaiting_payment": "To‘lov kutilmoqda",
+        "expired": "To‘lanmagan",
+        "pending": "Tasdiq kutilmoqda",
+        "confirmed": "Tasdiqlangan",
+        "rejected": "Rad etilgan",
+        "cancelled": "Bekor qilingan"
+      },
+      "explain": {
+        "awaiting_payment": "Vaqtni band qilish uchun oldindan to‘lovni to‘lang. To‘lovsiz yozilish avtomatik ravishda bekor qilinadi.",
+        "expired": "Oldindan to‘lov o‘z vaqtida kelmadi va vaqt bo‘shatildi. Qaytadan yoziling — agar pul baribir yechilgan bo‘lsa, bizga qo‘ng‘iroq qiling.",
+        "pending": "Ariza qabul qilindi. Administrator yozilishni tasdiqlash uchun qo‘ng‘iroq qiladi.",
+        "confirmed": "Yozilish tasdiqlandi. Sizni kutamiz!",
+        "rejected": "Afsuski, bu vaqtga yozib bo‘lmadi. Bizga qo‘ng‘iroq qiling — boshqa vaqt tanlab beramiz.",
+        "cancelled": "Yozilish bekor qilindi. Agar bu xato bo‘lsa — bizga qo‘ng‘iroq qiling."
+      }
+    },
+    "language": "Til",
+    "myRequest": "Mening arizam",
+    "callBranch": "Filialga qo‘ng‘iroq qilish",
+    "branchNotFound": "Filial topilmadi",
+    "branchNotFoundText": "Havola eskirgan bo‘lishi mumkin. Ro‘yxatdan filialni tanlang.",
+    "allBranches": "Barcha filiallar",
+    "allLessons": "Barcha mashg‘ulotlar",
+    "specialistGone": "Mutaxassis hozir onlayn yozilishni qabul qilmayapti",
+    "specialistGoneText": "Boshqa mutaxassisni tanlang yoki filialga qo‘ng‘iroq qiling.",
+    "pickLesson": "Mashg‘ulotni tanlang",
+    "lessonsCount": "Mashg‘ulotlar: {{count}}",
+    "pickTime": "Vaqtni tanlang",
+    "coveredByPicked": "{{time}} dagi yozilishingiz bilan band",
+    "pickTimeFirst": "Vaqtni tanlang",
+    "localTime": "Vaqt mahalliy, filial bo‘yicha ({{offset}})",
+    "daysAhead": "Yaqin {{count}} kun",
+    "moreDays": "Yana {{count}} kunni ko‘rsatish",
+    "slotsCount_one": "{{count}} ta vaqt",
+    "slotsCount_other": "{{count}} ta vaqt",
+    "noSlotsDay": "bo‘sh emas",
+    "close": "Yopish",
+    "country": {
+      "KG": "Qirg‘iziston",
+      "UZ": "O‘zbekiston"
+    },
+    "stepper": {
+      "lesson": "Mashg‘ulot",
+      "date": "Sana",
+      "time": "Vaqt"
+    },
+    "profile": {
+      "experience_one": "Tajriba {{count}} yil",
+      "experience_other": "Tajriba {{count}} yil",
+      "languages": "Mashg‘ulot tillari: {{list}}",
+      "more": "Batafsil",
+      "less": "Yig‘ish",
+      "lang": {
+        "en": "English"
+      }
+    }
+  },
+  "bookings": {
+    "branchFilter": "Filial",
+    "allBranches": "Barcha filiallar",
+    "searchPlaceholder": "Kod, ism yoki telefon",
+    "copyLink": "Yozilish havolasi",
+    "copyLinkPrompt": "Onlayn yozilish havolasi:",
+    "linkCopied": "Havola nusxalandi",
+    "overdueHint": "Bu arizalar bo‘yicha tashrif vaqti o‘tib ketdi, lekin ularni hech kim ko‘rib chiqmadi. Mehmonga qo‘ng‘iroq qiling: boshqa vaqtga yozing (va arizani qabul bilan yoping) yoki rad eting.",
+    "attentionHint": "Mehmon onlayn to‘ladi, lekin ariza bo‘yicha qabul yo‘q. Pul qayerga ketishini hal qiling: mijoz balansigami, qabulgami yoki mehmonga qaytariladimi.",
+    "tabs": {
+      "new": "Yangi",
+      "overdue": "O‘tkazib yuborilgan",
+      "awaiting_payment": "To‘lov kutmoqda",
+      "attention": "Qabulsiz pul",
+      "confirmed": "Tasdiqlangan",
+      "rejected": "Rad etilgan",
+      "expired": "To‘lamaganlar",
+      "all": "Hammasi"
+    },
+    "status": {
+      "awaiting_payment": "To‘lov kutmoqda",
+      "new": "Yangi",
+      "overdue": "O‘tkazib yuborilgan",
+      "confirmed": "Tasdiqlangan",
+      "rejected": "Rad etilgan",
+      "expired": "To‘lanmagan"
+    },
+    "empty": {
+      "new": "Yangi arizalar yo‘q",
+      "overdue": "O‘tkazib yuborilgan arizalar yo‘q",
+      "awaiting_payment": "To‘lov kutayotgan arizalar yo‘q",
+      "attention": "Qabulsiz to‘langan arizalar yo‘q",
+      "confirmed": "Tasdiqlangan arizalar yo‘q",
+      "rejected": "Rad etilgan arizalar yo‘q",
+      "expired": "To‘lanmagan arizalar yo‘q",
+      "all": "Hozircha arizalar yo‘q",
+      "hint": "Onlayn yozilishdan kelgan arizalar shu yerda paydo bo‘ladi. Yozilish havolasini yuqoridagi tugma orqali nusxalash mumkin."
+    },
+    "claim": {
+      "nobody": "Hech kim ishga olmagan",
+      "by": "Ishda: {{who}}, {{date}}",
+      "chip": "Ishda: {{who}}",
+      "take": "Ishga olish",
+      "takeOver": "O‘zimga olish",
+      "release": "Olib tashlash"
+    },
+    "prepayment": {
+      "title": "Onlayn oldindan to‘lov",
+      "left": "Yana {{time}} ichida to‘lash mumkin",
+      "lapsing": "To‘lov muddati tugadi — ariza bekor qilinmoqda",
+      "copyLink": "To‘lov havolasi",
+      "copyHint": "Mehmonga yuborish uchun bank havolasini nusxalash",
+      "copyPrompt": "To‘lov havolasi:",
+      "paidAt": "To‘langan {{date}}",
+      "amountMismatch": "Bank boshqa summani xabar qildi: {{expected}} so‘ralgan, {{paid}} keldi. Ko‘chirmani tekshiring.",
+      "status": {
+        "pending": "To‘lov kutmoqda",
+        "paid": "To‘langan",
+        "expired": "Havola muddati tugagan",
+        "failed": "Bank rad etdi"
+      },
+      "chip": {
+        "pending": "To‘lov {{amount}}…",
+        "paid": "To‘langan {{amount}}",
+        "expired": "To‘lanmagan",
+        "failed": "To‘lov o‘tmadi",
+        "attention": "{{amount}} qabulsiz"
+      },
+      "resolution": {
+        "appointment": "Qabulga o‘tkazildi ({{client}} mijoz balansi orqali)",
+        "balance": "{{client}} mijoz balansiga o‘tkazildi",
+        "refunded": "Mehmonga qaytarildi"
+      }
+    },
+    "money": {
+      "title": "Mehmon puli: {{amount}}",
+      "attention": "Mehmon {{amount}} onlayn to‘ladi, lekin ariza bo‘yicha qabul yo‘q. Pul bilan nima qilishni hal qiling.",
+      "balance": "Mijoz balansiga o‘tkazish",
+      "balanceTo": "Balansga: {{client}} — keyingi mashg‘ulotlarni to‘lash mumkin",
+      "balanceNeedClient": "Quyida mijoz kartasini tanlang",
+      "refunded": "Mehmonga qaytardik",
+      "refundedHint": "Qaytarish CRM tashqarisida (bank orqali) amalga oshiriladi; bu pul kassaga tushmagan",
+      "comment": "Izoh (qanday qaytarildi, operatsiya raqami)",
+      "save": "Qarorni saqlash",
+      "savedToast": "Pul bo‘yicha qaror saqlandi"
+    },
+    "attach": {
+      "open": "Arizani qo‘lda yaratilgan qabul bilan yopish",
+      "title": "Arizani qabul bilan yopish",
+      "text": "Agar mehmon qo‘ng‘iroq orqali allaqachon yozilgan bo‘lsa — boshqa vaqtga yoki boshqa mutaxassisga — shu qabulni tanlang. Ariza tasdiqlangan bo‘ladi, mehmon kod orqali joriy yozuvni ko‘radi.",
+      "textPaid": "Agar mehmon qo‘ng‘iroq orqali allaqachon yozilgan bo‘lsa — boshqa vaqtga yoki boshqa mutaxassisga — shu qabulni tanlang. Onlayn oldindan to‘lov unga o‘tkaziladi, mehmon kod orqali joriy yozuvni ko‘radi.",
+      "pickClientFirst": "Avval mijoz kartasini tanlang.",
+      "noAppointments": "{{client}} mijozida kelgusi qabullar yo‘q. Registraturada qabul yarating va arizaga qayting.",
+      "submit": "Arizani yopish",
+      "done": "Ariza qabul bilan yopildi"
+    },
+    "conflicts": {
+      "title": "Bu vaqtda mutaxassisda allaqachon qabul bor:",
+      "hiddenClient": "boshqa filial mijozi",
+      "sameClient": "O‘sha mehmon — telefon mos keldi",
+      "attach": "Arizani shu qabul bilan yopish",
+      "reject": "Arizani rad etish",
+      "rejectReason": "Mutaxassisning vaqti band",
+      "hint": "Agar mehmon qo‘ng‘iroq orqali allaqachon yozilgan bo‘lsa — arizani shu qabul bilan yoping. Agar vaqtni boshqa mijoz egallagan bo‘lsa, mehmonga qo‘ng‘iroq qilib, boshqa vaqt taklif qiling yoki arizani rad eting.",
+      "hintAwaiting": "Mehmon hali oldindan to‘lovni to‘layapti. To‘lov kelganda arizani shu qabul bilan yoping yoki rad eting.",
+      "attachText": "Ariza tasdiqlangan bo‘ladi va shu qabulga bog‘lanadi, mehmon kod orqali shu yozuvni ko‘radi.",
+      "attachTextPaid": "Ariza tasdiqlangan bo‘ladi va shu qabulga bog‘lanadi, onlayn oldindan to‘lov unga o‘tkaziladi.",
+      "otherClient": "Bu qabuldagi mijozning telefoni arizadagi raqamga mos kelmaydi. Bu o‘sha mehmon ekanini tekshiring.",
+      "chip": "Vaqt band",
+      "chipHint": "Ariza vaqtida mutaxassisda allaqachon qabul bor — arizani oching va ko‘rib chiqing.",
+      "noticeTitle": "Bu vaqtga onlayn ariza bor",
+      "noticeHint": "Qabul saqlandi. Arizani oching: uni shu qabul bilan yoping yoki rad eting.",
+      "openBooking": "Ochish"
+    },
+    "payments": {
+      "title": "Onlayn to‘lov (Bakai Paylink)",
+      "statusReady": "Yoqilgan: mehmonlar oldindan to‘lovni bank sahifasida to‘laydi",
+      "statusNotReady": "Yoqilgan, lekin ishlamayapti — token va bank manzilini tekshiring",
+      "statusOff": "O‘chirilgan: oldindan to‘lovli mutaxassislarga onlayn yozilish mavjud emas",
+      "bankNotConfigured": "Serverda bank API manzili (BAKAI_BASE_URL) ko‘rsatilmagan — to‘lov havolalari yaratilmaydi. Buni dasturchi sozlaydi.",
+      "lastError": "Bankning oxirgi xatosi: {{error}}",
+      "onlyOrgAdmin": "Onlayn to‘lovni tashkilot administratori (superadmin yoki buxgalter) sozlaydi.",
+      "token": "Bakai OpenBanking tokeni",
+      "tokenSet": "Token saqlangan. Yangisini faqat bank boshqa token bergan bo‘lsa kiriting (masalan, eskisi ishlamay qolsa).",
+      "tokenHint": "Bakai OpenBanking shaxsiy kabinetidagi token",
+      "enabled": "Onlayn oldindan to‘lovni qabul qilish (havola {{minutes}} daq amal qiladi)",
+      "webhookUrl": "Bakai kabineti uchun vebhuk URL",
+      "webhookHint": "Bakai kabinetida callback/webhook maydoniga qo‘ying — bank u orqali to‘lov haqida xabar beradi",
+      "copyWebhook": "Vebhuk URLni nusxalash",
+      "termsUrl": "Yozilish qoidalariga havola",
+      "privacyUrl": "Maxfiylik siyosatiga havola",
+      "save": "To‘lovni saqlash",
+      "saved": "Onlayn to‘lov sozlamalari saqlandi",
+      "rotate": "URLni qayta chiqarish",
+      "rotateTitle": "Vebhuk URLini qayta chiqarasizmi?",
+      "rotateText": "Eski URL darhol ishlamay qoladi. Yangisini Bakai kabinetiga qo‘yish kerak — aks holda to‘lovlar tasdiqlanmaydi.",
+      "loadError": "To‘lov sozlamalarini yuklab bo‘lmadi"
+    },
+    "perm": {
+      "confirm": "Onlayn arizalar: tahrirlash» va «Qabullar: yaratish",
+      "clientsCreate": "Mijozlar: yaratish",
+      "settings": "Onlayn yozilish sozlamalari: tahrirlash"
+    },
+    "drawer": {
+      "title": "Ariza {{code}}",
+      "loading": "Ariza",
+      "created": "yaratildi {{date}}",
+      "client": "Kim yozildi",
+      "contact": "Aloqa",
+      "phone": "Telefon",
+      "comment": "Izoh",
+      "pickClient": "Qabul uchun mijoz kartasi",
+      "suggestions": "Telefon bo‘yicha o‘xshashlar:",
+      "noSuggestions": "Bunday telefonli kartalar yo‘q — mijozni toping yoki yangisini yarating.",
+      "searchClient": "Mijozni topish",
+      "searchMin": "Kamida 2 ta belgi kiriting",
+      "searchEmpty": "Hech kim topilmadi",
+      "newClient": "Yangi mijoz yaratish",
+      "confirm": "Tasdiqlash va qabul yaratish",
+      "confirmHint": "Tasdiqlashdan oldin arizadagi raqamga qo‘ng‘iroq qiling. Tasdiqlangandan keyin qabul registraturada paydo bo‘ladi.",
+      "reject": "Rad etish",
+      "cancel": "Bekor qilish",
+      "rejectTitle": "Arizani rad etasizmi?",
+      "rejectText": "Mutaxassis vaqti bo‘shaydi. Mehmon ariza kodi orqali «Rad etilgan» holatini ko‘radi.",
+      "rejectReason": "Sabab (faqat xodimlarga ko‘rinadi)",
+      "confirmedToast": "Qabul yaratildi",
+      "rejectedToast": "Ariza rad etildi",
+      "confirmedInfo": "Qabul {{client}} mijoziga yaratildi.",
+      "rejectedInfo": "Ariza rad etildi.",
+      "rejectedWithReason": "Ariza rad etildi: {{reason}}",
+      "processedBy": "Ko‘rib chiqdi: {{who}}, {{date}}",
+      "needPermission": "«{{permission}}» huquqi kerak",
+      "awaitingPayment": "Mehmon hali oldindan to‘lovni to‘lamagan. Arizani to‘lovdan keyin ko‘rib chiqish mumkin; to‘lovsiz u o‘zi bekor bo‘ladi.",
+      "overdue": "Tashrif vaqti o‘tib ketdi. Mehmonga qo‘ng‘iroq qiling: boshqa vaqtga yozing va arizani shu qabul bilan yoping — yoki rad eting.",
+      "priceChanged": "Mehmon {{shown}} narxni ko‘rgan, qabulga xizmatning joriy narxi tushadi — {{current}}.",
+      "paidHint": "Mehmon {{amount}} onlayn to‘lagan — tasdiqlanganda pul mijoz balansi orqali qabul to‘loviga o‘tadi.",
+      "confirmedPaidToast": "Qabul yaratildi, onlayn oldindan to‘lov o‘tkazildi",
+      "duplicateTitle": "Mijozda bu sanaga yaqin qabul allaqachon bor:",
+      "duplicateHint": "Ehtimol, mehmon qayta yozilgan. Tasdiqlashdan oldin telefon orqali aniqlang.",
+      "expiredInfo": "Mehmon oldindan to‘lovni o‘z vaqtida to‘lamadi — ariza bekor qilindi, vaqt bo‘shatildi."
+    },
+    "settings": {
+      "slugTitle": "Filial vitrinasining manzili",
+      "slugHint": "Reklama, Instagram va 2GIS uchun qisqa havola: mehmon darhol shu filialga — uning tilida va narxlari bilan kiradi.",
+      "slugFormat": "Lotin harflari, raqamlar va chiziqcha, masalan fergana",
+      "slugInvalid": "Faqat lotin harflari, raqamlar va chiziqcha, kamida 2 belgi",
+      "slugSuggest": "Taklif: {{slug}}",
+      "slugChanged": "Saqlangandan keyin eski havola ishlamay qoladi — uni reklamada va QR-kodda yangilang.",
+      "copyBranchLink": "Havolani nusxalash",
+      "qr": "QR-kod",
+      "qrTitle": "Filial vitrinasining QR-kodi",
+      "qrHint": "Qabulxonada chop eting yoki reklamaga qo‘shing. Kod saqlangan manzilga olib boradi.",
+      "qrDownload": "PNG yuklab olish",
+      "prepaymentCurrency": "Bakai orqali onlayn oldindan to‘lov faqat somda (KGS) ishlaydi, filial valyutasi esa — {{currency}}. Bu filialda yozilish oldindan to‘lovsiz.",
+      "branchTerms": "Filial qoidalari va siyosati",
+      "branchTermsHint": "Filialning o‘z yuridik shaxsi bo‘lsa — uning havolalarini kiriting. Bo‘sh bo‘lsa — tashkilotning umumiy havolalari.",
+      "open": "Yozilish sozlamalari",
+      "title": "Onlayn yozilish",
+      "branch": "Filial",
+      "enabled": "Onlayn arizalarni qabul qilish",
+      "services": "Vitrinadagi mashg‘ulotlar",
+      "servicesHint": "Faqat shu filialning individual mashg‘ulotlari",
+      "employees": "Vitrinadagi mutaxassislar",
+      "employeesHint": "Bu filial asosiy yoki «Ruxsat etilgan filiallar»da bo‘lgan xodimlar; kartasida bog‘langan mashg‘ulotlar bo‘yicha ko‘rsatiladi",
+      "step": "Vaqt qadami",
+      "lead": "Kamida qancha oldin",
+      "leadNone": "Cheklovsiz",
+      "horizon": "Oldindan yozilish muddati",
+      "hours": "{{count}} soat",
+      "days_one": "{{count}} kun",
+      "days_other": "{{count}} kun",
+      "howItWorks": "Bo‘sh vaqtlar mutaxassisning shu filialdagi jadvali bo‘yicha hisoblanadi, uning qabullari, guruhlari va ko‘rib chiqilmagan arizalari chiqarib tashlanadi (ariza ko‘rib chiqilguncha vaqtni band qilib turadi). Jadvalda smena bo‘lmasa, bo‘sh vaqt bo‘lmaydi. Davomiyligi yo‘q xizmatlar vitrinaga chiqmaydi.",
+      "prepaymentTitle": "Onlayn oldindan to‘lov",
+      "prepaymentHint": "Summa mutaxassisda belgilanadi — unga faqat onlayn to‘lovdan keyin yozilish mumkin. Bo‘sh — oldindan to‘lovsiz.",
+      "prepaymentNone": "oldindan to‘lovsiz",
+      "prepaymentAmount": "Oldindan to‘lov: {{name}}",
+      "prepaymentNotReady": "Tashkilotning onlayn to‘lovi yoqilmagan — oldindan to‘lovli mutaxassislarga mehmonlar yozila olmaydi. Uni quyida yoqing.",
+      "contactPhone": "Mehmonlar uchun filial telefoni",
+      "contactPhoneHint": "Vitrinada ko‘rsatiladi: mehmon yozilishni faqat qo‘ng‘iroq orqali ko‘chirishi yoki bekor qilishi mumkin",
+      "save": "Saqlash",
+      "saved": "Onlayn yozilish sozlamalari saqlandi"
+    }
   }
 }
