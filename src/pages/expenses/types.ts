@@ -42,12 +42,15 @@ export type ExpenseFormValues = {
 
 // ── Payroll Transaction ──────────────────────────────────────────────────────
 
-export type PayrollKind = "advance" | "payout" | "deduction";
+export type PayrollKind = "advance" | "payout" | "deduction" | "penalty" | "debt";
 
 export const PAYROLL_KIND_OPTIONS: Array<{ value: PayrollKind }> = [
   { value: "advance" },
   { value: "payout" },
   { value: "deduction" },
+  { value: "penalty" },
+  // Долг руководителя: только запись, ни кассы, ни зарплаты не касается
+  { value: "debt" },
 ];
 
 export type PayrollTransaction = {

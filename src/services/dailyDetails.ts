@@ -82,7 +82,7 @@ export async function assembleDailyDetails(p: AssembleDailyDetailsParams): Promi
     }
     const month = p.date.slice(0, 7); // YYYY-MM
 
-    const [txRes, dedRes, aggRes] = await Promise.all([
+    const [txRes, dedRes, penRes, aggRes] = await Promise.all([
         apiFetch<any>(
             `/api/v1/payroll-transactions/?kind=advance&createdOn=${p.date}&branch=${p.branchId}&pageSize=500`,
             { signal: p.signal },
@@ -93,6 +93,11 @@ export async function assembleDailyDetails(p: AssembleDailyDetailsParams): Promi
         // итог «АВАНСЫ» снова сходится со строкой авансов «Сводки дня».
         apiFetch<any>(
             `/api/v1/payroll-transactions/?kind=deduction&createdOn=${p.date}&branch=${p.branchId}&pageSize=500`,
+            { signal: p.signal },
+        ),
+        // Штрафы — в той же секции «УДЕРЖАНИЯ»: они тоже уменьшают зарплату
+        apiFetch<any>(
+            `/api/v1/payroll-transactions/?kind=penalty&createdOn=${p.date}&branch=${p.branchId}&pageSize=500`,
             { signal: p.signal },
         ),
         apiFetch<any>(
@@ -135,8 +140,13 @@ export async function assembleDailyDetails(p: AssembleDailyDetailsParams): Promi
         // Не авто-удержание за ребёнка — прежний вид.
         return toRow(t);
     };
-    const deductions: DailyDetailRow[] =
-        unwrapList<PayrollTxApi>(dedRes).map(parseDeduction);
+    const deductions: DailyDetailRow[] = [
+        ...unwrapList<PayrollTxApi>(dedRes).map(parseDeduction),
+        ...unwrapList<PayrollTxApi>(penRes).map((tx) => ({
+            ...toRow(tx),
+            note: ["штраф", (tx.comment ?? "").trim()].filter(Boolean).join(": "),
+        })),
+    ];
 
     // ── Долги детей за день: приёмы дня с debt > 0, кроме отменённых ──────
     const dayDebts = unwrapList<AggAppointmentApi>(aggRes).filter(

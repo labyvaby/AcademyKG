@@ -83,6 +83,11 @@ const buildHtml = (d: DailySummaryData, currencySuffix: string): string => {
         ${section("Долги детей сотрудников (удержано из зарплаты)")}
         ${row("за сегодня", money(d.employeeChildDebtToday))}
         ${row(`Итого с ${d.periodFrom} по ${d.periodTo}`, money(d.employeeChildDebtPeriod))}
+
+        <!-- Долги руководителей: только запись, не возвращаются и не удерживаются -->
+        ${section("Долги руководителей (только запись)")}
+        ${row("за сегодня", money(d.managerDebtToday))}
+        ${row(`Итого с ${d.periodFrom} по ${d.periodTo}`, money(d.managerDebtPeriod))}
         ${row("Фактическая наличка", money(d.factualCash), BLUE)}
 
         <!-- Счётчики (без валюты) -->
