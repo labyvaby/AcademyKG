@@ -337,10 +337,7 @@
     "credentialsLogin": "Telefon raqami",
     "copy": "Nusxalash",
     "copied": "Nusxalandi",
-    "understood": "Tushunarli",
-    "forgotPhoneHint": "SMS orqali kod oling va kiring — kirgandan so‘ng yangi parol o‘rnating.",
-    "resetTitle": "Yangi parol",
-    "resetInfo": "Siz SMS kodi orqali kirdingiz. Yangi parol o‘ylab toping — keyin raqam va shu parol bilan kirasiz."
+    "understood": "Tushunarli"
   },
   "profile": {
     "selectedBranch": "Tanlangan filial: {{name}}",
@@ -366,13 +363,7 @@
     "passwordMin8": "Yangi parol kamida 8 belgidan iborat bo‘lishi kerak",
     "passwordChanged": "Parol o‘zgartirildi. Qayta kirish amalga oshirilmoqda...",
     "passwordChangeFailed": "Parolni o‘zgartirib bo‘lmadi",
-    "forgotCurrentPassword": "Parolni bilmayman — SMS orqali kod olish",
-    "smsCode": "SMS kodi",
-    "smsCodeSent": "Kod tizimga kiradigan raqamingizga SMS orqali yuborildi. Uni quyida kiriting.",
-    "smsCodeFailed": "Kodni yuborib bo‘lmadi",
-    "enterSmsCode": "SMS kodini kiriting",
-    "resendCode": "Qayta yuborish",
-    "useCurrentPassword": "Joriy parolni kiritish",
+    "forgotCurrentPassword": "Parolni bilmayman — pochta orqali tiklash",
     "profileUpdated": "Profil yangilandi",
     "profileSaveFailed": "Profilni saqlab bo‘lmadi",
     "phoneViaHr": "Aloqa ma’lumotlari HR-modul orqali yangilanadi",
@@ -679,7 +670,7 @@
     "unsaved": "Saqlanmagan",
     "loadError": "Yuklash xatosi",
     "saveError": "Saqlash xatosi",
-    "readOnly": "Sizda faqat ko‘rish huquqi bor. Rollar huquqlarini super-admin o‘zgartiradi.",
+    "readOnly": "Sizda rollarni o‘zgartirish huquqi yo‘q. Uni super-admin berishi mumkin.",
     "permissionsSaved": "Huquqlar saqlandi",
     "actions": {
       "create": "Yaratish",

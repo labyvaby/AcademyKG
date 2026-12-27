@@ -52,9 +52,6 @@ export async function requestSmsCode(
  *  ставит mustChangePassword, и RequireAuth показывает экран нового пароля. */
 export type SmsLoginPurpose = "login" | "reset";
 
-/** Флаг вкладки: вошли через «Забыли пароль?» — экран смены пишет другой текст. */
-export const PASSWORD_RESET_FLOW_KEY = "password_reset_flow";
-
 /**
  * Шаг 2: Подтверждение SMS-кода.
  * POST /api/v1/auth/verify/
@@ -208,22 +205,13 @@ export function logout(): void {
 }
 
 /**
- * SMS-код для смены пароля без текущего (сотрудники входят по SMS и пароля не знают).
- * POST /api/v1/auth/change-password/code/
- * Код уходит на телефон текущего пользователя; повтор — не чаще раза в минуту.
- */
-export async function requestPasswordChangeCode(): Promise<void> {
-  await apiFetch("/api/v1/auth/change-password/code/", { method: "POST" });
-}
-
-/**
  * Смена пароля.
  * POST /api/v1/auth/change-password/
- * Подтверждение — текущий пароль либо код из requestPasswordChangeCode().
+ * Подтверждение — текущий пароль.
  * После успеха refresh-токены инвалидируются на сервере — нужна повторная авторизация.
  */
 export async function changePassword(
-  confirmation: { oldPassword: string } | { smsCode: string },
+  confirmation: { oldPassword: string },
   newPassword: string,
   passwordConfirm: string
 ): Promise<void> {

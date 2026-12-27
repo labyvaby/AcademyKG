@@ -37,7 +37,6 @@ import {
   loginWithEmail,
   loginWithPhone,
   logout,
-  PASSWORD_RESET_FLOW_KEY,
 } from "../../services/auth";
 import { refetchPermissions } from "../../hooks/usePermissions";
 import { isApiError } from "../../utility/apiClient";
@@ -167,11 +166,8 @@ const LoginPage: React.FC = () => {
   const [phoneMode, setPhoneModeState] = React.useState<PhoneMode>(readPhoneMode);
   const [phonePassword, setPhonePassword] = React.useState("");
   const [showPhonePassword, setShowPhonePassword] = React.useState(false);
-  // «Забыли пароль?»: вход по коду, после которого сервер требует новый пароль.
-  const [forgotFlow, setForgotFlow] = React.useState(false);
 
   const setPhoneMode = (mode: PhoneMode) => {
-    setForgotFlow(false);
     setPhoneModeState(mode);
     try {
       localStorage.setItem(PHONE_MODE_KEY, mode);
@@ -238,7 +234,7 @@ const LoginPage: React.FC = () => {
     setInfoMsg(null);
 
     try {
-      await requestSmsCode(fullPhone, forgotFlow ? "reset" : "login");
+      await requestSmsCode(fullPhone);
       setLastSentPhone(fullPhone);
       setIsOtpSent(true);
       setInfoMsg(t("login.codeSentTo", { phone: fullPhone }));
@@ -268,11 +264,7 @@ const LoginPage: React.FC = () => {
 
     try {
       logout(); // Clean start
-      await verifySmsCode(fullPhone, otpCode.trim(), forgotFlow ? "reset" : "login");
-      try {
-        if (forgotFlow) sessionStorage.setItem(PASSWORD_RESET_FLOW_KEY, "1");
-        else sessionStorage.removeItem(PASSWORD_RESET_FLOW_KEY);
-      } catch { /* ignore */ }
+      await verifySmsCode(fullPhone, otpCode.trim());
       handleSuccessfulLogin();
       await refetchPermissions();
       navigate(redirectTo, { replace: true });
@@ -557,13 +549,7 @@ const LoginPage: React.FC = () => {
                         <Button
                           variant="text"
                           size="small"
-                          onClick={() => {
-                            // Не запоминаем: в следующий раз снова вход по паролю.
-                            setPhoneModeState("code");
-                            setErrorMsg(null);
-                            setForgotFlow(true);
-                            setInfoMsg(t("login.forgotPhoneHint"));
-                          }}
+                          onClick={() => navigate("/forgot-password")}
                           disabled={loading}
                           sx={{
                             textTransform: "none",

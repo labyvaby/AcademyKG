@@ -102,6 +102,9 @@ const ForgotPasswordPage: React.FC = () => {
             >
               <Stack component="form" onSubmit={handleSubmit} spacing={3}>
                 {errorMsg && <Alert severity="error" sx={{ borderRadius: 2 }}>{errorMsg}</Alert>}
+                <Alert severity="info" sx={{ borderRadius: 2 }}>
+                  Если почта не указана в вашем профиле, попросите администратора сбросить пароль в карточке сотрудника.
+                </Alert>
                 
                 <Box>
                   <Typography variant="subtitle2" fontWeight={600} mb={1} color="text.primary">
