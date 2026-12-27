@@ -84,13 +84,13 @@ export async function assemblePayslipAdjustments(
 
     for (const t of rows) {
         if (employeeIdOf(t.employee) !== p.employeeId) continue;
-        if (t.kind !== "advance" && t.kind !== "deduction") continue;
+        if (t.kind !== "advance" && t.kind !== "deduction" && t.kind !== "penalty") continue;
         if (!t.createdAt) continue;
         const date = dayjsBranch(t.createdAt).format("YYYY-MM-DD");
         if ((date < p.dateFrom && !fromStart) || (date > p.dateTo && !toEnd)) continue;
 
         const amount = num(t.totalAmount);
-        const entry: PayslipAdjustment = { date, amount, note: (t.comment ?? "").trim() };
+        const entry: PayslipAdjustment = { date, amount, note: [t.kind === "penalty" ? "штраф" : "", (t.comment ?? "").trim()].filter(Boolean).join(": ") };
 
         let bucket = byDate.get(date);
         if (!bucket) {

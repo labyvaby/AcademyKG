@@ -65,7 +65,8 @@ export const AddPayrollDrawer: React.FC<AddPayrollDrawerProps> = ({ open, onClos
 
   const computeTotal = () => (Number(values.cash_amount) || 0) + (Number(values.cashless_amount) || 0);
 
-  const isValid = !!values.employee_id && !!values.kind && !!values.affects_month;
+  const commentMissing = values.kind === "penalty" && !values.comment?.trim();
+  const isValid = !!values.employee_id && !!values.kind && !!values.affects_month && !commentMissing;
 
   const handleSubmit = async () => {
     setTouched(true);
@@ -154,7 +155,7 @@ export const AddPayrollDrawer: React.FC<AddPayrollDrawerProps> = ({ open, onClos
 }));
                 }}
                 error={touched && !values.kind}
-                helperText={touched && !values.kind ? t("common.requiredField") : ""}
+                helperText={touched && !values.kind ? t("common.requiredField") : values.kind === "debt" ? t("expenses.debtHint") : ""}
               >
                 <MenuItem value="" disabled><em>{t("expenses.selectType")}</em></MenuItem>
                 {PAYROLL_KIND_OPTIONS.map((o) => (
@@ -241,7 +242,10 @@ export const AddPayrollDrawer: React.FC<AddPayrollDrawerProps> = ({ open, onClos
             <Stack spacing={0.5}>
               <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>{t("expenses.comment")}</Typography>
               <TextField value={values.comment || ""} onChange={(e) => setValues((s) => ({ ...s, comment: e.target.value }))}
-                fullWidth multiline rows={3} placeholder={t("expenses.addCommentOptional")} />
+                fullWidth multiline rows={3}
+                placeholder={values.kind === "penalty" ? t("expenses.penaltyCommentRequired") : t("expenses.addCommentOptional")}
+                error={touched && commentMissing}
+                helperText={touched && commentMissing ? t("expenses.penaltyCommentRequired") : ""} />
             </Stack>
           </Stack>
         </Box>

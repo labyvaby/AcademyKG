@@ -16,6 +16,7 @@ import {
   TableRow,
   Switch,
   Tooltip,
+  Alert,
   alpha,
 } from "@mui/material";
 import { AdminPanelSettingsOutlined, SaveOutlined } from "@mui/icons-material";
@@ -23,6 +24,8 @@ import { useNotification } from "@refinedev/core";
 import { PageHeader } from "../../components/ui";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import { apiFetch } from "../../utility/apiClient";
+import { usePermissions } from "../../hooks/usePermissions";
+import { PERMISSIONS } from "../../constants/permissions";
 
 type Role = {
   id: string;
@@ -55,6 +58,9 @@ const RolesPage: React.FC = () => {
   const { t } = useTranslation();
   usePageTitle(t("roles.pageTitle"));
   const { open: notify } = useNotification();
+  // Сохранение на бэке требует roles.update; без него показываем права только для просмотра
+  const { hasPermission } = usePermissions();
+  const canEdit = hasPermission(PERMISSIONS.ROLES_UPDATE);
 
   const [roles, setRoles] = useState<Role[]>([]);
   const [allPermissions, setAllPermissions] = useState<PermissionEntry[]>([]);
@@ -334,7 +340,7 @@ const RolesPage: React.FC = () => {
                 size="small"
                 startIcon={saving ? <CircularProgress size={14} color="inherit" /> : <SaveOutlined />}
                 onClick={handleSave}
-                disabled={!dirty || saving}
+                disabled={!canEdit || !dirty || saving}
                 sx={{ textTransform: "none", boxShadow: "none", borderRadius: 2 }}
               >
                 {t("common.save")}
@@ -342,6 +348,7 @@ const RolesPage: React.FC = () => {
             </Stack>
 
             <Box sx={{ flex: 1, minHeight: 0, overflowY: "auto", p: 2, WebkitOverflowScrolling: "touch" }}>
+              {!canEdit && <Alert severity="info" sx={{ mb: 2 }}>{t("roles.readOnly")}</Alert>}
               <Paper variant="outlined" sx={{ overflow: "hidden", borderRadius: 2 }}>
                 <Table size="small" stickyHeader>
                   <TableHead>
@@ -359,6 +366,7 @@ const RolesPage: React.FC = () => {
                               <Switch
                                 size="small"
                                 checked={allChecked}
+                                disabled={!canEdit}
                                 onChange={() => handleToggleAction(action)}
                                 color="primary"
                               />
@@ -383,6 +391,7 @@ const RolesPage: React.FC = () => {
                               <Switch
                                 size="small"
                                 checked={allChecked}
+                                disabled={!canEdit}
                                 onChange={() => handleToggleRow(resource)}
                                 color="primary"
                               />
@@ -390,6 +399,20 @@ const RolesPage: React.FC = () => {
                                 {label}
                               </Typography>
                             </Stack>
+                            {/* Права вне сетки «просмотр/создание/…»: кассовые смены, движения наличных и т. п. */}
+                            {perms.filter((p) => !ACTION_ORDER.includes(p.name.split(".")[1])).map((p) => (
+                              <Stack key={p.name} direction="row" alignItems="center" spacing={1} sx={{ pl: 3 }}>
+                                <Switch
+                                  size="small"
+                                  checked={editedPermissions.has(p.name)}
+                                  disabled={!canEdit}
+                                  onChange={() => handleToggle(p.name)}
+                                  color="primary"
+                                  inputProps={{ "aria-label": p.displayName }}
+                                />
+                                <Typography variant="caption" color="text.secondary">{p.displayName}</Typography>
+                              </Stack>
+                            ))}
                           </TableCell>
                           {allActions.map((action) => {
                             const perm = perms.find((p) => p.name === `${resource}.${action}`);
@@ -407,6 +430,7 @@ const RolesPage: React.FC = () => {
                                   <Switch
                                     size="small"
                                     checked={checked}
+                                    disabled={!canEdit}
                                     onChange={() => handleToggle(perm.name)}
                                     color="primary"
                                   />

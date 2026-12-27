@@ -235,6 +235,7 @@ export interface DailySummaryExpensesBlock {
     advanceExpenses: string;
     deductionExpenses: string;
     employeeChildDeductionExpenses?: string; // удержано с сотрудников за приёмы их детей
+    recordedDebts?: string; // долги руководителей — только запись, в расходы не входят
     payrollExpenses: string;
     responsibleEmployeeExpenses: string;
     totalExpenses: string;

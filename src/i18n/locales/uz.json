@@ -337,10 +337,7 @@
     "credentialsLogin": "Telefon raqami",
     "copy": "Nusxalash",
     "copied": "Nusxalandi",
-    "understood": "Tushunarli",
-    "forgotPhoneHint": "SMS orqali kod oling va kiring — kirgandan so‘ng yangi parol o‘rnating.",
-    "resetTitle": "Yangi parol",
-    "resetInfo": "Siz SMS kodi orqali kirdingiz. Yangi parol o‘ylab toping — keyin raqam va shu parol bilan kirasiz."
+    "understood": "Tushunarli"
   },
   "profile": {
     "selectedBranch": "Tanlangan filial: {{name}}",
@@ -366,13 +363,7 @@
     "passwordMin8": "Yangi parol kamida 8 belgidan iborat bo‘lishi kerak",
     "passwordChanged": "Parol o‘zgartirildi. Qayta kirish amalga oshirilmoqda...",
     "passwordChangeFailed": "Parolni o‘zgartirib bo‘lmadi",
-    "forgotCurrentPassword": "Parolni bilmayman — SMS orqali kod olish",
-    "smsCode": "SMS kodi",
-    "smsCodeSent": "Kod tizimga kiradigan raqamingizga SMS orqali yuborildi. Uni quyida kiriting.",
-    "smsCodeFailed": "Kodni yuborib bo‘lmadi",
-    "enterSmsCode": "SMS kodini kiriting",
-    "resendCode": "Qayta yuborish",
-    "useCurrentPassword": "Joriy parolni kiritish",
+    "forgotCurrentPassword": "Parolni bilmayman — pochta orqali tiklash",
     "profileUpdated": "Profil yangilandi",
     "profileSaveFailed": "Profilni saqlab bo‘lmadi",
     "phoneViaHr": "Aloqa ma’lumotlari HR-modul orqali yangilanadi",
@@ -474,8 +465,12 @@
     "payrollKind": {
       "advance": "Avans",
       "payout": "To‘lov",
-      "deduction": "Ushlab qolish"
-    }
+      "deduction": "Ushlab qolish",
+      "penalty": "Jarima",
+      "debt": "Rahbar qarzi"
+    },
+    "penaltyCommentRequired": "Jarima sababini yozing",
+    "debtHint": "Faqat yozuv: maoshdan ushlanmaydi va kassani o‘zgartirmaydi"
   },
   "allAppointments": {
     "filter": "Filtr",
@@ -544,6 +539,8 @@
     "willCreateCount_other": "{{count}} ta smena yaratiladi:"
   },
   "employees": {
+    "editRates": "Stavkalarni o‘zgartirish",
+    "ratesSaved": "Stavkalar saqlandi",
     "resetPassword": "Parolni tiklash",
     "resetPasswordTitle": "Parol tiklansinmi?",
     "resetPasswordText": "«{{name}}» xodimining paroli standart parolga aylanadi, joriy barcha kirishlari yakunlanadi. U telefon raqami va standart parol bilan kira oladi — tizim darhol o‘z parolini o‘ylab topishni so‘raydi.",
@@ -673,6 +670,7 @@
     "unsaved": "Saqlanmagan",
     "loadError": "Yuklash xatosi",
     "saveError": "Saqlash xatosi",
+    "readOnly": "Sizda rollarni o‘zgartirish huquqi yo‘q. Uni super-admin berishi mumkin.",
     "permissionsSaved": "Huquqlar saqlandi",
     "actions": {
       "create": "Yaratish",
@@ -1058,8 +1056,6 @@
         "future_debt": "Kelgusi darslar uchun qarz",
         "overpaid": "Narxidan ko‘p to‘langan",
         "underpaid": "Narxidan kam to‘langan, lekin qarz yo‘q",
-        "employee_child": "Xodimlar bolalari: mutaxassisga 0 hisoblangan",
-        "full_discount": "100% chegirma: mutaxassisga 0 hisoblangan",
         "no_performer": "Mutaxassis ko‘rsatilmagan",
         "inactive_employee": "Xodim faol emas va maoshga kirmaydi",
         "other_branch_employee": "Xodim boshqa filialda",

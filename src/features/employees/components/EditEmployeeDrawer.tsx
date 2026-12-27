@@ -51,7 +51,7 @@ const EditEmployeeDrawer: React.FC<EditEmployeeDrawerProps> = ({ record, onClose
   const { t } = useTranslation();
   const open = Boolean(record);
   const { open: notify } = useNotification();
-  const { hasRole, hasPermission } = usePermissions();
+  const { hasPermission } = usePermissions();
   const { suffix: currencySuffix } = useBranchCurrency();
 
   const [fullName, setFullName] = React.useState("");
@@ -438,7 +438,7 @@ const EditEmployeeDrawer: React.FC<EditEmployeeDrawerProps> = ({ record, onClose
           />
         </Stack>
 
-        {hasRole(['superadmin', 'accountant']) && (
+        {hasPermission(PERMISSIONS.SALARY_RULES_UPDATE) && (
           <>
             <Box sx={{ bgcolor: "action.hover", p: 2, borderRadius: 2, mx: -2, borderTop: "1px solid", borderBottom: "1px solid", borderColor: "divider" }}>
               <SalarySettings

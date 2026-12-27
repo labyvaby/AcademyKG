@@ -82,6 +82,10 @@ export interface DailySummaryData {
     employeeChildDebtToday: number;
     employeeChildDebtPeriod: number;
 
+    // Долги руководителей — только запись, в кассу и зарплату не входят
+    managerDebtToday: number;
+    managerDebtPeriod: number;
+
     // Фактическая наличка = период − авансы − долги − расходы ответственного
     factualCash: number;
 
@@ -179,6 +183,9 @@ export async function assembleDailySummary(p: AssembleParams): Promise<DailySumm
 
         employeeChildDebtToday: num(day.expenses.employeeChildDeductionExpenses),
         employeeChildDebtPeriod: num(mtd.expenses.employeeChildDeductionExpenses),
+
+        managerDebtToday: num(day.expenses.recordedDebts),
+        managerDebtPeriod: num(mtd.expenses.recordedDebts),
 
         factualCash,
 

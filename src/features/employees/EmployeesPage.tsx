@@ -19,6 +19,7 @@ import EmployeeList from "./components/EmployeeList";
 import EmployeeCard from "./components/EmployeeCard";
 import AddEmployeeDrawer from "./components/AddEmployeeDrawer";
 import EditEmployeeDrawer from "./components/EditEmployeeDrawer";
+import EditSalaryRatesDrawer from "./components/EditSalaryRatesDrawer";
 import DeleteEmployeeDialog from "./components/DeleteEmployeeDialog";
 import StartingPasswordDialog, { type StartingCredentials } from "./components/StartingPasswordDialog";
 import { useEmployeesPageState, fetchRoles } from "./hooks/useEmployeesPage";
@@ -35,6 +36,9 @@ const EmployeesPage: React.FC = () => {
   const [credentials, setCredentials] = React.useState<StartingCredentials | null>(null);
   const [isGrouped, setIsGrouped] = React.useState(true);
   const { hasPermission, employeeId, hasRole } = usePermissions();
+  const canEditCard = hasPermission(PERMISSIONS.EMPLOYEES_UPDATE);
+  // Кассир меняет только ставки: карточка (телефон для входа, роль) ему недоступна
+  const canEditRates = hasPermission(PERMISSIONS.SALARY_RULES_UPDATE);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const listRef = React.useRef<HTMLDivElement | null>(null);
@@ -154,7 +158,7 @@ const EmployeesPage: React.FC = () => {
               <EmployeeList
                 items={state.filtered}
                 onSelect={(e) => state.setDetailsOpen(e)}
-                onEdit={hasPermission(PERMISSIONS.EMPLOYEES_UPDATE)
+                onEdit={canEditCard || canEditRates
                   ? (e) => state.setEditOpen(e)
                   : undefined}
                 canEdit={(e) => !hasRole('specialist') || e.id === employeeId}
@@ -234,7 +238,7 @@ const EmployeesPage: React.FC = () => {
       />
       <StartingPasswordDialog credentials={credentials} onClose={() => setCredentials(null)} />
       <EditEmployeeDrawer
-        record={state.editOpen}
+        record={canEditCard ? state.editOpen : null}
         onClose={() => state.setEditOpen(null)}
         onUpdated={(rec, created) => {
           if (created) setCredentials(created);
@@ -243,6 +247,10 @@ const EmployeesPage: React.FC = () => {
             state.setDetailsOpen(rec);
           }
         }}
+      />
+      <EditSalaryRatesDrawer
+        record={!canEditCard && canEditRates ? state.editOpen : null}
+        onClose={() => state.setEditOpen(null)}
       />
       <DeleteEmployeeDialog
         record={state.deleteOpen}
